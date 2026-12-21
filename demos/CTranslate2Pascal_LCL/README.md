@@ -18,7 +18,7 @@ Q:\CTranslate2Pascal_Demo\Binary\                           运行目录：demo 
 Q:\CTranslate2Pascal_Demo\Temp\dcu\_1499_CTranslate2_LCL\   FPC 编译中间文件（dcu/o/ppu），工作结束可清空
 ```
 
-补充说明：`Common\` 中的 `lingofuse_import.pas` / `lingofuse_helper.pas` 来自 `X:\LingoFuse\pascal`；`Binary\cpu\` 放 CPU 变体（`ct2_lf_service.exe`、`ctranslate2.dll`、4 个 LF DLL），`Binary\gpu\` 放 GPU 变体（额外带 `cudart64_12.dll`、`cublas64_12.dll`、`cublasLt64_12.dll`）；两个模型目录各约 160 MB，由下载器从 ModelScope 补齐。
+补充说明：`Common\` 中的 `lingofuse_import.pas` / `lingofuse_helper.pas` 来自 `X:\LingoFuse\pascal`，仓库内 `LF\pascal\` 保留同源副本；`Binary\cpu\` 放 CPU 变体（`ct2_lf_service.exe`、`ctranslate2.dll`、4 个 LF DLL），`Binary\gpu\` 放 GPU 变体（额外带 `cudart64_12.dll`、`cublas64_12.dll`、`cublasLt64_12.dll`）；两个模型目录各约 160 MB，由下载器从 ModelScope 补齐。
 
 `Common\` 里 5 个 `CTranslate2.*` 单元是 `X:\CTranslate2\` 的拷贝；如果更新了 X 盘接口，需要把对应 `.pas` 重新复制过来再编译。
 
@@ -37,10 +37,13 @@ Q:\CTranslate2Pascal_Demo\Temp\dcu\_1499_CTranslate2_LCL\   FPC 编译中间文�
 
 ## 构建
 
-工具链：Lazarus 4.8 / FPC 3.2.2（`C:\lazarus\lazbuild.exe`）。`.lpi` 已声明 `OtherUnitFiles=..\Common`、`UnitOutputDirectory=..\Temp\dcu\_1499_CTranslate2_LCL`、`TargetFilename=..\Binary\_1499_CTranslate2_LCL`，均相对路径，整个树可搬移。
+工具链：Lazarus 4.8 / FPC 3.2.2（`C:\lazarus\lazbuild.exe`）。编译方式为 Lazarus `lazbuild` 或 FPC 命令行直接编译，**不使用 PascalMake**。`.lpi` 已声明 `OtherUnitFiles=..\Common`、`UnitOutputDirectory=..\Temp\dcu\_1499_CTranslate2_LCL`、`TargetFilename=..\Binary\_1499_CTranslate2_LCL`，均相对路径，整个树可搬移。`Common\` 已包含 5 个接口单元与 `LF\pascal\` 的两个 LingoFuse 绑定副本；若用 FPC 独立命令行编译，还需通过 `-Fu` 指向外部 Z-core 单元目录（`Z.Core`、`Z.PascalStrings`、`Z.Json`、`Z.ShellRunner` 等）。
 
 ```powershell
 & 'C:\lazarus\lazbuild.exe' 'Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi' --build-all
+
+# 仓库内源码也可直接编译（输出到 demos\CTranslate2Pascal_LCL\Binary）
+& 'C:\lazarus\lazbuild.exe' 'demos\CTranslate2Pascal_LCL\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi' --build-all
 ```
 
 源码与资源统一 UTF-8 无 BOM、CRLF（`.lfm` 必须 CRLF）。`.pas` 里 `{$R *.lfm}` 只保留在 `implementation` 段之后一处（接口段多写一处会触发 `Duplicate resource: Type = 10, Name = TCT2DEMOFORM`）。
@@ -58,7 +61,7 @@ Q:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe --auto --backend=cpu
 Q:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe --auto --backend=gpu
 
 # 或在仓库里用脚本启动
-pwsh -File D:\git\CTranslate2-LF\scripts\run_q_demo.ps1 -Backend auto
+pwsh -File scripts\run_q_demo.ps1 -Backend auto
 ```
 
 命令行参数：`--auto` 无人值守；`--backend=auto|cpu|gpu` 选后端（同时决定默认单选钮与传给服务的 `--backend`）；`--backend cpu` 两段式也接受。
@@ -112,3 +115,9 @@ pwsh -File D:\git\CTranslate2-LF\scripts\run_q_demo.ps1 -Backend auto
 
 - 在 AIBASE5（Tesla P40，驱动 551.78，CUDA 12.6 变体）重新编译并运行两次：`--auto --backend=cpu` 选中单选钮 `cpu（强制 CPU）`，`--auto --backend=gpu` 选中 `gpu（强制 CUDA）`，两次均 8/8 PASS（exit 0）。CPU：`service_start` 12,312 ms、英→中 406 ms、中→英 609 ms、batch 406 ms，`backend=cpu`/`device=cpu`/`compute_type=int8`/`cuda_device_count=0`；GPU：`service_start` 12,109 ms、英→中 1,203 ms、中→英 407 ms、batch 407 ms，`backend=cuda`/`device=cuda:0`/`compute_type=int8`/`cuda_device_count=1`/`available_backends=["cpu","cuda"]`。截图、结果与日志归档在仓库 `source-data\cpu_explicit\` 与 `source-data\gpu_explicit\`（Q 盘运行副本在 `Q:\CTranslate2Pascal_Demo\_evidence\`）。
 - 兼容性：5 个接口单元已通过 RAD Studio 37.0 `dcc32` / `dcc64` 编译（Win32 / Win64 exit 0），但本 demo 仍只有 Lazarus/FPC 版本，不提供 Delphi demo、不做 Delphi 运行验证；编译日志在 `source-data\delphi_compile\`。
+
+## 0.3.0 开源整改补充（2026-12-21）
+
+- 仓库已随仓内置完整 CTranslate2 4.9.4 C++ 源码（`ctranslate2\`），根 `CMakeLists.txt` 改为 CTranslate2 + SentencePiece + `ct2_lf_service` 一体构建；服务端构建说明见仓库 `docs\BUILD_CPP.md`。
+- 预编译 CPU/GPU 服务端、运行库 DLL、脚本与 Pascal demo 发布到 Gitee Releases：<https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0>。模型权重仍不入库，用 `scripts\download_models.py` 下载到模型目录（Release 包解压后默认 `<包根>\models`）。
+- Pascal 端继续只用 Lazarus `lazbuild` / FPC 编译，不使用 PascalMake；LingoFuse 绑定已随仓放在 `LF\pascal\`。
