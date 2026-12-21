@@ -166,12 +166,12 @@ begin
 end;
 {$ENDIF}
 
-function NowMs64: QWord;
+function NowMs64: UInt64;
 begin
 {$IFDEF MSWINDOWS}
   Result := GetTickCount64;
 {$ELSE}
-  Result := QWord(Trunc(Now * 86400000));
+  Result := UInt64(Trunc(Now * 86400000));
 {$ENDIF}
 end;
 
@@ -560,7 +560,7 @@ end;
 function TCT2ServiceManager.EnsureRunning(out Msg: TPascalString): Boolean;
 var
   info: TCT2ServiceInfo;
-  t0: QWord;
+  t0: UInt64;
   tail: string;
 begin
   Result := False;
@@ -625,7 +625,7 @@ begin
         Exit(False);
       end;
     Sleep(100);
-  until (NowMs64 - t0) >= QWord(FCfg.StartupTimeoutMs);
+  until (NowMs64 - t0) >= UInt64(FCfg.StartupTimeoutMs);
 
   Msg := 'service did not become ready within ' + IntToStr(FCfg.StartupTimeoutMs) +
     ' ms - see ' + FCfg.LogFile;
@@ -642,7 +642,7 @@ end;
 
 function TCT2ServiceManager.StopService(TimeoutMs: Integer): Boolean;
 var
-  t0: QWord;
+  t0: UInt64;
   asked: Boolean;
 begin
   if not FStartedByUs then
@@ -672,7 +672,7 @@ begin
       FRunner.WaitForExit(100)
     else
       Sleep(100);
-  until (NowMs64 - t0) >= QWord(TimeoutMs);
+  until (NowMs64 - t0) >= UInt64(TimeoutMs);
   // Still alive: fall back to terminating the process we launched.
   if FRunner <> nil then
     try

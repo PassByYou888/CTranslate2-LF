@@ -31,6 +31,9 @@ interface
 
 uses
   SysUtils, Classes, SyncObjs,
+  {$IFDEF MSWINDOWS}
+  {$IFDEF FPC}Windows{$ELSE}Winapi.Windows{$ENDIF},
+  {$ENDIF}
   Z.Core, Z.PascalStrings, Z.UPascalStrings, Z.Json, Z.UnicodeMixedLib, Z.ListEngine,
   lingofuse_import, lingofuse_helper,
   CTranslate2.Types, CTranslate2.Json, CTranslate2.Protocol;
@@ -124,12 +127,12 @@ const
   CT2_WARM_RETRIES = 24;
   CT2_WARM_RETRY_DELAY_MS = 250;
 
-function NowMs64: QWord;
+function NowMs64: UInt64;
 begin
 {$IFDEF MSWINDOWS}
   Result := GetTickCount64;
 {$ELSE}
-  Result := QWord(Trunc(Now * 86400000));
+  Result := UInt64(Trunc(Now * 86400000));
 {$ENDIF}
 end;
 
@@ -164,7 +167,7 @@ end;
 
 function TCT2Client.Connect(SettleMs: Integer): Boolean;
 var
-  t0: QWord;
+  t0: UInt64;
 begin
   FLock.Acquire;
   try
@@ -210,7 +213,7 @@ begin
     if SettleMs > 0 then
       begin
         t0 := NowMs64;
-        while (NowMs64 - t0) < QWord(SettleMs) do
+        while (NowMs64 - t0) < UInt64(SettleMs) do
           begin
             LF.Sync;
             Sleep(20);
@@ -260,7 +263,7 @@ end;
 
 function TCT2Client.WaitForApi(const ApiName: string; TimeoutMs: Integer): Boolean;
 var
-  t0: QWord;
+  t0: UInt64;
 begin
   Result := False;
   if not Connect then
@@ -271,12 +274,12 @@ begin
     if LF.CheckApi(FServiceApp, ApiName) then
       Exit(True);
     Sleep(50);
-  until (NowMs64 - t0) >= QWord(TimeoutMs);
+  until (NowMs64 - t0) >= UInt64(TimeoutMs);
 end;
 
 function TCT2Client.ServicePresent(TimeoutMs: Integer): Boolean;
 var
-  t0: QWord;
+  t0: UInt64;
 begin
   Result := False;
   if not Connect then
@@ -287,7 +290,7 @@ begin
     if LF.CheckApi(FServiceApp, CT2_API_INFO) then
       Exit(True);
     Sleep(40);
-  until (NowMs64 - t0) >= QWord(TimeoutMs);
+  until (NowMs64 - t0) >= UInt64(TimeoutMs);
 end;
 
 function TCT2Client.Ping(TimeoutMs: uint64): Boolean;
@@ -384,7 +387,7 @@ var
   req: TZ_JsonObject;
   raw: TPascalString;
   root: TZ_JsonObject;
-  t0: QWord;
+  t0: UInt64;
   wall: Double;
 begin
   t0 := NowMs64;
@@ -418,7 +421,7 @@ var
   req: TZ_JsonObject;
   raw: TPascalString;
   root: TZ_JsonObject;
-  t0: QWord;
+  t0: UInt64;
   wall: Double;
 begin
   t0 := NowMs64;
@@ -444,7 +447,7 @@ var
   req: TZ_JsonObject;
   raw: TPascalString;
   root: TZ_JsonObject;
-  t0: QWord;
+  t0: UInt64;
   wall: Double;
 begin
   t0 := NowMs64;
