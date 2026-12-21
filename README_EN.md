@@ -1,138 +1,255 @@
-# CTranslate2-LF (CT2-LF translation service, 0.3.0)
+# CTranslate2-LF
 
-CTranslate2-LF wraps a locally built CTranslate2 engine as a standalone LingoFuse service node. The resident process `ct2_lf_service.exe` loads OPUS-MT English-to-Chinese and Chinese-to-English models and exposes raw-text-in / raw-text-out translation APIs on `ipc:ct2` (App name `CT2`). Pascal, C++ or any other LingoFuse client only depends on the LingoFuse runtime; it never links `ctranslate2.dll`, bundles SentencePiece, or carries model weights.
+> Chinese version: [README.md](README.md) | English version: [README_EN.md](README_EN.md) | Model deployment: [docs/MODEL_DEPLOYMENT.md](docs/MODEL_DEPLOYMENT.md) | C++ build: [docs/BUILD_CPP.md](docs/BUILD_CPP.md) | Pascal interface: [clients/pascal/README.md](clients/pascal/README.md) | LLM index: [llms.txt](llms.txt)
 
-Version 0.3.0 builds on the 0.2.0 CPU/CUDA dual-variant design and adds ModelScope model hosting plus runtime downloading. The CPU/Ruy variant and the CUDA 12.6 GPU variant (which also includes a CPU/Ruy fallback) are selected by command line or Pascal client configuration. On first start the service can automatically fetch missing default models from the public ModelScope repository `PassByYou888/ctranslate2-lf-models`; explicit `python download_models.py` and offline `--check` are also supported. See [`docs/MODEL_DEPLOYMENT.md`](docs/MODEL_DEPLOYMENT.md) for the full backend matrix, model layout, downloader behavior and troubleshooting.
+**CTranslate2-LF (CT2-LF): an open-source LingoFuse application-level translation service node `ipc:ct2` that packages upstream OpenNMT/CTranslate2 4.9.4 with OPUS-MT English-Chinese and Chinese-English models. CPU/Ruy and NVIDIA CUDA backends are explicitly selectable by the caller, with built-in model downloading and offline verification, a C++ service and a Pascal/Lazarus client; MIT.**
 
-The repository vendors the complete upstream CTranslate2 4.9.4 C++ source under `ctranslate2/` together with SentencePiece 0.2.1 source. The top-level `CMakeLists.txt` builds CTranslate2, the SentencePiece static library and `src/ct2_lf_service.cpp` together into `ct2_lf_service.exe`; no externally prebuilt `ctranslate2.lib` is required. See [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md) for the integrated CMake build, dependencies, LingoFuse runtime deployment and model download directories.
+> **Author's note**: CTranslate2 is a high-performance C++ translation inference engine, and LingoFuse is a cross-language RPC and inter-process communication runtime. This repository connects the two into a ready-to-use local translation service: the engine source is shipped with the repository, the service is built once, and Pascal, C++ or any other LingoFuse client only needs an endpoint name to call it. It does not copy the whole engine into every application, nor is it a GPU-only black box; CPU and CUDA are selected explicitly by the user, and models can be fetched automatically by a script, making it practical to deploy on development machines, machines without a GPU and machines with an NVIDIA GPU.
 
-Prebuilt executables and runtime DLLs are published on Gitee Releases: <https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0> (Releases index: <https://gitee.com/passbyyou888/CTranslate2-LF/releases>).
+## Where you are now
 
-## Demo screenshots
+If this is your first time here, read in this order:
 
-![Pascal LCL self-test on AIBASE5 with explicit CPU](docs/images/ct2lf_pascal_demo_cpu.png)
+1. **What this repository is for** — a three-minute overview of what it contains, what it does and who it is for.
+2. **Upstream influence and integration workload** — the real scale of CTranslate2 4.9.4 and the LingoFuse service layer, and what this project adds.
+3. **Application-level unified endpoint value** — why callers can use a translation endpoint without linking the engine DLL.
+4. **Repository layout and usage** — directories, prebuilt packages, model download, service startup, Pascal interface and integrated C++ build.
+5. **Project status and boundaries** — CPU/CUDA verification results, Delphi compile-only coverage and untested areas.
+6. **All demo screenshots** — the two Lazarus/FPC self-test screenshots are collected at the end of this file; read the body first and scroll to the end for the UI.
 
-The first screenshot shows the Lazarus/FPC LCL demo `_1499_CTranslate2_LCL` on AIBASE5 (Tesla P40, driver 551.78, CUDA 12.6 variant) with `--auto --backend=cpu`, explicitly selecting the `cpu` radio button. `info` reports `backend=cpu`, `device=cpu`, `compute_type=int8`, `cuda_device_count=0`; all 8 checks PASS. Service start took 12,312 ms, English-to-Chinese 406 ms, Chinese-to-English 609 ms and the 3-item batch 406 ms.
+For model and backend deployment details, see [docs/MODEL_DEPLOYMENT.md](docs/MODEL_DEPLOYMENT.md); for an integrated C++ source build, see [docs/BUILD_CPP.md](docs/BUILD_CPP.md); to consume the Pascal units directly, see [clients/pascal/README.md](clients/pascal/README.md); for an LLM-oriented repository index, hand [llms.txt](llms.txt) to your agent.
 
-![Pascal LCL self-test on AIBASE5 with explicit CUDA](docs/images/ct2lf_pascal_demo_gpu.png)
+## What this repository is for
 
-The second screenshot shows the same demo on AIBASE5 with `--auto --backend=gpu`, explicitly selecting the `gpu` radio button. `info` reports `backend=cuda`, `device=cuda:0`, `available_backends=["cpu","cuda"]`, `cuda_device_count=1` and `compute_type=int8`; all 8 checks PASS. Service start took 12,109 ms, English-to-Chinese 1,203 ms, Chinese-to-English 407 ms and the 3-item batch 407 ms. These two screenshots are separate forced-CPU and forced-CUDA runs, not automatic-fallback captures.
+- **Deploy once, call from any LingoFuse client**: the resident process `ct2_lf_service.exe` exposes six APIs on `ipc:ct2` (App name `CT2`): `translate`, `translate_batch`, `list_models`, `info`, `tokenize` and `shutdown`. Pascal, C++ and other callers only depend on the LingoFuse runtime; they never link `ctranslate2.dll`, bundle SentencePiece or carry model weights.
+- **CPU and CUDA backends with explicit selection**: the service supports `--backend auto|cpu|gpu` (alias `--device`, environment variable `CT2LF_BACKEND`). The CPU variant uses Ruy; the GPU variant uses CUDA 12.x with a built-in CPU/Ruy fallback. `--backend cpu` and `--backend gpu` force the respective backend, while `--backend auto` prefers CUDA, falls back to CPU when unavailable and records the reason in `info.backend_note`.
+- **Self-fetching models with offline verification**: model weights are never committed. `download_models.py` at the repository root and `scripts/download_models.py` fetch the OPUS-MT English-Chinese and Chinese-English models from the public ModelScope repository by default, with HTTP Range resume, SHA-256 verification, a fully offline `--check` and an `--source hf` fallback. The service can also fetch missing models automatically on first start.
+- **Engine source included, one CMake build**: `ctranslate2/` contains the complete upstream CTranslate2 4.9.4 C++ source and `third_party/sentencepiece-0.2.1/` contains SentencePiece 0.2.1 source. The top-level `CMakeLists.txt` builds CTranslate2, the SentencePiece static library and `src/ct2_lf_service.cpp` together into the service and runtime DLLs, with no external prebuilt `ctranslate2.lib`.
+- **First-class Pascal client and Lazarus/FPC self-test**: `clients/pascal/` provides five pure Object Pascal units, and `demos/CTranslate2Pascal_LCL/` provides the Lazarus 4.8 + FPC 3.2.2 + LCL visual self-test `_1499_CTranslate2_LCL`. Explicit CPU and explicit CUDA evidence are included; Delphi is verified for compile-only compatibility.
+- **Auditable engineering evidence**: `source-data/` publishes build logs, CPU/CUDA demo results, explicit CPU/CUDA runs, Delphi compile logs, model SHA-256 values and the ModelScope manifest so the claims in this README can be checked.
 
-## Quick start
+### Upstream influence and integration workload
 
-Prebuilt binaries are not kept in the source tree. Official packages are attached to Gitee Releases (<https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0>), including CPU and GPU packages with runtime scripts; build from source as described below and in [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md). Model weights are never stored in Git. Install Python 3.8+ and fetch or verify the models first (the default model root is `<repo>\deploy\models` in a source checkout and `<package>\models` in an extracted release package; `--dest` overrides both):
+[OpenNMT/CTranslate2](https://github.com/OpenNMT/CTranslate2) is a widely used C++ inference engine in the NLP community. The CTranslate2 4.9.4 version used here has roughly 4.8k stars and 571 forks on GitHub; its core engine (`src/`, `include/`, `cli/`) contains about 396 C/C++/CUDA source files and about 74,948 lines of code, alongside about 6,546 third-party C/C++ header and dependency files.
+
+This repository is not a thin command-line wrapper around CTranslate2. It provides a complete, independently deployable cross-language integration:
+
+- **C++ service layer**: `src/ct2_lf_service.cpp` is about 1,199 lines and implements LingoFuse registration and request dispatch, CPU/CUDA backend selection, `compute_type` fallback, model loading and directory probing, missing-model auto-fetch, a UTF-8 JSON envelope, batch translation and graceful shutdown.
+- **Pascal client layer**: five units under `clients/pascal/`, about 2,165 lines, wrap types, JSON, protocol, `TCT2Client` and `TCT2ServiceManager`, handling connection reuse, hot-path retries, process-wide mesh reference counting and service start/probe/graceful stop.
+- **Model operations layer**: `scripts/download_models.py` is about 298 lines and uses only the Python standard library to implement ModelScope downloading by default, an hf-mirror fallback, HTTP Range resume, size and SHA-256 checks, offline `--check`, plus a root-level forwarding entry point.
+- **Build and delivery layer**: the root `CMakeLists.txt` builds upstream CTranslate2, SentencePiece and the service layer together; release scripts for the CPU package and split GPU volumes, a Lazarus demo snapshot and complete verification data sources are included.
+
+### Application-level unified translation endpoint
+
+Most callers only want to translate a sentence from Chinese to English or from English to Chinese; they do not want to manage CTranslate2 model directories, SentencePiece vocabularies, CUDA runtime DLLs or `compute_type`. **CTranslate2-LF is positioned as the unified translation endpoint on the LingoFuse application side**: once the local service process is running, a client uses the same `ipc:ct2` endpoint for single-sentence translation, batch translation, tokenization, model listing, health checks and shutdown.
+
+Integration overhead for application developers is low:
+
+- **No engine dependency in the caller**: no `ctranslate2.dll`, no SentencePiece and no model weights need to be linked or bundled; the Pascal client only needs the LingoFuse runtime DLLs and Z-core units.
+- **One endpoint covers both directions**: `translate` accepts `model="auto"` and picks `zh-en` or `en-zh` from whether the text contains CJK ideographs; `translate_batch` handles up to 256 items and detects direction per item.
+- **Deployable in either variant**: use the CPU package on a development machine; on a machine with an NVIDIA GPU, switch to the GPU package and verify CUDA with `--backend gpu` without changing caller code.
+- **Models can be prepared ahead of time or fetched on first start**: offline deployments can run `download_models.py` once and start with `--no-auto-download` or `CT2LF_AUTO_FETCH=0`; online deployments can let the service fetch models on startup.
+
+### When to use it
+
+- LingoFuse applications that need local English-Chinese and Chinese-English translation inside a Windows x64 desktop program, command-line tool or background service.
+- Teams that want to validate CPU functionality on a development machine and then switch to a CUDA variant on an NVIDIA GPU machine.
+- Pascal / Lazarus / FPC developers who want to call a translation service without linking a C++ inference library into their Pascal project.
+- Engineers who want to review the integrated build of CTranslate2 4.9.4, SentencePiece and the service layer from source.
+- Isolated environments that need to run offline after downloading the models once.
+
+### Demo screenshots
+
+The two real self-test screenshots are collected in **All demo screenshots** at the end of this file. The body keeps only functionality and build instructions; scroll to the end after reading to see the explicit CPU and explicit CUDA UI runs.
+
+## Standalone component note
+
+This repository started as a local translation service node for LingoFuse and was then packaged as an independent repository containing the complete upstream CTranslate2 4.9.4 C++ source, SentencePiece 0.2.1 source, the LingoFuse runtime wrapper and Pascal bindings copy, the C++ service layer, Pascal client units, a Lazarus demo source snapshot, the model downloader and verification data sources.
+
+It is **not** an official OpenNMT repository and **not** an official LingoFuse repository. `ctranslate2/`, `third_party/sentencepiece-0.2.1/` and `LF/` retain their upstream licenses and attribution; the new service layer, Pascal client, scripts and documentation are released under the MIT license in the root `LICENSE`. Model weights are not committed to Git or attached as large release files; they are hosted separately in the public ModelScope repository. You may copy, modify, distribute and integrate this repository, or use only its service, Pascal units or model downloader in another project.
+
+## Related projects
+
+- **[OpenNMT/CTranslate2](https://github.com/OpenNMT/CTranslate2)** — the upstream C++ inference engine; this repository bundles its 4.9.4 source and preserves its MIT license.
+- **[LingoFuse](https://github.com/PassByYou888/LingoFuse)** — the cross-language RPC and IPC runtime; this repository registers App `CT2` on `ipc:ct2` and uses its Pascal bindings.
+- **[CTranslate2-LF model repository](https://www.modelscope.cn/models/PassByYou888/ctranslate2-lf-models)** — public hosting for the OPUS-MT English-Chinese and Chinese-English models, checksums and model notes.
+
+**Where this repository fits**: it sits between the CTranslate2 engine and LingoFuse applications, packaging the C++ engine into a stable local service endpoint while clients only need the LingoFuse runtime. The upstream projects and this repository are independent; names are used only to describe provenance and compatibility and do not imply official certification, sponsorship or endorsement by OpenNMT or LingoFuse.
+
+## Licensing and legal risk checklist (read before use)
+
+> This section is not legal advice and does not provide a warranty of clean title. For commercial use, redistribution or app-store distribution, consult a qualified lawyer in your jurisdiction.
+
+- **Project-wide license**: the new service layer, Pascal client, scripts, demos and documentation are released under the MIT license in the root `LICENSE` (Copyright (c) 2026 老张); redistributions must retain the copyright and license notice. Third-party source and models retain their original licenses and are not relicensed by the repository's MIT license.
+- **Third-party component licenses**: `ctranslate2/` is CTranslate2 4.9.4 (MIT); `third_party/sentencepiece-0.2.1/` is SentencePiece 0.2.1 (Apache-2.0); `LF/` contains the LingoFuse runtime wrapper and nlohmann/json (both MIT). File-level attribution and compatibility statements are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`LICENSES/README.md`](LICENSES/README.md).
+- **Model weight licenses**: OPUS-MT en-zh is released under Apache-2.0 and OPUS-MT zh-en under CC-BY-4.0. Model weights are not committed to Git or attached to Releases; the downloader fetches them from the public ModelScope repository. When redistributing or modifying models, preserve the model repository's attribution and license notices.
+- **Sources not fully verified**: the bundled upstream LICENSE files and file headers have been checked; `source-data/` is a build and verification record and may contain original build paths, and it is not intended to be rerun unchanged against the current tree. If a new unlisted third-party file is found, update the notices according to [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- **Patents and algorithms**: CTranslate2, SentencePiece, OPUS-MT and neural machine translation algorithms may involve patents or model rights. The author has not performed a freedom-to-operate search and grants no patent license. Evaluate this before commercial distribution or large-scale use.
+- **Security and runtime boundaries**: `ipc:ct2` is a local LingoFuse IPC endpoint with no remote authentication, TLS, HTTP gateway or public-network hardening. Do not expose this service directly to untrusted networks.
+- **No warranty and limitation of liability**: the project is provided "as is" without express or implied warranty; see [`LICENSE`](LICENSE). Before use, compile and verify target platforms, GPU drivers, model behavior and data compliance.
+
+**Quick self-check**: 1) Distributing source or binaries? Keep the root `LICENSE`, `THIRD_PARTY_NOTICES.md`, `LICENSES/` and source copyright headers. 2) Distributing or modifying models? Check each OPUS-MT model's license and attribution. 3) Commercial release or production deployment? Assess model, algorithm and data compliance and verify the target platform, VRAM and throughput. 4) Not accepting any of these risks? Do not use or distribute, or complete replacement and licensing first.
+
+## Algorithm, copyright and patents
+
+- **Copyright and license**: the service layer, Pascal client, downloader, scripts and documentation were written by 老张 and are released under the MIT license in the root [`LICENSE`](LICENSE). `ctranslate2/` retains OpenNMT/CTranslate2 copyright and its MIT license; `third_party/sentencepiece-0.2.1/` retains SentencePiece copyright and its Apache-2.0 license; `LF/` retains LingoFuse and nlohmann/json copyright and licenses. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the full list.
+- **Models and data**: this repository does not contain model weights, training data or standard texts; models are provided separately by the public ModelScope repository. Translation quality, tokenization behavior and repetition or transliteration of short sentences are upstream model behavior, not API errors.
+- **Algorithms**: CTranslate2 inference scheduling, SentencePiece tokenization and OPUS-MT Transformer translation are public engineering and mathematical methods. Copyright generally protects specific code expression, not abstract algorithms, mathematical formulas or model ideas; jurisdictions differ.
+- **Patents**: the author makes no patent clearance or grant statement for neural machine translation models, inference engines or tokenization algorithms, and has not performed a freedom-to-operate analysis. Consult a lawyer or search patents before commercial use. This project grants no patent license.
+- **Names and marks**: `CTranslate2-LF`, `CT2-LF`, `CTranslate2`, `LingoFuse` and `OPUS-MT` are used only to describe provenance, compatibility or the technology stack and do not imply official certification, sponsorship or endorsement by OpenNMT, LingoFuse, Helsinki-NLP or any organization.
+- **No warranty**: the project is provided "as is" without express or implied warranty; use is at your own risk. See [`LICENSE`](LICENSE).
+
+## Repository layout and usage
+
+- `src/ct2_lf_service.cpp` — service: LingoFuse registration, multi-backend selection, model loading, auto-fetch, JSON envelope and the six APIs.
+- `include/ct2lf_api.h` — v1 native C API declarations.
+- `ctranslate2/` — complete upstream CTranslate2 4.9.4 C++ source, CLI and bundled third-party dependencies, built from this repository.
+- `LF/` — vendored LingoFuse C/C++ runtime wrapper and nlohmann/json read-only dependency copy.
+- `LF/pascal/` — vendored `lingofuse_import.pas` and `lingofuse_helper.pas` Pascal bindings.
+- `third_party/sentencepiece-0.2.1/` — SentencePiece 0.2.1 source; build directories are not committed.
+- `clients/pascal/` — five Pascal client units and README; `legacy/` keeps the old standalone client.
+- `demos/CTranslate2Pascal_LCL/` — Lazarus/FPC LCL self-test demo source snapshot (project `_1499`).
+- `scripts/download_models.py` — model downloader implementation (ModelScope default, optional HF source, `--check`, Range resume).
+- `scripts/start_service.ps1` — choose the cpu or gpu variant and start the service in the background.
+- `scripts/run_q_demo.ps1` — launch the Q-drive Lazarus demo and emit its result JSON.
+- `scripts/run_pascal_demo.ps1` — legacy `ct2lf_client` 9-check regression.
+- `download_models.py` — root-level downloader entry forwarding to `scripts/download_models.py`.
+- `docs/BUILD_CPP.md` — integrated C++ build, dependencies, LingoFuse runtime and model download guide.
+- `docs/MODEL_DEPLOYMENT.md` — multi-backend, deployment, ModelScope and downloader manual.
+- `docs/images/` — demo screenshots (explicit CPU and explicit CUDA runs).
+- `source-data/` — evidence: CPU/GPU demos, explicit CPU/CUDA runs, Delphi compile logs, model SHA-256 values and legacy regression.
+- `LICENSES/` and `THIRD_PARTY_NOTICES.md` — third-party licenses and model attribution.
+- `CMakeLists.txt` — unified CTranslate2 + SentencePiece + `ct2_lf_service` build entry.
+- `README.md` / `README_EN.md` / `llms.txt` — bilingual overview and LLM index.
+- `deploy/` — untracked local build/runtime directory with exe, DLLs, models and logs.
+
+### Quick start (prebuilt packages)
+
+Prebuilt binaries are not kept in the source tree. Official packages are attached to Releases: <https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0> (Releases index: <https://gitee.com/passbyyou888/CTranslate2-LF/releases>), including CPU and split GPU packages with runtime scripts; see "Integrated C++ build" below and [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md) for source builds.
+
+Model weights are never stored in Git. Install Python 3.8+ and fetch or verify the models first (the script resolves the model root automatically to `deploy\models` in a source checkout and `<package>\models` in an extracted release package; `--dest` overrides both):
 
 ```powershell
-python download_models.py --check       # offline check of all 16 model files; exit 0 only when READY
-python download_models.py               # default: fill deploy\models (or <package>\models) from ModelScope
-python download_models.py --dest D:\ct2\models   # explicit model root (optional)
-python download_models.py --source hf   # optional: switch back to upstream hf-mirror.com
+python download_models.py --check
+python download_models.py
+python download_models.py --dest <models-root>
+python download_models.py --source hf
 ```
 
 Start the service and run the Pascal self-test:
 
 ```powershell
-pwsh -File scripts\start_service.ps1 -Backend auto        # auto prefers the GPU variant, falls back to CPU
+pwsh -File scripts\start_service.ps1 -Backend auto
 pwsh -File scripts\run_q_demo.ps1 -Backend auto -TimeoutSec 180
-deploy\ct2lf_client.exe --mode info                       # backend/device/compute_type/models_ready ...
-deploy\ct2lf_client.exe --mode shutdown                   # graceful stop
+deploy\ct2lf_client.exe --mode info
+deploy\ct2lf_client.exe --mode shutdown
 ```
 
-Service options: `--backend auto|cpu|gpu` (alias `--device`, env `CT2LF_BACKEND`, default `auto`), `--gpu-index 0`, `--compute-type auto`, `--endpoint ipc:ct2`, `--app CT2`, `--models <dir>`, `--auto-download` / `--no-auto-download` (default on, env `CT2LF_AUTO_FETCH=0` disables), `--model-source modelscope|hf` (env `CT2LF_MODEL_SOURCE`), `--inter-threads 2`, `--intra-threads 4`. `--backend gpu` exits with code 7 on the CPU variant or on a machine without a usable CUDA device and explains why on stderr. `--backend auto` prefers CUDA, falls back to CPU when unavailable, and records the reason in `info.backend_note`.
+### Multi-backend selection and model deployment
 
-## Service API
+Service options: `--backend auto|cpu|gpu` (alias `--device`, environment variable `CT2LF_BACKEND`, default `auto`), `--gpu-index 0`, `--compute-type auto`, `--endpoint ipc:ct2`, `--app CT2`, `--models <dir>`, `--auto-download` / `--no-auto-download` (default on, environment variable `CT2LF_AUTO_FETCH=0` disables), `--model-source modelscope|hf` (environment variable `CT2LF_MODEL_SOURCE`), `--inter-threads 2` and `--intra-threads 4`.
 
-Requests and responses are UTF-8 JSON bytes terminated by a single NUL, transported with LingoFuse `LF_ReadStringBytes` / `LF_WriteStringBytes`. The envelope is `{"ok":true,"v":1,"api":"...","data":{...},"meta":{...}}` on success and `{"ok":false,"v":1,"api":"...","error":{"code":"...","message":"..."},"meta":{...}}` on failure. App `CT2` exposes six APIs: `translate` (single text, optional `model` defaults to `auto`, `options` accepts `beam_size`, `max_decoding_length`, `repetition_penalty`), `translate_batch` (up to 256 texts, direction detected per item), `list_models`, `info` (health check and telemetry; reports status only and never triggers downloads), `tokenize`, and `shutdown`. With `model="auto"`, source text containing CJK ideographs is routed to `zh-en`, otherwise `en-zh`; for `en-zh` the service prepends `>>cmn_Hans<<` internally. Explicit `en-zh`, `zh-en` or model directory names are also accepted. Error codes currently produced are `invalid_request`, `model_not_found` and `internal`.
+- `--backend cpu`: force the CPU/Ruy variant; useful for explicitly validating the CPU path on a machine without CUDA.
+- `--backend gpu`: force the CUDA variant; on the CPU variant or a machine without a usable CUDA device it exits with code 7 and explains why on stderr.
+- `--backend auto`: prefer CUDA, fall back to CPU when unavailable and record the reason in `info.backend_note`.
+- Model directories: `<models_root>\opus-mt-en-zh\` and `<models_root>\opus-mt-zh-en\`, eight files each; weights are not committed. `--check` verifies all 16 files completely offline and returns 0 only when all are READY.
+- Auto-fetch on first start: before loading models, the service synchronously runs `scripts\download_models.py --source <model_source> --dest <models_root> --target service`; it exposes the LingoFuse endpoint only after loading finishes. `info` and probes report status only and never trigger downloads.
+- See [`docs/MODEL_DEPLOYMENT.md`](docs/MODEL_DEPLOYMENT.md) for the full backend matrix, field descriptions and troubleshooting; the model repository is <https://www.modelscope.cn/models/PassByYou888/ctranslate2-lf-models>.
 
-`info` returns `service`, `version`, `ct2`, `backend`, `backend_variant`, `backend_requested`, `backend_note`, `device`, `device_index`, `cuda_device_count`, `available_backends`, `compute_type`, `compute_type_requested`, `endpoint`, `app`, `inter_threads`, `intra_threads`, `max_concurrent`, `models_loaded`, `models_ready`, `auto_fetch`, `auto_fetch_note`, `model_source`, `models_root`, `requests`, `errors`, `uptime_s` and `protocol`.
+### Service API
 
-## Repository layout
+Requests and responses are UTF-8 JSON bytes terminated by a single NUL and transported through LingoFuse `LF_ReadStringBytes` / `LF_WriteStringBytes`. A success envelope is `{"ok":true,"v":1,"api":"...","data":{...},"meta":{...}}`; a failure envelope is `{"ok":false,"v":1,"api":"...","error":{"code":"...","message":"..."},"meta":{...}}`.
 
-```text
-src\ct2_lf_service.cpp              # service: LF registration, backends, model loading, auto-fetch, JSON envelope
-include\ct2lf_api.h                 # v1 native C API declarations
-ctranslate2\                        # complete upstream CTranslate2 4.9.4 C++ source (engine, CLI, third_party deps)
-LF\                                 # vendored LingoFuse C/C++ runtime wrapper and nlohmann/json
-LF\pascal\                          # lingofuse_import.pas / lingofuse_helper.pas (Pascal bindings copy)
-third_party\sentencepiece-0.2.1\    # SentencePiece source (build directory not committed)
-clients\pascal\                     # five Pascal client units + README; legacy\ keeps the old CLI client
-demos\CTranslate2Pascal_LCL\        # Lazarus/FPC LCL self-test demo source snapshot (_1499)
-scripts\download_models.py          # downloader: ModelScope default, HF optional, --check, range resume
-scripts\start_service.ps1           # choose cpu/gpu variant and start the service in background
-scripts\run_q_demo.ps1              # run the Q-drive Lazarus demo and print its result JSON
-scripts\run_pascal_demo.ps1         # legacy ct2lf_client 9-check regression
-download_models.py                  # root download entry forwarding to scripts\download_models.py
-docs\BUILD_CPP.md                   # integrated C++ build, dependencies, LingoFuse runtime and model download guide
-docs\MODEL_DEPLOYMENT.md            # multi-backend, deployment, ModelScope and downloader manual
-docs\images\                        # demo screenshots (explicit CPU and explicit CUDA runs)
-source-data\                        # evidence: CPU/GPU demos, explicit CPU/CUDA, Delphi compile logs, model SHA-256, legacy runs
-LICENSES\ + THIRD_PARTY_NOTICES.md  # third-party licenses and model attribution
-README.md / README_EN.md / llms.txt
-CMakeLists.txt                      # unified CTranslate2 + SentencePiece + ct2_lf_service build entry
-deploy\                             # untracked: local build/runtime tree with exe, DLLs, models and logs
-```
+App `CT2` exposes six APIs:
 
-## Model hosting and downloading
+- `translate` — single-text translation; `model` is optional and defaults to `auto`; `options` accepts `beam_size`, `max_decoding_length` and `repetition_penalty`.
+- `translate_batch` — up to 256 texts with per-item direction detection.
+- `list_models` — list configured or loaded models.
+- `info` — health check and telemetry; reports status only and never triggers downloads.
+- `tokenize` — tokenize input text.
+- `shutdown` — gracefully stop the service.
 
-Both OPUS-MT models are hosted in the public ModelScope repository <https://www.modelscope.cn/models/PassByYou888/ctranslate2-lf-models> (revision `master`): `opus-mt-en-zh/` and `opus-mt-zh-en/` each contain eight files, plus root `SHA256SUMS.txt` and `README.md`. `scripts\download_models.py` uses only the Python standard library (the optional `certifi` package, when installed, is used for HTTPS CA verification). It defaults to ModelScope and supports `--model en-zh|zh-en|all`, `--dest`, `--source modelscope|hf`, `--check`, and `--force`; the cache root can be overridden with `CT2LF_MODELS` and the source with `CT2LF_MODEL_SOURCE`. Downloads use HTTP Range resume with `.part` files, three attempts per file, and verify size plus embedded SHA-256 before renaming. Locally valid files are skipped without touching the network. `--check` is completely offline and returns 0 only when all 16 files are READY.
+With `model="auto"`, text containing CJK ideographs routes to `zh-en`, otherwise to `en-zh`; for `en-zh` the service prepends `>>cmn_Hans<<`. Explicit `en-zh`, `zh-en` or a model directory name is also accepted. Error codes currently produced are `invalid_request`, `model_not_found` and `internal`. `info` returns `service`, `version`, `ct2`, `backend`, `backend_variant`, `backend_requested`, `backend_note`, `device`, `device_index`, `cuda_device_count`, `available_backends`, `compute_type`, `compute_type_requested`, `endpoint`, `app`, `inter_threads`, `intra_threads`, `max_concurrent`, `models_loaded`, `models_ready`, `auto_fetch`, `auto_fetch_note`, `model_source`, `models_root`, `requests`, `errors`, `uptime_s` and `protocol`.
 
-On startup the service checks both default model directories for all eight files. When anything is missing or incomplete and auto-download is enabled, it synchronously runs `scripts\download_models.py --source <model_source> --dest <models_root> --target service` before loading models and exposing the LingoFuse endpoint. Disable it with `--no-auto-download` or `CT2LF_AUTO_FETCH=0`; override the script with `CT2LF_DOWNLOAD_SCRIPT` or the interpreter with `CT2LF_PYTHON`. If the models root contains custom models instead of the two default OPUS-MT directories, auto-fetch is skipped. `info` and health probes only report `models_ready`, `auto_fetch` and `model_source`; they never start a download.
+### Pascal interface and demo
 
-## Pascal interface and demo
+`clients/pascal/` ships five pure Object Pascal units: `CTranslate2.Types.pas`, `CTranslate2.Json.pas`, `CTranslate2.Protocol.pas`, `CTranslate2.Client.pas` and `CTranslate2.Service.Manager.pas`. `TCT2Client` provides idempotent `Connect`, `Sync` for GUI timers, `CallRaw` as the unified entry point, hot-path retries and process-wide LingoFuse mesh reference counting; `TCT2ServiceManager` resolves the service in `gpu`, `cpu`, then single-exe order and handles start, probe and graceful stop.
 
-`clients\pascal\` ships five pure Object Pascal units: `CTranslate2.Types.pas` (constants, model/service info and result records), `CTranslate2.Json.pas` (UTF-8 JSON helpers), `CTranslate2.Protocol.pas` (envelope builders and response parsers), `CTranslate2.Client.pas` (`TCT2Client` with idempotent `Connect`, `Sync` for GUI timers, `CallRaw` as the single low-level entry, hot-path retries and process-wide LingoFuse mesh reference counting), and `CTranslate2.Service.Manager.pas` (`TCT2ServiceConfig` and `TCT2ServiceManager`, resolving `gpu` then `cpu` then single-exe layouts, starting, probing and gracefully stopping the service). The units depend only on the LingoFuse Pascal bindings and runtime DLLs, never on CTranslate2 or SentencePiece; `lingofuse_import.pas` and `lingofuse_helper.pas` are vendored under `LF\pascal\`. Pascal is built with Lazarus `lazbuild` or the FPC command line, **not with PascalMake**; an external Z-core unit directory (`Z.Core`, `Z.PascalStrings`, `Z.Json`, `Z.ShellRunner`, etc., passed via `-Fu`) is still required. See [`clients/pascal/README.md`](clients/pascal/README.md).
+The units never link CTranslate2 or SentencePiece; they depend only on the LingoFuse Pascal bindings and runtime DLLs. `lingofuse_import.pas` and `lingofuse_helper.pas` are vendored in `LF\pascal\`. Pascal is built with Lazarus `lazbuild` or the FPC command line, **not with PascalMake**; an external Z-core unit directory (`Z.Core`, `Z.PascalStrings`, `Z.Json`, `Z.ShellRunner`, etc., passed with `-Fu`) is still required. See [`clients/pascal/README.md`](clients/pascal/README.md) for full API and compiler flag details.
 
-`demos\CTranslate2Pascal_LCL\` is the source snapshot of the Lazarus 4.8 + FPC 3.2.2 + LCL visual self-test `_1499_CTranslate2_LCL` (deployed copy lives at `Q:\CTranslate2Pascal_Demo\`). It offers `auto / cpu / gpu` radio buttons and a Start button, runs `service_start`, `info_backend`, `list_models`, `translate_en_zh`, `translate_zh_en`, `tokenize`, `translate_batch`, `error_model_not_found`, writes `_result.json`, `_run.log`, `_service.log` and `_screen.png`, and supports `--auto` unattended runs. Build with `lazbuild --build-all demos\CTranslate2Pascal_LCL\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi`; the project outputs the exe into `..\Binary` and intermediate files into `..\Temp`.
-
-## Building from source
-
-Requirements: Windows x64, Visual Studio 2022 (MSVC x64), CMake 3.24+, Windows SDK, plus NVIDIA CUDA Toolkit 12.x (tested with 12.6) for the GPU variant. The complete CTranslate2 4.9.4 C++ source is vendored under `ctranslate2\` and SentencePiece 0.2.1 under `third_party\sentencepiece-0.2.1\`; the top-level `CMakeLists.txt` builds both together with `src\ct2_lf_service.cpp` (`CT2LF_BUNDLED_CT2=ON`, `CT2LF_BUNDLED_SPM=ON` by default), with no external prebuilt `ctranslate2.lib` or `sentencepiece.lib` needed. LingoFuse runtime DLLs are not committed; point `LINGOFUSE_BIN_DIR` at a directory containing `LingoFuse64.dll`, `z_ipc_64.dll`, `mimalloc64.dll` and `mimalloc-redirect.dll` (default `X:/LingoFuse/Binary`), and post-build stages them next to the exe.
+`demos/CTranslate2Pascal_LCL/` is the source snapshot of the Lazarus 4.8 + FPC 3.2.2 + LCL visual self-test `_1499_CTranslate2_LCL`. The UI offers `auto / cpu / gpu` backend radio buttons and a Start button, executes `service_start`, `info_backend`, `list_models`, `translate_en_zh`, `translate_zh_en`, `tokenize`, `translate_batch` and `error_model_not_found`, writes `_result.json`, `_run.log`, `_service.log` and `_screen.png`, and supports unattended runs via `--auto`. Build with:
 
 ```powershell
-# CPU variant -> build-cpu\Release
-cmake -S . -B build-cpu -G "Visual Studio 17 2022" -A x64 `
-  -DCT2LF_BACKEND=cpu -DLINGOFUSE_BIN_DIR="X:/LingoFuse/Binary"
+lazbuild --build-all demos\CTranslate2Pascal_LCL\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi
+```
+
+The project outputs the executable to `..\Binary` and intermediates to `..\Temp`. See [`demos/CTranslate2Pascal_LCL/README.md`](demos/CTranslate2Pascal_LCL/README.md) for UI, click path and artifact details.
+
+### Integrated C++ build
+
+Requirements: Windows x64, Visual Studio 2022 (MSVC x64), CMake 3.24+, Windows SDK; the GPU variant additionally needs NVIDIA CUDA Toolkit 12.x (tested with 12.6). The complete CTranslate2 4.9.4 C++ source is in `ctranslate2\`, SentencePiece 0.2.1 is in `third_party\sentencepiece-0.2.1\`, and the top-level `CMakeLists.txt` builds both together with `src\ct2_lf_service.cpp` by default (`CT2LF_BUNDLED_CT2=ON`, `CT2LF_BUNDLED_SPM=ON`), with no external prebuilt `ctranslate2.lib` or `sentencepiece.lib`.
+
+The LingoFuse runtime is not committed to Git. Point `LINGOFUSE_BIN_DIR` at a directory containing `LingoFuse64.dll`, `z_ipc_64.dll`, `mimalloc64.dll` and `mimalloc-redirect.dll`; the post-build step stages them next to the exe. The CUDA variant also needs `CUDA_BIN_DIR` to point at the local CUDA 12.x `bin` directory and the `nvcc` toolchain to be available.
+
+```powershell
+cmake -S . -B build-cpu -G "Visual Studio 17 2022" -A x64 -DCT2LF_BACKEND=cpu -DLINGOFUSE_BIN_DIR=<LingoFuse-runtime-dir>
 cmake --build build-cpu --config Release --parallel 16
 
-# GPU variant -> build-gpu\Release (CUDA_PATH points at CUDA 12.x; default archs 61/75/86/89)
-$env:CUDA_PATH = 'C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6'
-cmake -S . -B build-gpu -G "Visual Studio 17 2022" -A x64 `
-  -DCT2LF_BACKEND=gpu -DLINGOFUSE_BIN_DIR="X:/LingoFuse/Binary" `
-  -DCUDA_BIN_DIR="C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.6/bin"
+cmake -S . -B build-gpu -G "Visual Studio 17 2022" -A x64 -DCT2LF_BACKEND=gpu -DLINGOFUSE_BIN_DIR=<LingoFuse-runtime-dir> -DCUDA_BIN_DIR=<CUDA-12.x-bin-dir>
 cmake --build build-gpu --config Release --parallel 16
 ```
 
-The integrated build produces `build-cpu\Release\ct2_lf_service.exe`, `ctranslate2.dll` and the four LingoFuse runtime DLLs; the GPU variant adds `cudart64_12.dll`, `cublas64_12.dll` and `cublasLt64_12.dll`. The upstream CLI `ct2-translator.exe` is also built by default under `build-*\ctranslate2-build\cli\Release\` (copy `ctranslate2.dll` next to it before running); disable it with `-DCT2LF_BUILD_CT2_CLI=OFF`. CTranslate2 is built with `WITH_MKL=OFF`, `WITH_DNNL=OFF`, `WITH_RUY=ON`, `WITH_CUDNN=OFF`, `OPENMP_RUNTIME=COMP` and `BUILD_TESTS=OFF`; the GPU variant adds `WITH_CUDA=ON` and `CMAKE_CUDA_ARCHITECTURES=61-real;75-real;86-real;89-real;86-virtual`. The legacy external-prebuilt fallback remains available with `-DCT2LF_BUNDLED_CT2=OFF -DCT2_ROOT=... -DCT2_LIB=...`; see [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md) for every variable, dependency and model directory detail.
+The integrated build produces `build-cpu\Release\ct2_lf_service.exe`, `ctranslate2.dll` and the four LingoFuse runtime DLLs; the GPU variant also places `cudart64_12.dll`, `cublas64_12.dll` and `cublasLt64_12.dll` next to `Release\`. The upstream CLI `ct2-translator.exe` is built by default under `build-*\ctranslate2-build\cli\Release\` (copy `ctranslate2.dll` next to it before running); disable it with `-DCT2LF_BUILD_CT2_CLI=OFF`. CTranslate2 is built with `WITH_MKL=OFF`, `WITH_DNNL=OFF`, `WITH_RUY=ON`, `WITH_CUDNN=OFF`, `OPENMP_RUNTIME=COMP` and `BUILD_TESTS=OFF`; the GPU variant adds `WITH_CUDA=ON` and `CMAKE_CUDA_ARCHITECTURES=61-real;75-real;86-real;89-real;86-virtual`. The legacy external-prebuilt path remains available with `-DCT2LF_BUNDLED_CT2=OFF -DCT2_ROOT=... -DCT2_LIB=...`. See [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md) for every variable, dependency and model directory detail.
 
-## Verification results
+## Documentation and data sources
 
-On 2026-12-21 AIBASE4 (Windows, no NVIDIA GPU) rebuilt both service variants and reran the Lazarus demo: local `--backend=auto` used the GPU variant with CPU fallback and passed 8/8 (`source-data\demo\_1499_CTranslate2_LCL_result.json`). Translations were `Hello, world! Welcome to CTranslate2 with LingoFuse.` to `欢迎来到CTranslate2 与林道佛斯` and `今天天气很好，我们一起去公园散步吧。` to `It's a nice day today, nice weather today. Let's go for a walk in the park and take a walk in the park.`; timings were 12,375 ms service start, 406 ms en-zh, 704 ms zh-en and 500 ms batch. Forced `--backend gpu` on the GPU variant without a card returns exit code 7. An empty models root with `--no-auto-download` returns exit 2 without creating directories. An empty models root with defaults auto-fetched all 16 files from ModelScope and passed `--check`. A `.part` file truncated to 5 MB resumed and passed `--check`. With models present the downloader only verifies locally and skips without network. The fallback source was also verified: `--model en-zh --source hf --dest <tmp>` downloaded all 8 files from hf-mirror.com in 167.8 s with identical SHA-256 values, then `--check` reported en-zh READY and zh-en NOT_READY as expected.
+- [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md) — integrated CMake build of CTranslate2 + SentencePiece + service, dependencies, LingoFuse runtime and model directory guide.
+- [`docs/MODEL_DEPLOYMENT.md`](docs/MODEL_DEPLOYMENT.md) — backends, `info` fields, model deployment, ModelScope and downloader, troubleshooting.
+- [`clients/pascal/README.md`](clients/pascal/README.md) — Pascal units, compiler flags (Lazarus/FPC, no PascalMake) and method reference.
+- [`demos/CTranslate2Pascal_LCL/README.md`](demos/CTranslate2Pascal_LCL/README.md) — Lazarus demo UI, click path and artifacts.
+- [`source-data/`](source-data/) — build logs, CPU/GPU demo results, explicit CPU/CUDA runs, Delphi compile logs, model SHA-256 values and ModelScope manifest.
+- [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md) — platform and compiler compatibility boundaries.
+- [`LICENSE_OVERVIEW.md`](LICENSE_OVERVIEW.md) — license and third-party attribution overview.
+- [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`LICENSES/README.md`](LICENSES/README.md) — per-component attribution and full license texts.
 
-On HPC888 (NVIDIA GeForce GTX TITAN X 12 GB + Tesla P40 24 GB, driver 561.17, CUDA Toolkit 12.6) the GPU variant with `--backend=gpu` reported `backend=cuda`, `device=cuda:0`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, `models_loaded=2`, `models_ready=true`. `compute_type auto` skipped `int8_float16` and `float16` because CTranslate2 judged efficient computation unsupported on that device and settled on `int8`; explicit `--compute-type float32` also worked (models loaded in 683 ms and 644 ms). The Pascal LCL demo with `--backend=gpu --auto` passed 8/8 (`source-data\gpu\gpu_demo_result.json`): 8,516 ms service start, 297 ms en-zh, 203 ms zh-en and 203 ms batch, translation `欢迎来到CTranslate2 与林多佛斯`. With `--backend=auto` on HPC888 the service selected `cuda:0` automatically. Evidence is under `source-data\gpu\` (`gpu_probe.out`, `probe_auto.out`, `probe_float32.out`, `probe_int8_float16.err`, `probe_float16.err`, `nvidia_smi.txt`, `gpu_demo_result.json`, `gpu_demo_run.log`, `gpu_demo_service.log`, `gpu_demo_screen.png`).
+## Project status and boundaries
 
-On the evening of 2026-12-21, AIBASE5 (Tesla P40 24 GB, driver 551.78, CUDA 12.6 variant) rebuilt the Lazarus/FPC demo and ran two explicit backend selections. `--auto --backend=cpu` selected the `cpu` radio button and passed 8/8 (`source-data\cpu_explicit\result.json`) with `backend=cpu`, `device=cpu`, `compute_type=int8`, `cuda_device_count=0`, 12,312 ms service start, 406 ms en-zh, 609 ms zh-en and 406 ms batch. `--auto --backend=gpu` selected the `gpu` radio button and passed 8/8 (`source-data\gpu_explicit\result.json`) with `backend=cuda`, `device=cuda:0`, `compute_type=int8`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, 12,109 ms service start, 1,203 ms en-zh, 407 ms zh-en and 407 ms batch. The latest screenshots and logs are under `source-data\cpu_explicit\` and `source-data\gpu_explicit\`. Separately, the five Pascal client units passed RAD Studio 37.0 `dcc32.exe` / `dcc64.exe` compile-only compatibility checks for Win32 and Win64 (exit 0); no Delphi demo is provided and Delphi runtime execution was not tested (logs under `source-data\delphi_compile\`).
+- **Windows x64 build and runtime verified**: both the CPU variant and the GPU/CUDA variant were built from the bundled CTranslate2 4.9.4 and SentencePiece 0.2.1 through the root `CMakeLists.txt`.
+- **Explicit CPU and explicit CUDA self-tests passed**: on 2026-12-21 at AIBASE5 (Tesla P40, driver 551.78, CUDA 12.6 variant), the Lazarus/FPC self-test `_1499_CTranslate2_LCL` passed 8/8 with `--auto --backend=cpu` (`backend=cpu`, `device=cpu`, `compute_type=int8`, `cuda_device_count=0`) and 8/8 with `--auto --backend=gpu` (`backend=cuda`, `device=cuda:0`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, `compute_type=int8`). Evidence and screenshots are in `source-data\cpu_explicit\`, `source-data\gpu_explicit\` and `docs/images\`.
+- **Other verification records**: on 2026-12-21 AIBASE1 completed the integrated C++ build for both CPU and CUDA variants, AIBASE5 ran `ct2lf_client --mode demo` 9/9 PASS against the CUDA variant; earlier AIBASE4 CPU fallback and HPC888 GTX TITAN X / Tesla P40 probe records are in `source-data\`. The model downloader was verified for ModelScope auto-fetch, offline `--check`, resume and the hf-mirror fallback.
+- **Pascal compile compatibility**: the five Pascal client units passed RAD Studio 37.0 `dcc32.exe` / `dcc64.exe` compile-only checks for Win32 and Win64 (exit 0); **compile compatibility only, no Delphi demo and no Delphi runtime test**. Runtime verification remains Lazarus/FPC.
+- **Untested boundaries**: only Windows x64 has been built and verified; Linux, macOS and other compilers are untested. Other GPUs, multi-GPU `--gpu-index` and different `compute_type` outcomes depend on actual logs; the CUDA CTranslate2 build uses `WITH_CUDNN=OFF`, so cuDNN paths were not verified; upstream unit tests were not compiled or run (`BUILD_TESTS=OFF`, treated as skipped); no 1000-request long-run stress test, throughput/VRAM benchmark, HTTP bridge, MCP tool or cross-machine `tcp:` mesh was performed.
+- **Model behavior boundary**: OPUS-MT is a small model of roughly 155 million parameters and may repeat or transliterate short sentences; this is model behavior, not an API error.
+- **Release artifacts**: CPU package and split GPU package are on Releases: <https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0>; model weights are never committed to Git or attached as large release files and are downloaded only from the public ModelScope repository.
 
-### Integrated-build verification (2026-12-21, AIBASE1 / AIBASE5)
+## License
 
-- Integrated C++ CPU build: on AIBASE1 (Windows x64, VS2022, CMake 3.31.2, no NVIDIA GPU), the top-level `CMakeLists.txt` configured and built `ct2_lf_service.exe` (638,976 B), `ctranslate2.dll` (3,154,944 B), the four LingoFuse DLLs and `ct2-translator.exe` (263,168 B) from `ctranslate2\`, `third_party\sentencepiece-0.2.1\` and `src\ct2_lf_service.cpp`. Running the Lazarus 4.8 / FPC 3.2.2 demo `_1499_CTranslate2_LCL --auto --backend=cpu` against that build passed 8/8 with `backend=cpu`, `device=cpu`, `compute_type=int8`, `models_loaded=2`; timings were 14,500 ms service start, 407 ms en-zh, 703 ms zh-en and 391 ms for the 3-item batch.
-- Integrated C++ GPU/CUDA build: on AIBASE1, `-DCT2LF_BACKEND=gpu` with CUDA Toolkit 12.6 built the CUDA variant `ct2_lf_service.exe` (641,024 B), `ctranslate2.dll` (45,250,048 B) and staged `cudart64_12.dll`, `cublas64_12.dll`, `cublasLt64_12.dll` plus the four LingoFuse DLLs. The same binaries were copied to shared storage and run on AIBASE5 (Tesla P40, driver 551.78) with `--backend gpu`: `info` reported `backend=cuda`, `device=cuda:0`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, `compute_type=int8`, `models_loaded=2` and `models_ready=true`; `ct2lf_client --mode demo` passed 9/9 (en-zh 384 ms, zh-en 500 ms, mixed batch 1,152 ms).
-- Model downloader and root detection: `python scripts\download_models.py --check --dest <models>` reported both `opus-mt-en-zh` and `opus-mt-zh-en` READY (exit 0); in a simulated release layout (`<root>\scripts\download_models.py` + `<root>\cpu\`), `--check` resolved the default model root to `<root>\models` (NOT_READY, exit 1 with no models present, as expected).
-- Release package smoke test: in the staged CPU package, `scripts\start_service.ps1 -Backend cpu` resolved the package root and selected `cpu\`; `ct2lf_client.exe --mode info` and `--mode shutdown` both succeeded. Final archives and split volumes are attached to Gitee Releases.
+The new source, scripts, demos and documentation in this repository are released under the **MIT License** (see the root [`LICENSE`](LICENSE)). Third-party components retain their own licenses: CTranslate2 MIT, SentencePiece Apache-2.0, LingoFuse MIT, nlohmann/json MIT, OPUS-MT en-zh Apache-2.0 and OPUS-MT zh-en CC-BY-4.0; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`LICENSES/`](LICENSES/README.md). Redistributions must retain the root `LICENSE`, third-party notices, full license texts and source copyright headers. Read the licensing and legal risk checklist above before use.
 
-## Known boundaries
+## About the author
 
-Only Windows x64 has been built and verified; Linux, macOS and other compilers are untested and need independent verification. Delphi coverage is compile-only compatibility with RAD Studio 37.0 `dcc32` / `dcc64` for Win32 and Win64 (exit 0); runtime remains FPC-first and no Delphi demo is included. GPU testing covers the GTX TITAN X on HPC888 (probes and older demo) and the Tesla P40 on AIBASE5 (explicit `--backend=gpu` 8/8 PASS). CTranslate2 reported `cuda_device_count=1` on HPC888 even though `nvidia-smi` lists two GPUs; other GPUs and multi-GPU `--gpu-index` are untested. On the GTX TITAN X, `int8_float16` and `float16` were rejected by CTranslate2 and the service fell back to `int8`; on Tesla P40 `compute_type` settled on `int8`, and newer GPUs may settle differently depending on their actual log. The CUDA CTranslate2 build used `WITH_CUDNN=OFF`, so cuDNN paths were not verified. Upstream CTranslate2 unit tests were not compiled or run (`BUILD_TESTS=OFF`, counted as skipped); verification covers engine compilation and CT2-LF end-to-end service/client paths. OPUS-MT is a small model and may repeat or transliterate short sentences; this is model behavior, not an API error. Long-run 1000-request stress tests, throughput/VRAM benchmarks, the HTTP bridge, MCP tools and cross-machine `tcp:` mesh are not done. LingoFuse source and knowledge base were kept read-only throughout.
+**老张 (GitHub: PassByYou888)**
 
-## License and security
+Author of Pascal / Delphi / Lazarus and cross-language infrastructure, maintainer of LingoFuse, the Z foundation libraries and several open-source projects. CTranslate2-LF was built to connect a mature C++ translation inference engine to a unified LingoFuse service endpoint, so Pascal, C++ and other applications do not each need to carry the engine and models; the CPU/CUDA backends, model downloader, build instructions and verification evidence are published together for review and integration.
 
-Project source is MIT licensed (see [`LICENSE`](LICENSE)). Third-party components and model attribution are listed item by item in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`LICENSES/`](LICENSES/README.md): CTranslate2 MIT, SentencePiece Apache-2.0, LingoFuse MIT, nlohmann/json MIT, OPUS-MT en-zh Apache-2.0 and OPUS-MT zh-en CC-BY-4.0. Model weights live only in the public ModelScope repository and are never committed to Git or attached as large release files. No accounts, passwords or API tokens appear in source, docs, logs or public knowledge pages.
+Issues, PRs and direct integration are welcome. Before adopting it, compile and verify your actual platform, GPU, model and compliance boundaries.
 
-## Data sources and docs
+**2026**, maintained as personal needs require; no product-level SLA is promised.
 
-- [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md): integrated CTranslate2 + SentencePiece + service CMake build, dependencies, LingoFuse runtime and model download directories
-- [`docs/MODEL_DEPLOYMENT.md`](docs/MODEL_DEPLOYMENT.md): backends, `info` fields, deployment, ModelScope and downloader, troubleshooting
-- [`clients/pascal/README.md`](clients/pascal/README.md): Pascal units, compiler flags (Lazarus/FPC, no PascalMake) and method reference
-- [`demos/CTranslate2Pascal_LCL/README.md`](demos/CTranslate2Pascal_LCL/README.md): Lazarus demo UI, click path and artifacts
-- [`source-data/`](source-data/): build logs, CPU/GPU demo results, explicit CPU/CUDA runs, Delphi compile logs, model SHA-256 and ModelScope manifest
-- Gitee Releases packages: <https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0>
-- ModelScope model repository: <https://www.modelscope.cn/models/PassByYou888/ctranslate2-lf-models>
+---
+
+## All demo screenshots
+
+The two screenshots below are real runs of the Lazarus/FPC self-test `_1499_CTranslate2_LCL` on AIBASE5 for explicit CPU and explicit CUDA; they are not `auto` fallback captures.
+
+### Lazarus/FPC · explicit CPU mode
+
+**Explicitly selected cpu backend: `backend=cpu`, `device=cpu`, `compute_type=int8`, `cuda_device_count=0`; all 8 checks PASS; service_start 12,312 ms, en-to-zh 406 ms, zh-to-en 609 ms, batch of 3 sentences 406 ms.**
+
+![Pascal LCL self-test on AIBASE5 with explicit CPU](docs/images/ct2lf_pascal_demo_cpu.png)
+
+### Lazarus/FPC · explicit CUDA mode
+
+**Explicitly selected gpu backend: `backend=cuda`, `device=cuda:0`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, `compute_type=int8`; all 8 checks PASS; service_start 12,109 ms, en-to-zh 1,203 ms, zh-to-en 407 ms, batch of 3 sentences 407 ms.**
+
+![Pascal LCL self-test on AIBASE5 with explicit CUDA](docs/images/ct2lf_pascal_demo_gpu.png)
