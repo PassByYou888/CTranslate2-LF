@@ -1,0 +1,31 @@
+19:06:11.082  === demo 1499_CTranslate2_LCL (CTranslate2 x LingoFuse, LCL) ===
+19:06:11.103  exe: Q:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe
+19:06:11.103  time: 2026-12-21 19:06:11
+19:06:11.103  backend choice: auto
+19:06:11.103  mode: --auto (unattended)
+19:06:11.104  service exe: Q:\CTranslate2Pascal_Demo\Binary\gpu\ct2_lf_service.exe
+19:06:11.104  service variant: gpu  backend: auto
+19:06:11.104  models root: Q:\CTranslate2Pascal_Demo\Binary\models
+19:06:11.105  service log: Q:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL_service.log
+19:06:11.105  command line: "Q:\CTranslate2Pascal_Demo\Binary\gpu\ct2_lf_service.exe" --backend auto --endpoint ipc:ct2 --app CT2 --models "Q:\CTranslate2Pascal_Demo\Binary\models"
+19:06:23.480  [PASS] service_start  12375 ms  started: CT2-LF 0.3.0  backend=cpu (auto -> cpu)  compute=int8  threads=2x4  models=2
+19:06:23.581  [PASS] info_backend  109 ms  service=CT2-LF version=0.3.0 backend=cpu device=cpu variant=gpu requested=auto compute=int8 available=[cpu] models=2 threads=2x4
+19:06:23.682  [PASS] list_models  94 ms  opus-mt-en-zh  [en-zh]  loaded=cpu/int8; opus-mt-zh-en  [zh-en]  loaded=cpu/int8
+19:06:24.084  [PASS] translate_en_zh  406 ms  [opus-mt-en-zh en-zh] 欢迎来到CTranslate2 与林道佛斯  (src=17 tgt=14 ms=307.0) wall=406 ms
+19:06:24.789  [PASS] translate_zh_en  704 ms  [opus-mt-zh-en zh-en] It's a nice day today, nice weather today. Let's go for a walk in the park and take a walk in the park.  (src=10 tgt=30 ms=638.0) wall=704 ms
+19:06:24.889  [PASS] tokenize  109 ms  model=opus-mt-en-zh direction=en-zh prefix=>>cmn_Hans<< tokens=13
+19:06:25.393  [PASS] translate_batch  500 ms  items=3 wall=500 ms
+19:06:25.493  [PASS] error_model_not_found  94 ms  ok=false code=model_not_found message=unknown model: no-such-model
+19:06:25.493  === summary: 8/8 PASS ===
+19:06:25.522  stage: render rows
+19:06:25.549  stage: save result
+19:06:25.549  save: json fields built
+19:06:25.549  save: json bytes=3645
+19:06:25.555  result written: Q:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL_result.json
+19:06:25.555  stage: pump
+19:06:25.978  stage: finish
+19:06:25.979  自检完成：8/8 PASS  后端=auto
+19:06:26.449  screenshot: true path=printwindow size=1256x899 -> Q:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL_screen.png
+19:06:27.062  stopping service started by this demo...
+19:06:32.090  stop_service: service stopped running=false
+19:06:33.235  === demo closed ===

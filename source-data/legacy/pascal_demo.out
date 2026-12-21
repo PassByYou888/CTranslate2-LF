@@ -1,0 +1,43 @@
+Console Output = True
+endpoint=ipc:ct2 app=CT2 mode=demo
+Quiet = True
+Wait Connection ReadyOk = False
+Wait Connection TimeOut = 5.00
+LF_PrepareClient: KeepAlive("ipc:ct2",0,"LingoFuse@Tag=1")
+Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+Connection ipc:ct2:0 Succeeded
+ipc:ct2:0 Disconnected
+Connection ipc:ct2:0 Succeeded
+Ready Network: "ipc:ct2"
+[OK] service discovered: CT2
+=== CT2-LF Pascal client demo (LingoFuse, App=CT2) ===
+-- info --
+{"api":"info","data":{"app":"CT2","compute_type":"int8","ct2":"767f1168 (local CPU/Ruy build)","device":"cpu","endpoint":"ipc:ct2","errors":0,"inter_threads":2,"intra_threads":4,"max_concurrent":2,"models_loaded":2,"protocol":1,"requests":0,"service":"CT2-LF","uptime_s":134.779,"version":"0.1.0"},"meta":{"api":"info","elapsed_ms":0.0,"ts":1797845328},"ok":true,"v":1}
+[PASS] info ok + service name
+-- list_models --
+{"api":"list_models","data":{"default":"auto","models":[{"aliases":["en-zh"],"compute_type":"int8","device":"cpu","direction":"en-zh","id":"opus-mt-en-zh","loaded":true,"path":"D:\\git\\CTranslate2\\local_resources\\models\\opus-mt-en-zh","prefix":">>cmn_Hans<<"},{"aliases":["zh-en"],"compute_type":"int8","device":"cpu","direction":"zh-en","id":"opus-mt-zh-en","loaded":true,"path":"D:\\git\\CTranslate2\\local_resources\\models\\opus-mt-zh-en","prefix":""}]},"meta":{"api":"list_models","elapsed_ms":0.0,"ts":1797845328},"ok":true,"v":1}
+[PASS] list_models lists both models
+-- translate en->zh (auto) --
+{"api":"translate","data":{"direction":"en-zh","elapsed_ms":216.0,"model":"opus-mt-en-zh","source_tokens":13,"target_tokens":8,"text":"各位好,这是本地小翻译测试"},"meta":{"api":"translate","elapsed_ms":216.0,"ts":1797845328},"ok":true,"v":1}
+[PASS] en->zh baseline translation
+-- translate zh->en (auto) --
+{"api":"translate","data":{"direction":"zh-en","elapsed_ms":571.0,"model":"opus-mt-zh-en","source_tokens":16,"target_tokens":25,"text":"The knowledge base needs to be maintained on a continuous and ongoing basis, with key lessons being documented after each effort is completed."},"meta":{"api":"translate","elapsed_ms":571.0,"ts":1797845329},"ok":true,"v":1}
+[PASS] zh->en baseline translation
+[PASS] explicit model id accepted
+-- translate_batch (mixed auto) --
+{"api":"translate_batch","data":{"results":[{"direction":"en-zh","elapsed_ms":148.0,"model":"opus-mt-en-zh","source_tokens":13,"target_tokens":8,"text":"各位好,这是本地小翻译测试"},{"direction":"zh-en","elapsed_ms":541.0,"model":"opus-mt-zh-en","source_tokens":16,"target_tokens":25,"text":"The knowledge base needs to be maintained on a continuous and ongoing basis, with key lessons being documented after each effort is completed."},{"direction":"en-zh","elapsed_ms":366.0,"model":"opus-mt-en-zh","source_tokens":4,"target_tokens":24,"text":"早安,早安,早安! 早安,早安! 早安! 早安"}]},"meta":{"api":"translate_batch","elapsed_ms":1055.0,"ts":1797845330},"ok":true,"v":1}
+[PASS] batch keeps order and auto direction per item
+-- tokenize --
+{"api":"tokenize","data":{"direction":"en-zh","model":"opus-mt-en-zh","prefix":">>cmn_Hans<<","tokens":["▁Hello",",","▁world","!","▁This","▁is","▁a","▁small","▁local","▁translation","▁test","."]},"meta":{"api":"tokenize","elapsed_ms":0.0,"ts":1797845330},"ok":true,"v":1}
+[PASS] tokenize returns sentencepiece pieces
+-- error path: unknown model --
+{"api":"translate","error":{"code":"model_not_found","message":"unknown model: no-such-model"},"meta":{"api":"translate","elapsed_ms":140.0,"ts":1797845330},"ok":false,"v":1}
+[PASS] unknown model returns model_not_found
+[PASS] empty text is tolerated
+=== demo finished: pass=9 fail=0 calls=9 ===
+ipc:ct2:0 Disconnected
+hint: Data handle pool "18" handles automatically freed.
+...
+hint: automatically free handles api "translate" parameter.
+hint: automatically free handles result for app:CT2 api:translate
+LingoFuse Main Thread Exit

@@ -1,0 +1,70 @@
+[ct2.service] CT2-LF 0.1.0 ct2=767f1168 (local CPU/Ruy build) device=cpu compute_type=int8
+[ct2.service] models root: D:\git\CTranslate2\local_resources\models
+[ct2.service] loaded model opus-mt-en-zh direction=en-zh compute_type=int8 inter_threads=2 intra_threads=4 in 681 ms
+[ct2.service] loaded model opus-mt-zh-en direction=zh-en compute_type=int8 inter_threads=2 intra_threads=4 in 726 ms
+Quiet = True
+LF_PrepareService: Service("ipc:ct2","ipc:ct2",0,"LingoFuse@Tag=1")
+LF_PrepareClient: KeepAlive("ipc:ct2",0,"LingoFuse@Tag=2")
+[ct2.service] exposed translate
+[ct2.service] exposed translate_batch
+[ct2.service] exposed list_models
+[ct2.service] exposed info
+[ct2.service] exposed tokenize
+[ct2.service] exposed shutdown
+Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+[IPC] Checking if queue "ct20" is already occupied...
+[IPC] Queue "ct20" does not exist – ready to create a new service
+[IPC] Creating new IPC service queue "ct20" ...
+[IPC] Server successfully started on queue "ct20"
+LingoFuse Service Listening: "ipc:ct2" OK, Host: "ipc:ct2"
+Connection ipc:ct2:0 Succeeded
+ipc:ct2:0 Disconnected
+Connection ipc:ct2:0 Succeeded
+Ready Network: "ipc:ct2"
+LingoFuse Service Link Succeeded IO "resp_7536_1_7cc5dd4c532c-Virtual(1:1:1:1:1:1:1:1)"
+APP CT2 "CT2-LF CTranslate2 translation service" Ready OK, Connection "ipc:ct2"
+  (call) (translate) "translate ... w text out"
+  (call) (translate_batch) "translate a JSON array of UTF-8 texts"
+  (call) (list_models) "list registered models and load state"
+  (call) (info) "service version, device, thread budget and stats"
+  (call) (tokenize) "split text into SentencePiece tokens"
+  (call) (shutdown) "stop the service"
+[ct2.service] ready: endpoint=ipc:ct2 app=CT2 models=2
+[LF] Quiet = True
+[LF] LF_PrepareService: Service("ipc:ct2","ipc:ct2",0,"LingoFuse@Tag=1")
+[LF] LF_PrepareClient: KeepAlive("ipc:ct2",0,"LingoFuse@Tag=2")
+[LF] Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+[LF] [IPC] Checking if queue "ct20" is already occupied...
+[LF] [IPC] Queue "ct20" does not exist – ready to create a new service
+[LF] [IPC] Creating new IPC service queue "ct20" ...
+[LF] [IPC] Server successfully started on queue "ct20"
+[LF] LingoFuse Service Listening: "ipc:ct2" OK, Host: "ipc:ct2"
+[LF] Connection ipc:ct2:0 Succeeded
+[LF] ipc:ct2:0 Disconnected
+[LF] Connection ipc:ct2:0 Succeeded
+[LF] Ready Network: "ipc:ct2"
+[LF] LingoFuse Service Link Succeeded IO "resp_7536_1_7cc5dd4c532c-Virtual(1:1:1:1:1:1:1:1)"
+[LF] APP CT2 "CT2-LF CTranslate2 translation service" Ready OK, Connection "ipc:ct2"
+[LF]   (call) (translate) "translate ... w text out"
+[LF]   (call) (translate_batch) "translate a JSON array of UTF-8 texts"
+[LF]   (call) (list_models) "list registered models and load state"
+[LF]   (call) (info) "service version, device, thread budget and stats"
+[LF]   (call) (tokenize) "split text into SentencePiece tokens"
+[LF]   (call) (shutdown) "stop the service"
+LingoFuse Service Link Succeeded IO "resp_4480_1_7ce391df81d4-Virtual(1:1:1:1:1:1:1:1)"
+[LF] LingoFuse Service Link Succeeded IO "resp_4480_1_7ce391df81d4-Virtual(1:1:1:1:1:1:1:1)"
+LingoFuse Service User-out IO "resp_4480_1_7ce391df81d4-Virtual(1:1:1:1:1:1:1:1)"[LF] LingoFuse Service User-out IO "resp_4480_1_7ce391df81d4-Virtual(1:1:1:1:1:1:1:1)"
+
+LingoFuse Service Link Succeeded IO "resp_12364_1_7ce911741554-Virtual(1:1:1:1:1:1:1:1)"
+[LF] LingoFuse Service Link Succeeded IO "resp_12364_1_7ce911741554-Virtual(1:1:1:1:1:1:1:1)"
+LingoFuse Service User-out IO "resp_12364_1_7ce911741554-Virtual(1:1:1:1:1:1:1:1)"
+[LF] LingoFuse Service User-out IO "resp_12364_1_7ce911741554-Virtual(1:1:1:1:1:1:1:1)"
+LingoFuse Service Link Succeeded IO "resp_9528_1_7ceae8a3b0b0-Virtual(1:1:1:1:1:1:1:1)"
+[LF] LingoFuse Service Link Succeeded IO "resp_9528_1_7ceae8a3b0b0-Virtual(1:1:1:1:1:1:1:1)"
+[ct2.service] shutting down
+ipc:ct2:0 Disconnected
+LingoFuse Service User-out IO "resp_7536_1_7cc5dd4c532c-Virtual(1:1:1:1:1:1:1:1)"
+LingoFuse Service User-out IO "resp_9528_1_7ceae8a3b0b0-Virtual(1:1:1:1:1:1:1:1)"
+LingoFuse Service Listening: "ipc:ct2:0" Stop
+LingoFuse Main Thread Exit
+[ct2.service] stopped

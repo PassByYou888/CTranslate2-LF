@@ -1,0 +1,11 @@
+# CTranslate2-LF (CT2-LF) for LLM crawlers
+
+Project: CTranslate2-LF (CT2-LF), version 0.3.0.
+Purpose: Local CTranslate2 translation service exposed through LingoFuse as App `CT2` on endpoint `ipc:ct2`, consumed by Pascal (Lazarus/FPC/Delphi) and other LingoFuse clients.
+Key components: C++ service `src/ct2_lf_service.cpp` (6 APIs: translate, translate_batch, list_models, info, tokenize, shutdown), CPU and CUDA backend variants, Pascal client units under `clients/pascal/`, Lazarus LCL demo under `demos/CTranslate2Pascal_LCL/`, model downloader `download_models.py` and `scripts/download_models.py`.
+Models: OPUS-MT en-zh (Apache-2.0) and zh-en (CC-BY-4.0), fetched from public ModelScope repository `PassByYou888/ctranslate2-lf-models` (revision `master`), never stored in Git.
+Runtime: Windows x64. CPU variant tested on AIBASE4 (8/8 Pascal demo checks PASS). GPU variant tested on HPC888 with NVIDIA GTX TITAN X, CUDA driver 561.17, selecting `backend=cuda`, `device=cuda:0`, `compute_type=int8` (automatic fallback from int8_float16/float16 unsupported on that GPU), 8/8 Pascal demo checks PASS.
+Docs: `README.md`, `README_EN.md`, `docs/MODEL_DEPLOYMENT.md`, `clients/pascal/README.md`, `demos/CTranslate2Pascal_LCL/README.md`, `THIRD_PARTY_NOTICES.md`, `LICENSES/`.
+Evidence: `source-data/build/`, `source-data/demo/`, `source-data/gpu/`, `source-data/model/`, `source-data/legacy/`.
+Prebuilt binaries: distributed through GitHub Releases only; not committed. Model weights are never bundled; run `python download_models.py --check` then `python download_models.py`.
+Credentials: none in this repository. ModelScope download is anonymous/public.

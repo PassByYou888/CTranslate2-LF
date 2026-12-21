@@ -1,0 +1,31 @@
+19:07:50.383  === demo 1499_CTranslate2_LCL (CTranslate2 x LingoFuse, LCL) ===
+19:07:50.384  exe: D:\CoreLibrary\_ct2_gpu_test\demo\Binary\_1499_CTranslate2_LCL.exe
+19:07:50.384  time: 2026-12-21 19:07:50
+19:07:50.384  backend choice: gpu
+19:07:50.384  mode: --auto (unattended)
+19:07:50.384  service exe: D:\CoreLibrary\_ct2_gpu_test\demo\Binary\gpu\ct2_lf_service.exe
+19:07:50.384  service variant: gpu  backend: gpu
+19:07:50.384  models root: D:\CoreLibrary\_ct2_gpu_test\demo\Binary\models
+19:07:50.384  service log: D:\CoreLibrary\_ct2_gpu_test\demo\Binary\_1499_CTranslate2_LCL_service.log
+19:07:50.384  command line: "D:\CoreLibrary\_ct2_gpu_test\demo\Binary\gpu\ct2_lf_service.exe" --backend gpu --endpoint ipc:ct2 --app CT2 --models "D:\CoreLibrary\_ct2_gpu_test\demo\Binary\models"
+19:07:58.893  [PASS] service_start  8516 ms  started: CT2-LF 0.3.0  backend=cuda (gpu -> cuda:0)  compute=int8  threads=2x4  models=2
+19:07:58.994  [PASS] info_backend  94 ms  service=CT2-LF version=0.3.0 backend=cuda device=cuda:0 variant=gpu requested=gpu compute=int8 available=[cpu,cuda] models=2 threads=2x4
+19:07:59.095  [PASS] list_models  109 ms  opus-mt-en-zh  [en-zh]  loaded=cuda:0/int8; opus-mt-zh-en  [zh-en]  loaded=cuda:0/int8
+19:07:59.398  [PASS] translate_en_zh  297 ms  [opus-mt-en-zh en-zh] 欢迎来到CTranslate2 与林多佛斯  (src=17 tgt=14 ms=207.0) wall=297 ms
+19:07:59.600  [PASS] translate_zh_en  203 ms  [opus-mt-zh-en zh-en] It's a nice day today, nice weather today. Let's go for a walk in the park park.  (src=10 tgt=24 ms=84.0) wall=203 ms
+19:07:59.701  [PASS] tokenize  110 ms  model=opus-mt-en-zh direction=en-zh prefix=>>cmn_Hans<< tokens=13
+19:07:59.903  [PASS] translate_batch  203 ms  items=3 wall=203 ms
+19:08:00.004  [PASS] error_model_not_found  93 ms  ok=false code=model_not_found message=unknown model: no-such-model
+19:08:00.004  === summary: 8/8 PASS ===
+19:08:00.074  stage: render rows
+19:08:00.104  stage: save result
+19:08:00.104  save: json fields built
+19:08:00.105  save: json bytes=3548
+19:08:00.105  result written: D:\CoreLibrary\_ct2_gpu_test\demo\Binary\_1499_CTranslate2_LCL_result.json
+19:08:00.105  stage: pump
+19:08:00.626  stage: finish
+19:08:00.627  自检完成：8/8 PASS  后端=gpu
+19:08:01.063  screenshot: true path=printwindow size=1256x899 -> D:\CoreLibrary\_ct2_gpu_test\demo\Binary\_1499_CTranslate2_LCL_screen.png
+19:08:01.673  stopping service started by this demo...
+19:08:04.889  stop_service: service stopped running=false
+19:08:06.139  === demo closed ===

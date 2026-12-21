@@ -1,0 +1,18 @@
+Console Output = True
+endpoint=ipc:ct2 app=CT2 mode=shutdown
+Quiet = True
+Wait Connection ReadyOk = False
+Wait Connection TimeOut = 5.00
+LF_PrepareClient: KeepAlive("ipc:ct2",0,"LingoFuse@Tag=1")
+Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+Connection ipc:ct2:0 Succeeded
+ipc:ct2:0 Disconnected
+Connection ipc:ct2:0 Succeeded
+Ready Network: "ipc:ct2"
+[OK] service discovered: CT2
+{"api":"shutdown","data":{"stopping":true},"meta":{"api":"shutdown","elapsed_ms":0.0,"ts":1797845359},"ok":true,"v":1}
+ipc:ct2:0 Disconnected
+hint: Data handle pool "2" handles automatically freed.
+hint: automatically free handles api "shutdown" parameter.
+hint: automatically free handles result for app:CT2 api:shutdown
+LingoFuse Main Thread Exit

@@ -1,0 +1,3 @@
+[ct2.service] skip model opus-mt-en-zh: cannot create translator on cuda:0: float16: Requested float16 compute type, but the target device or backend do not support efficient float16 computation.
+[ct2.service] skip model opus-mt-zh-en: cannot create translator on cuda:0: float16: Requested float16 compute type, but the target device or backend do not support efficient float16 computation.
+[ct2.service] model init failed: no usable model found under D:\CoreLibrary\_ct2_gpu_test\deploy\models

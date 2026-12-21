@@ -1,0 +1,47 @@
+# ---- model weights: never commit (fetched from ModelScope by download_models.py) ----
+models/
+deploy/models/
+*.part
+*.bin
+*.safetensors
+*.gguf
+
+# ---- build outputs ----
+build/
+build-*/
+build-cuda/
+third_party/sentencepiece-build/
+*.obj
+*.o
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.dcu
+*.ppu
+*.exe
+*.dll
+
+# ---- deploy runtime binaries (release assets only) ----
+deploy/cpu/
+deploy/gpu/
+deploy/logs/
+deploy/ct2lf_client.exe
+deploy/download_models.py
+deploy/scripts/
+
+# ---- run logs and local scratch ----
+*.log
+*.out
+*.err
+Temp/
+Binary/
+*.tmp
+__pycache__/
+*.pyc
+
+# ---- exceptions: evidence kept in source-data and demo sources ----
+!source-data/
+!source-data/**
+!third_party/sentencepiece-0.2.1/
+!demos/CTranslate2Pascal_LCL/
