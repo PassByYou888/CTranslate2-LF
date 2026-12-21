@@ -1,0 +1,256 @@
+[svc] [ct2.service] CT2-LF 0.2.0 ct2=767f1168 (CUDA 12.6 build, CPU/Ruy fallback) variant=gpu backend=auto -> cpu[CUDA probe: CTranslate2 reports 0 CUDA devices (no NVIDIA GPU / driver)] compute_type=auto
+[svc] [ct2.service] models root: Q:\CTranslate2Pascal_Demo\Binary\models
+[svc] [ct2.service] compute_type int8 on cpu
+[svc] [ct2.service] loaded model opus-mt-en-zh direction=en-zh device=cpu compute_type=int8 inter_threads=2 intra_threads=4 in 789 ms
+[svc] [ct2.service] loaded model opus-mt-zh-en direction=zh-en device=cpu compute_type=int8 inter_threads=2 intra_threads=4 in 882 ms
+[svc] Quiet = True
+[svc] LF_PrepareService: Service("ipc:ct2","ipc:ct2",0,"LingoFuse@Tag=1")
+[svc] LF_PrepareClient: KeepAlive("ipc:ct2",0,"LingoFuse@Tag=2")
+[svc] [ct2.service] exposed translate
+[svc] [ct2.service] exposed translate_batch
+[svc] [ct2.service] exposed list_models
+[svc] [ct2.service] exposed info
+[svc] [ct2.service] exposed tokenize
+[svc] [ct2.service] exposed shutdown
+[svc] Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+[svc] [IPC] Checking if queue "ct20" is already occupied...
+[svc] [IPC] Queue "ct20" does not exist – ready to create a new service
+[svc] [IPC] Creating new IPC service queue "ct20" ...
+[svc] [IPC] Server successfully started on queue "ct20"
+[svc] LingoFuse Service Listening: "ipc:ct2" OK, Host: "ipc:ct2"
+[svc] Connection ipc:ct2:0 Succeeded
+[svc] ipc:ct2:0 Disconnected
+[svc] Connection ipc:ct2:0 Succeeded
+[svc] Ready Network: "ipc:ct2"
+[svc] LingoFuse Service Link Succeeded IO "resp_11640_1_80eff4264368-Virtual(1:1:1:1:1:1:1:1)"
+[svc] LingoFuse Service Link Succeeded IO "resp_5556_1_80eff48cea50-Virtual(1:1:1:1:1:1:1:1)"
+[svc] APP CT2 "CT2-LF CTranslate2 translation service" Ready OK, Connection "ipc:ct2"
+[svc]   (call) (translate) "translate ... w text out"
+[svc]   (call) (translate_batch) "translate a JSON array of UTF-8 texts"
+[svc]   (call) (list_models) "list registered models and load state"
+[svc]   (call) (info) "service version, device, thread budget and stats"
+[svc]   (call) (tokenize) "split text into SentencePiece tokens"
+[svc]   (call) (shutdown) "stop the service"
+[svc] [ct2.service] ready: endpoint=ipc:ct2 app=CT2 backend=cpu device=cpu compute_type=int8 models=2
+[svc] [LF] Quiet = True
+[svc] [LF] LF_PrepareService: Service("ipc:ct2","ipc:ct2",0,"LingoFuse@Tag=1")
+[svc] [LF] LF_PrepareClient: KeepAlive("ipc:ct2",0,"LingoFuse@Tag=2")
+[svc] [LF] Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+[svc] [LF] [IPC] Checking if queue "ct20" is already occupied...
+[svc] [LF] [IPC] Queue "ct20" does not exist – ready to create a new service
+[svc] [LF] [IPC] Creating new IPC service queue "ct20" ...
+[svc] [LF] [IPC] Server successfully started on queue "ct20"
+[svc] [LF] LingoFuse Service Listening: "ipc:ct2" OK, Host: "ipc:ct2"
+[svc] [LF] Connection ipc:ct2:0 Succeeded
+[svc] [LF] ipc:ct2:0 Disconnected
+[svc] [LF] Connection ipc:ct2:0 Succeeded
+[svc] [LF] Ready Network: "ipc:ct2"
+[svc] [LF] LingoFuse Service Link Succeeded IO "resp_11640_1_80eff4264368-Virtual(1:1:1:1:1:1:1:1)"
+[svc] [LF] LingoFuse Service Link Succeeded IO "resp_5556_1_80eff48cea50-Virtual(1:1:1:1:1:1:1:1)"
+[svc] [LF] APP CT2 "CT2-LF CTranslate2 translation service" Ready OK, Connection "ipc:ct2"
+[svc] [LF]   (call) (translate) "translate ... w text out"
+[svc] [LF]   (call) (translate_batch) "translate a JSON array of UTF-8 texts"
+[svc] [LF]   (call) (list_models) "list registered models and load state"
+[svc] [LF]   (call) (info) "service version, device, thread budget and stats"
+[svc] [LF]   (call) (tokenize) "split text into SentencePiece tokens"
+[svc] [LF]   (call) (shutdown) "stop the service"
+[svc] [ct2.service] translate -> model_not_found: unknown model: no-such-model
+[svc] [ct2.service] shutting down
+[svc] ipc:ct2:0 Disconnected
+[svc] LingoFuse Service User-out IO "resp_5556_1_80eff48cea50-Virtual(1:1:1:1:1:1:1:1)"
+[svc] LingoFuse Service User-out IO "resp_11640_1_80eff4264368-Virtual(1:1:1:1:1:1:1:1)"
+[svc] LingoFuse Service Listening: "ipc:ct2:0" Stop
+[svc] LingoFuse Main Thread Exit
+[svc] [ct2.service] stopped
+[svc] [ct2.service] CT2-LF 0.3.0 ct2=767f1168 (CUDA 12.6 build, CPU/Ruy fallback) variant=gpu backend=auto -> cpu[CUDA probe: CTranslate2 reports 0 CUDA devices (no NVIDIA GPU / driver)] compute_type=auto
+[svc] [ct2.service] models root: Q:\CTranslate2Pascal_Demo\Binary\models
+[svc] [ct2.service] compute_type int8 on cpu
+[svc] [ct2.service] loaded model opus-mt-en-zh direction=en-zh device=cpu compute_type=int8 inter_threads=2 intra_threads=4 in 798 ms
+[svc] [ct2.service] loaded model opus-mt-zh-en direction=zh-en device=cpu compute_type=int8 inter_threads=2 intra_threads=4 in 841 ms
+[svc] Quiet = True
+[svc] LF_PrepareService: Service("ipc:ct2","ipc:ct2",0,"LingoFuse@Tag=1")
+[svc] LF_PrepareClient: KeepAlive("ipc:ct2",0,"LingoFuse@Tag=2")
+[svc] [ct2.service] exposed translate
+[svc] [ct2.service] exposed translate_batch
+[svc] [ct2.service] exposed list_models
+[svc] [ct2.service] exposed info
+[svc] [ct2.service] exposed tokenize
+[svc] [ct2.service] exposed shutdown
+[svc] Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+[svc] [IPC] Checking if queue "ct20" is already occupied...
+[svc] [IPC] Queue "ct20" does not exist – ready to create a new service
+[svc] [IPC] Creating new IPC service queue "ct20" ...
+[svc] [IPC] Server successfully started on queue "ct20"
+[svc] LingoFuse Service Listening: "ipc:ct2" OK, Host: "ipc:ct2"
+[svc] Connection ipc:ct2:0 Succeeded
+[svc] ipc:ct2:0 Disconnected
+[svc] Connection ipc:ct2:0 Succeeded
+[svc] Ready Network: "ipc:ct2"
+[svc] LingoFuse Service Link Succeeded IO "resp_9660_1_82363db64b08-Virtual(1:1:1:1:1:1:1:1)"
+[svc] APP CT2 "CT2-LF CTranslate2 translation service" Ready OK, Connection "ipc:ct2"
+[svc]   (call) (translate) "translate ... w text out"
+[svc]   (call) (translate_batch) "translate a JSON array of UTF-8 texts"
+[svc]   (call) (list_models) "list registered models and load state"
+[svc]   (call) (info) "service version, device, thread budget and stats"
+[svc]   (call) (tokenize) "split text into SentencePiece tokens"
+[svc]   (call) (shutdown) "stop the service"
+[svc] [ct2.service] ready: endpoint=ipc:ct2 app=CT2 backend=cpu device=cpu compute_type=int8 models=2 auto_fetch=on source=modelscope
+[svc] [LF] Quiet = True
+[svc] [LF] LF_PrepareService: Service("ipc:ct2","ipc:ct2",0,"LingoFuse@Tag=1")
+[svc] [LF] LF_PrepareClient: KeepAlive("ipc:ct2",0,"LingoFuse@Tag=2")
+[svc] [LF] Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+[svc] [LF] [IPC] Checking if queue "ct20" is already occupied...
+[svc] [LF] [IPC] Queue "ct20" does not exist – ready to create a new service
+[svc] [LF] [IPC] Creating new IPC service queue "ct20" ...
+[svc] [LF] [IPC] Server successfully started on queue "ct20"
+[svc] [LF] LingoFuse Service Listening: "ipc:ct2" OK, Host: "ipc:ct2"
+[svc] [LF] Connection ipc:ct2:0 Succeeded
+[svc] [LF] ipc:ct2:0 Disconnected
+[svc] [LF] Connection ipc:ct2:0 Succeeded
+[svc] [LF] Ready Network: "ipc:ct2"
+[svc] [LF] LingoFuse Service Link Succeeded IO "resp_9660_1_82363db64b08-Virtual(1:1:1:1:1:1:1:1)"
+[svc] [LF] APP CT2 "CT2-LF CTranslate2 translation service" Ready OK, Connection "ipc:ct2"
+[svc] [LF]   (call) (translate) "translate ... w text out"
+[svc] [LF]   (call) (translate_batch) "translate a JSON array of UTF-8 texts"
+[svc] [LF]   (call) (list_models) "list registered models and load state"
+[svc] [LF]   (call) (info) "service version, device, thread budget and stats"
+[svc] [LF]   (call) (tokenize) "split text into SentencePiece tokens"
+[svc] [LF]   (call) (shutdown) "stop the service"
+[svc] LingoFuse Service Link Succeeded IO "resp_5536_1_8236e2b78554-Virtual(1:1:1:1:1:1:1:1)"
+[svc] [LF] LingoFuse Service Link Succeeded IO "resp_5536_1_8236e2b78554-Virtual(1:1:1:1:1:1:1:1)"
+[svc] [ct2.service] translate -> model_not_found: unknown model: no-such-model
+[svc] [ct2.service] shutting down
+[svc] ipc:ct2:0 Disconnected
+[svc] LingoFuse Service User-out IO "resp_9660_1_82363db64b08-Virtual(1:1:1:1:1:1:1:1)"
+[svc] LingoFuse Service User-out IO "resp_5536_1_8236e2b78554-Virtual(1:1:1:1:1:1:1:1)"
+[svc] LingoFuse Service Listening: "ipc:ct2:0" Stop
+[svc] LingoFuse Main Thread Exit
+[svc] [ct2.service] stopped
+[svc] [ct2.service] CT2-LF 0.3.0 ct2=767f1168 (local CPU/Ruy build) variant=cpu backend=cpu -> cpu[forced by --backend cpu] compute_type=auto
+[svc] [ct2.service] models root: Q:\CTranslate2Pascal_Demo\Binary\models
+[svc] [ct2.service] compute_type int8 on cpu
+[svc] [ct2.service] loaded model opus-mt-en-zh direction=en-zh device=cpu compute_type=int8 inter_threads=2 intra_threads=4 in 2320 ms
+[svc] [ct2.service] loaded model opus-mt-zh-en direction=zh-en device=cpu compute_type=int8 inter_threads=2 intra_threads=4 in 1443 ms
+[svc] Quiet = True
+[svc] LF_PrepareService: Service("ipc:ct2","ipc:ct2",0,"LingoFuse@Tag=1")
+[svc] LF_PrepareClient: KeepAlive("ipc:ct2",0,"LingoFuse@Tag=2")
+[svc] [ct2.service] exposed translate
+[svc] [ct2.service] exposed translate_batch
+[svc] [ct2.service] exposed list_models
+[svc] [ct2.service] exposed info
+[svc] [ct2.service] exposed tokenize
+[svc] [ct2.service] exposed shutdown
+[svc] Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+[svc] [IPC] Checking if queue "ct20" is already occupied...
+[svc] [IPC] Queue "ct20" does not exist – ready to create a new service
+[svc] [IPC] Creating new IPC service queue "ct20" ...
+[svc] [IPC] Server successfully started on queue "ct20"
+[svc] LingoFuse Service Listening: "ipc:ct2" OK, Host: "ipc:ct2"
+[svc] Connection ipc:ct2:0 Succeeded
+[svc] ipc:ct2:0 Disconnected
+[svc] Connection ipc:ct2:0 Succeeded
+[svc] Ready Network: "ipc:ct2"
+[svc] LingoFuse Service Link Succeeded IO "resp_8860_1_76c6c3e988-Virtual(1:1:1:1:1:1:1:1)"
+[svc] APP CT2 "CT2-LF CTranslate2 translation service" Ready OK, Connection "ipc:ct2"
+[svc]   (call) (translate) "translate ... w text out"
+[svc]   (call) (translate_batch) "translate a JSON array of UTF-8 texts"
+[svc]   (call) (list_models) "list registered models and load state"
+[svc]   (call) (info) "service version, device, thread budget and stats"
+[svc]   (call) (tokenize) "split text into SentencePiece tokens"
+[svc]   (call) (shutdown) "stop the service"
+[svc] LingoFuse Service Link Succeeded IO "resp_1972_1_76ee3179e0-Virtual(1:1:1:1:1:1:1:1)"
+[svc] [ct2.service] ready: endpoint=ipc:ct2 app=CT2 backend=cpu device=cpu compute_type=int8 models=2 auto_fetch=on source=modelscope
+[svc] [LF] Quiet = True
+[svc] [LF] LF_PrepareService: Service("ipc:ct2","ipc:ct2",0,"LingoFuse@Tag=1")
+[svc] [LF] LF_PrepareClient: KeepAlive("ipc:ct2",0,"LingoFuse@Tag=2")
+[svc] [LF] Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+[svc] [LF] [IPC] Checking if queue "ct20" is already occupied...
+[svc] [LF] [IPC] Queue "ct20" does not exist – ready to create a new service
+[svc] [LF] [IPC] Creating new IPC service queue "ct20" ...
+[svc] [LF] [IPC] Server successfully started on queue "ct20"
+[svc] [LF] LingoFuse Service Listening: "ipc:ct2" OK, Host: "ipc:ct2"
+[svc] [LF] Connection ipc:ct2:0 Succeeded
+[svc] [LF] ipc:ct2:0 Disconnected
+[svc] [LF] Connection ipc:ct2:0 Succeeded
+[svc] [LF] Ready Network: "ipc:ct2"
+[svc] [LF] LingoFuse Service Link Succeeded IO "resp_8860_1_76c6c3e988-Virtual(1:1:1:1:1:1:1:1)"
+[svc] [LF] APP CT2 "CT2-LF CTranslate2 translation service" Ready OK, Connection "ipc:ct2"
+[svc] [LF]   (call) (translate) "translate ... w text out"
+[svc] [LF]   (call) (translate_batch) "translate a JSON array of UTF-8 texts"
+[svc] [LF]   (call) (list_models) "list registered models and load state"
+[svc] [LF]   (call) (info) "service version, device, thread budget and stats"
+[svc] [LF]   (call) (tokenize) "split text into SentencePiece tokens"
+[svc] [LF]   (call) (shutdown) "stop the service"
+[svc] [LF] LingoFuse Service Link Succeeded IO "resp_1972_1_76ee3179e0-Virtual(1:1:1:1:1:1:1:1)"
+[svc] [ct2.service] translate -> model_not_found: unknown model: no-such-model
+[svc] [ct2.service] shutting down
+[svc] ipc:ct2:0 Disconnected
+[svc] LingoFuse Service User-out IO "resp_8860_1_76c6c3e988-Virtual(1:1:1:1:1:1:1:1)"
+[svc] LingoFuse Service User-out IO "resp_1972_1_76ee3179e0-Virtual(1:1:1:1:1:1:1:1)"
+[svc] LingoFuse Service Listening: "ipc:ct2:0" Stop
+[svc] LingoFuse Main Thread Exit
+[svc] [ct2.service] stopped
+[svc] [ct2.service] CT2-LF 0.3.0 ct2=767f1168 (CUDA 12.6 build, CPU/Ruy fallback) variant=gpu backend=gpu -> cuda:0[forced by --backend gpu] compute_type=auto
+[svc] [ct2.service] models root: Q:\CTranslate2Pascal_Demo\Binary\models
+[svc] [ct2.service] compute_type int8 on cuda:0 (fallback from int8_float16)
+[svc] [ct2.service] loaded model opus-mt-en-zh direction=en-zh device=cuda:0 compute_type=int8 inter_threads=2 intra_threads=4 in 1155 ms
+[svc] [ct2.service] loaded model opus-mt-zh-en direction=zh-en device=cuda:0 compute_type=int8 inter_threads=2 intra_threads=4 in 638 ms
+[svc] Quiet = True
+[svc] LF_PrepareService: Service("ipc:ct2","ipc:ct2",0,"LingoFuse@Tag=1")
+[svc] LF_PrepareClient: KeepAlive("ipc:ct2",0,"LingoFuse@Tag=2")
+[svc] [ct2.service] exposed translate
+[svc] [ct2.service] exposed translate_batch
+[svc] [ct2.service] exposed list_models
+[svc] [ct2.service] exposed info
+[svc] [ct2.service] exposed tokenize
+[svc] [ct2.service] exposed shutdown
+[svc] Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+[svc] [IPC] Checking if queue "ct20" is already occupied...
+[svc] [IPC] Queue "ct20" does not exist – ready to create a new service
+[svc] [IPC] Creating new IPC service queue "ct20" ...
+[svc] [IPC] Server successfully started on queue "ct20"
+[svc] LingoFuse Service Listening: "ipc:ct2" OK, Host: "ipc:ct2"
+[svc] Connection ipc:ct2:0 Succeeded
+[svc] ipc:ct2:0 Disconnected
+[svc] Connection ipc:ct2:0 Succeeded
+[svc] Ready Network: "ipc:ct2"
+[svc] LingoFuse Service Link Succeeded IO "resp_13948_1_7dc7e3fb58-Virtual(1:1:1:1:1:1:1:1)"
+[svc] APP CT2 "CT2-LF CTranslate2 translation service" Ready OK, Connection "ipc:ct2"
+[svc]   (call) (translate) "translate ... w text out"
+[svc]   (call) (translate_batch) "translate a JSON array of UTF-8 texts"
+[svc]   (call) (list_models) "list registered models and load state"
+[svc]   (call) (info) "service version, device, thread budget and stats"
+[svc]   (call) (tokenize) "split text into SentencePiece tokens"
+[svc]   (call) (shutdown) "stop the service"
+[svc] LingoFuse Service Link Succeeded IO "resp_4132_1_7dd0a7d200-Virtual(1:1:1:1:1:1:1:1)"
+[svc] [ct2.service] ready: endpoint=ipc:ct2 app=CT2 backend=cuda device=cuda:0 compute_type=int8 models=2 auto_fetch=on source=modelscope
+[svc] [LF] Quiet = True
+[svc] [LF] LF_PrepareService: Service("ipc:ct2","ipc:ct2",0,"LingoFuse@Tag=1")
+[svc] [LF] LF_PrepareClient: KeepAlive("ipc:ct2",0,"LingoFuse@Tag=2")
+[svc] [LF] Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+[svc] [LF] [IPC] Checking if queue "ct20" is already occupied...
+[svc] [LF] [IPC] Queue "ct20" does not exist – ready to create a new service
+[svc] [LF] [IPC] Creating new IPC service queue "ct20" ...
+[svc] [LF] [IPC] Server successfully started on queue "ct20"
+[svc] [LF] LingoFuse Service Listening: "ipc:ct2" OK, Host: "ipc:ct2"
+[svc] [LF] Connection ipc:ct2:0 Succeeded
+[svc] [LF] ipc:ct2:0 Disconnected
+[svc] [LF] Connection ipc:ct2:0 Succeeded
+[svc] [LF] Ready Network: "ipc:ct2"
+[svc] [LF] LingoFuse Service Link Succeeded IO "resp_13948_1_7dc7e3fb58-Virtual(1:1:1:1:1:1:1:1)"
+[svc] [LF] APP CT2 "CT2-LF CTranslate2 translation service" Ready OK, Connection "ipc:ct2"
+[svc] [LF]   (call) (translate) "translate ... w text out"
+[svc] [LF]   (call) (translate_batch) "translate a JSON array of UTF-8 texts"
+[svc] [LF]   (call) (list_models) "list registered models and load state"
+[svc] [LF]   (call) (info) "service version, device, thread budget and stats"
+[svc] [LF]   (call) (tokenize) "split text into SentencePiece tokens"
+[svc] [LF]   (call) (shutdown) "stop the service"
+[svc] [LF] LingoFuse Service Link Succeeded IO "resp_4132_1_7dd0a7d200-Virtual(1:1:1:1:1:1:1:1)"
+[svc] [ct2.service] translate -> model_not_found: unknown model: no-such-model
+[svc] [ct2.service] shutting down
+[svc] ipc:ct2:0 Disconnected
+[svc] LingoFuse Service User-out IO "resp_13948_1_7dc7e3fb58-Virtual(1:1:1:1:1:1:1:1)"
+[svc] LingoFuse Service User-out IO "resp_4132_1_7dd0a7d200-Virtual(1:1:1:1:1:1:1:1)"
+[svc] LingoFuse Service Listening: "ipc:ct2:0" Stop
+[svc] LingoFuse Main Thread Exit
+[svc] [ct2.service] stopped
