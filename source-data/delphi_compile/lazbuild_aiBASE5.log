@@ -1,0 +1,338 @@
+Hint: (lazbuild) Primary config path: "C:\Users\Administrator\AppData\Local\lazarus"
+Hint: (lazarus) [TBuildManager.SetBuildTarget] Old=x86_64-win64--win32 New=x86_64-win64--win32 Changed: OS/CPU=True LCL=False
+Hint: (lazarus) [TBuildManager.SetBuildTarget] Old=x86_64-win64--win32 New=x86_64-win64--win32 Changed: OS/CPU=True LCL=False
+TProject.DoLoadStateFile Statefile not found: Q:\CTranslate2Pascal_Demo\Temp\dcu\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.compiled
+Hint: (lazarus) Project needs building: No state file for Project
+Info: (lazarus) Execute Title="Compile Project, Target: Q:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe"
+Info: (lazarus) Working Directory="Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\"
+Info: (lazarus) Executable="C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe"
+Info: (lazarus) Param[0]="-Rintel"
+Info: (lazarus) Param[1]="-MObjFPC"
+Info: (lazarus) Param[2]="-Scghim"
+Info: (lazarus) Param[3]="-O1"
+Info: (lazarus) Param[4]="-Xs"
+Info: (lazarus) Param[5]="-WG"
+Info: (lazarus) Param[6]="-l"
+Info: (lazarus) Param[7]="-vewnhibq"
+Info: (lazarus) Param[8]="-FiQ:\CTranslate2Pascal_Demo\Temp\dcu\_1499_CTranslate2_LCL"
+Info: (lazarus) Param[9]="-FuQ:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\"
+Info: (lazarus) Param[10]="-FuQ:\CTranslate2Pascal_Demo\Common"
+Info: (lazarus) Param[11]="-FuC:\lazarus\lcl\units\x86_64-win64\win32"
+Info: (lazarus) Param[12]="-FuC:\lazarus\lcl\units\x86_64-win64"
+Info: (lazarus) Param[13]="-FuC:\lazarus\components\freetype\lib\x86_64-win64"
+Info: (lazarus) Param[14]="-FuC:\lazarus\components\lazutils\lib\x86_64-win64"
+Info: (lazarus) Param[15]="-FuC:\lazarus\packager\units\x86_64-win64"
+Info: (lazarus) Param[16]="-FUQ:\CTranslate2Pascal_Demo\Temp\dcu\_1499_CTranslate2_LCL\"
+Info: (lazarus) Param[17]="-FEQ:\CTranslate2Pascal_Demo\Binary\"
+Info: (lazarus) Param[18]="-oQ:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe"
+Info: (lazarus) Param[19]="-dLCL"
+Info: (lazarus) Param[20]="-dLCLwin32"
+Info: (lazarus) Param[21]="_1499_CTranslate2_LCL.lpr"
+Info: (lazarus) Param[22]="-B"
+Hint: (11030) Start of reading config file C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.cfg
+Hint: (11031) End of reading config file C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.cfg
+Free Pascal Compiler version 3.2.2 [2026/06/06] for x86_64
+Copyright (c) 1993-2021 by Florian Klaempfl and others
+(1002) Target OS: Win64 for x64
+(3104) Compiling _1499_CTranslate2_LCL.lpr
+(3104) Compiling _1499_CTranslate2_LCLForm.pas
+(3104) Compiling C:\zc\rootlink\Z.Core.pas
+(3104) Compiling C:\zc\rootlink\Z.FPC.GenericList.pas
+(3104) Compiling C:\zc\rootlink\Z.PascalStrings.pas
+(3104) Compiling C:\zc\rootlink\Z.Json.pas
+(3104) Compiling C:\zc\rootlink\Z.UPascalStrings.pas
+(3104) Compiling C:\zc\rootlink\Z.Status.pas
+(3104) Compiling C:\zc\rootlink\Z.UnicodeMixedLib.pas
+(3104) Compiling C:\zc\rootlink\Z.Int128.pas
+(3104) Compiling C:\zc\rootlink\Z.ListEngine.pas
+(3104) Compiling C:\zc\rootlink\Z.MemoryStream.pas
+(3104) Compiling C:\zc\rootlink\Z.Status.pas
+(3104) Compiling C:\zc\rootlink\Z.UnicodeMixedLib.pas
+(3104) Compiling C:\zc\rootlink\Z.MD5.pas
+(3104) Compiling C:\zc\rootlink\Z.Cipher.pas
+(3104) Compiling C:\zc\rootlink\Z.AES.pas
+(3104) Compiling C:\zc\rootlink\Z.Status.pas
+(3104) Compiling C:\zc\rootlink\Z.Status.Exception_Helper.pas
+(3104) Compiling C:\zc\rootlink\Z.FragmentBuffer.pas
+(3104) Compiling C:\zc\rootlink\Z.Json.pas
+(3104) Compiling C:\zc\rootlink\Z.HashList.Templet.pas
+(3104) Compiling C:\zc\rootlink\Z.Compress.pas
+(3104) Compiling C:\zc\rootlink\Z.Instance.Tool.pas
+(3104) Compiling C:\zc\rootlink\Z.LZ4_Pas.pas
+(3104) Compiling C:\zc\rootlink\Z.Snappy_Pas.pas
+(3104) Compiling C:\zc\rootlink\Z.Parsing.pas
+(3104) Compiling C:\zc\rootlink\Z.Expression.pas
+(3104) Compiling C:\zc\rootlink\Z.OpCode.pas
+(3104) Compiling C:\zc\rootlink\Z.Geometry2D.pas
+(3104) Compiling C:\zc\rootlink\Z.Geometry3D.pas
+(3104) Compiling C:\zc\rootlink\Z.Geometry.Low.pas
+(3104) Compiling C:\zc\rootlink\Z.Expression.pas
+(3104) Compiling C:\zc\rootlink\Z.DFE.pas
+(3104) Compiling C:\zc\rootlink\Z.TextDataEngine.pas
+(3104) Compiling C:\zc\rootlink\Z.Number.pas
+(3104) Compiling C:\zc\rootlink\Z.DFE.pas
+(3104) Compiling C:\zc\rootlink\Z.Notify.pas
+(3104) Compiling C:\zc\rootlink\Z.Cadencer.pas
+(3104) Compiling C:\zc\rootlink\Z.UReplace.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.MemoryRaster.pas
+(3104) Compiling C:\zc\rootlink\Z.Line2D.Templet.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.Basics.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.Math.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.VertexSequence.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.Array_LIB.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.Math.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.TransAffine.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.TransViewport.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.PathStorage.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.BezierArc.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.VertexSource.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvStroke.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.VcgenStroke.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.MathStroke.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ShortenPath.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvAdaptorVcgen.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvDash.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.VcgenDash.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvTransform.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvCurve.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.Curves.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RenderingBuffer.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RendererBase.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.PixelFormat.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.Color32.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RendererScanLine.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.Scanline.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ScanlinePacked.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ScanlineBin.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanGenerator.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanAllocator.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RasterizerScanLine.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RasterizerCompoundAA.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RasterizerCellsAA.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RasterizerScanlineClip.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ClipLiangBarsky.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanGradient.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanInterpolatorLinear.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.DdaLine.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanImageFilterRgba.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ImageFilters.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanImageFilter.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanImageResampleRgba.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanImageResample.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanConverter.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RasterizerScanLineAA.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.GammaFunctions.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ScanlineUnpacked.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.AlphaMaskUnpacked8.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.Arc.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RoundedRect.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.PixelFormatRgba.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RenderScanlines.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ArrowHead.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.BitsetIterator.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.Blur.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.PixelFormatTransposer.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.BoundingRect.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.BSpline.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ColorConversion.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.Control.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvAdaptorVpgen.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.VpGen.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.VpGenSegmentator.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvBSpline.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.VcgenBSpline.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvClipPolygon.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.VpGenClipPolygon.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvClipPolyline.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.VpGenClipPolyline.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvConcat.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvContour.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.VcgenContour.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvMarker.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvMarkerAdaptor.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.VcgenVertexSequence.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvSegmentator.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvShortenPath.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ConvSmoothPoly.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.VcgenSmoothPoly1.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.Ellipse.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.EllipseBresenham.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.GammaLUT.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.GradientLut.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.LineAABasics.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.PathStorageInteger.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.PatternFiltersRgba.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.PixelFormatAlphaMaskAdaptor.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.PixelFormatGray.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.PixelFormatRgb.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.PixelFormatRgbPacked.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.QuadratureOscillator.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RasterizerOutline.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RendererPrimitives.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RasterizerOutlineAA.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RendererOutlineAA.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RendererMarkers.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RendererMultiClip.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RendererOutlineImage.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.RenderingBufferDynaRow.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ScanlineBooleanAlgebra.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ScanlineStorageAA.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.ScanlineStorageBin.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SimulEq.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanGouraud.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanGouraudGray.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanGouraudRgba.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanGradientAlpha.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanGradientContour.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanGradientImage.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanImageFilterGray.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanImageFilterRgb.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanImageResampleGray.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanImageResampleRgb.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanInterpolatorAdaptor.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanInterpolatorPerspective.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.TransPerspective.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanInterpolatorTrans.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanPattern.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanPatternFilterGray.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanPatternFilterRgb.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanPatternFilterRgba.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanPatternResampleGray.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanPatternResampleRgb.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanPatternResampleRgba.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanPatternRgb.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanPatternRgba.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanSolid.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.SpanSubdivAdaptor.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.Spiral.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.TransBilinear.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.TransDoublePath.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.TransSinglePath.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.TransWarpMagnifier.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.Agg.VcgenMarkersTerm.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.JLS.Codec.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.JLS.Global.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.JLS.Encoder.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.JLS.BaseCodec.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.JLS.BitIO.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.JLS.Jpegmark.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.JLS.Lossless.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.JLS.Melcode.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.JLS.Decoder.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.MemoryRaster.JPEG.Type_LIB.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.MemoryRaster.JPEG.Image_LIB.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.MemoryRaster.JPEG.Marker.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.MemoryRaster.JPEG.Huffman.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.MemoryRaster.JPEG.BitStream.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.MemoryRaster.JPEG.MapIterator.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.MemoryRaster.JPEG.DICT.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.MemoryRaster.JPEG.Lossless.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.MemoryRaster.JPEG.Coder.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.MemoryRaster.JPEG.ColorTransforms.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.MemoryRaster.JPEG.Image_LIB.pas
+(3104) Compiling C:\zc\rootlink\Z.ZDB2.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.MemoryRaster.JPEG.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.MemoryRaster.PNG.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.MemoryRaster.WEBP.pas
+(3104) Compiling C:\zc\rootlink\Render\Z.DrawEngine.pas
+(3104) Compiling C:\zc\rootlink\Z.BulletMovementEngine.pas
+(3104) Compiling Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Types.pas
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Types.pas(22,28) Hint: (5023) Unit "Z.UPascalStrings" not used in CTranslate2.Types
+(3104) Compiling Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Json.pas
+(3104) Compiling Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Protocol.pas
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Protocol.pas(213,18) Warning: (5093) function result variable of a managed type does not seem to be initialized
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Protocol.pas(250,18) Warning: (5093) function result variable of a managed type does not seem to be initialized
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Protocol.pas(298,18) Warning: (5093) function result variable of a managed type does not seem to be initialized
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Protocol.pas(350,18) Warning: (5093) function result variable of a managed type does not seem to be initialized
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Protocol.pas(400,18) Warning: (5093) function result variable of a managed type does not seem to be initialized
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Protocol.pas(21,28) Hint: (5023) Unit "Z.UPascalStrings" not used in CTranslate2.Protocol
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Protocol.pas(21,73) Hint: (5023) Unit "Z.ListEngine" not used in CTranslate2.Protocol
+(3104) Compiling Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Client.pas
+(3104) Compiling Q:\CTranslate2Pascal_Demo\Common\lingofuse_import.pas
+Q:\CTranslate2Pascal_Demo\Common\lingofuse_import.pas(217,23) Hint: (3187) C arrays are passed by reference
+Q:\CTranslate2Pascal_Demo\Common\lingofuse_import.pas(219,29) Hint: (3187) C arrays are passed by reference
+Q:\CTranslate2Pascal_Demo\Common\lingofuse_import.pas(222,39) Hint: (3187) C arrays are passed by reference
+Q:\CTranslate2Pascal_Demo\Common\lingofuse_import.pas(225,25) Hint: (3187) C arrays are passed by reference
+Q:\CTranslate2Pascal_Demo\Common\lingofuse_import.pas(227,35) Hint: (3187) C arrays are passed by reference
+Q:\CTranslate2Pascal_Demo\Common\lingofuse_import.pas(257,24) Hint: (3187) C arrays are passed by reference
+Q:\CTranslate2Pascal_Demo\Common\lingofuse_import.pas(259,28) Hint: (3187) C arrays are passed by reference
+Q:\CTranslate2Pascal_Demo\Common\lingofuse_import.pas(1336,23) Hint: (4055) Conversion between ordinals and pointers is not portable
+Q:\CTranslate2Pascal_Demo\Common\lingofuse_import.pas(1336,15) Hint: (4055) Conversion between ordinals and pointers is not portable
+Q:\CTranslate2Pascal_Demo\Common\lingofuse_import.pas(1399,40) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\Common\lingofuse_import.pas(1556,19) Hint: (5092) Variable "Buff" of a managed type does not seem to be initialized
+Q:\CTranslate2Pascal_Demo\Common\lingofuse_import.pas(1609,17) Hint: (5091) Local variable "Buff" of a managed type does not seem to be initialized
+(3104) Compiling Q:\CTranslate2Pascal_Demo\Common\lingofuse_helper.pas
+Q:\CTranslate2Pascal_Demo\Common\lingofuse_helper.pas(990,41) Warning: (5093) function result variable of a managed type does not seem to be initialized
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Client.pas(37,28) Hint: (5023) Unit "Z.UPascalStrings" not used in CTranslate2.Client
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Client.pas(37,73) Hint: (5023) Unit "Z.ListEngine" not used in CTranslate2.Client
+(3104) Compiling Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Service.Manager.pas
+(3104) Compiling C:\zc\rootlink\Z.ShellRunner.pas
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Service.Manager.pas(141,18) Hint: (5060) Function result variable does not seem to be initialized
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Service.Manager.pas(394,16) Hint: (5092) Variable "Info" of a managed type does not seem to be initialized
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Service.Manager.pas(91,28) Hint: (5024) Parameter "Sender" not used
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Service.Manager.pas(91,83) Hint: (5024) Parameter "IsError" not used
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Service.Manager.pas(92,28) Hint: (5024) Parameter "Sender" not used
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Service.Manager.pas(47,28) Hint: (5023) Unit "Z.UPascalStrings" not used in CTranslate2.Service.Manager
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Service.Manager.pas(47,46) Hint: (5023) Unit "Z.Json" not used in CTranslate2.Service.Manager
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Service.Manager.pas(49,22) Hint: (5023) Unit "CTranslate2.Json" not used in CTranslate2.Service.Manager
+Q:\CTranslate2Pascal_Demo\Common\CTranslate2.Service.Manager.pas(49,40) Hint: (5023) Unit "CTranslate2.Protocol" not used in CTranslate2.Service.Manager
+(3104) Compiling Q:\CTranslate2Pascal_Demo\Common\CT2Demo.Kit.pas
+Q:\CTranslate2Pascal_Demo\Common\CT2Demo.Kit.pas(267,40) Hint: (5057) Local variable "wr" does not seem to be initialized
+Q:\CTranslate2Pascal_Demo\Common\CT2Demo.Kit.pas(326,22) Hint: (4055) Conversion between ordinals and pointers is not portable
+Q:\CTranslate2Pascal_Demo\Common\CT2Demo.Kit.pas(326,16) Hint: (4055) Conversion between ordinals and pointers is not portable
+Q:\CTranslate2Pascal_Demo\Common\CT2Demo.Kit.pas(28,11) Hint: (5023) Unit "Z.PascalStrings" not used in CT2Demo.Kit
+Q:\CTranslate2Pascal_Demo\Common\CT2Demo.Kit.pas(28,28) Hint: (5023) Unit "Z.Geometry2D" not used in CT2Demo.Kit
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(70,26) Hint: (5024) Parameter "Sender" not used
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(71,25) Hint: (5024) Parameter "Sender" not used
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(71,46) Hint: (5024) Parameter "CloseAction" not used
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(73,27) Hint: (5024) Parameter "Sender" not used
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(74,30) Hint: (5024) Parameter "Sender" not used
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(75,31) Hint: (5024) Parameter "Sender" not used
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(72,27) Hint: (5024) Parameter "Sender" not used
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(453,43) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(453,59) Warning: (4105) Implicit string type conversion with potential data loss from "UnicodeString" to "AnsiString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(464,46) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(464,76) Warning: (4105) Implicit string type conversion with potential data loss from "UnicodeString" to "AnsiString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(524,36) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(524,87) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(524,108) Warning: (4105) Implicit string type conversion with potential data loss from "UnicodeString" to "AnsiString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(538,28) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(538,31) Warning: (4105) Implicit string type conversion with potential data loss from "UnicodeString" to "AnsiString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(539,28) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(539,48) Warning: (4105) Implicit string type conversion with potential data loss from "UnicodeString" to "AnsiString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(540,28) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(540,59) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(541,5) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(541,42) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(542,23) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(542,55) Warning: (4105) Implicit string type conversion with potential data loss from "UnicodeString" to "AnsiString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(553,28) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(553,31) Warning: (4105) Implicit string type conversion with potential data loss from "UnicodeString" to "AnsiString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(554,28) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(554,48) Warning: (4105) Implicit string type conversion with potential data loss from "UnicodeString" to "AnsiString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(555,28) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(555,59) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(556,5) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(556,42) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(557,23) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(557,55) Warning: (4105) Implicit string type conversion with potential data loss from "UnicodeString" to "AnsiString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(571,49) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(571,52) Warning: (4105) Implicit string type conversion with potential data loss from "UnicodeString" to "AnsiString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(605,38) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(605,73) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(605,101) Warning: (4105) Implicit string type conversion with potential data loss from "UnicodeString" to "AnsiString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(618,64) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(619,17) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(619,60) Warning: (4104) Implicit string type conversion from "AnsiString" to "UnicodeString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(619,88) Warning: (4105) Implicit string type conversion with potential data loss from "UnicodeString" to "AnsiString"
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(420,16) Note: (5025) Local variable "dst" not used
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(423,3) Note: (5027) Local variable "checked" is assigned but never used
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCLForm.pas(37,40) Hint: (5023) Unit "CTranslate2.Protocol" not used in _1499_CTranslate2_LCLForm
+(9022) Compiling resource Q:\CTranslate2Pascal_Demo\Temp\dcu\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.obj
+(9015) Linking Q:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe
+(1008) 420186 lines compiled, 23.2 sec, 2422992 bytes code, 127476 bytes data
+(1021) 43 warning(s) issued
+(1022) 40 hint(s) issued
+(1023) 2 note(s) issued
+Info: (lazarus) [TCompiler.Compile] end

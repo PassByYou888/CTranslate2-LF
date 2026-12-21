@@ -1,0 +1,13 @@
+Embarcadero Delphi for Win64 compiler version 37.0
+Copyright (c) 1983,2026 Embarcadero Technologies, Inc.
+X:\LingoFuse\pascal\lingofuse_import.pas(881) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
+X:\LingoFuse\pascal\lingofuse_import.pas(892) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
+X:\LingoFuse\pascal\lingofuse_import.pas(903) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
+X:\LingoFuse\pascal\lingofuse_import.pas(1059) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
+X:\LingoFuse\pascal\lingofuse_import.pas(1305) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
+X:\LingoFuse\pascal\lingofuse_helper.pas(2290) Warning: W1029 Duplicate constructor 'LF.TDataHandle.Create_Permanent' with identical parameters will be inaccessible from C++
+X:\CTranslate2\CTranslate2.Service.Manager.pas(191) Warning: W1057 Implicit string cast from 'RawByteString' to 'string'
+X:\CTranslate2\CTranslate2.Service.Manager.pas(505) Hint: H2077 Value assigned to 'TCT2ServiceManager.StartProcess' never used
+X:\CTranslate2\CTranslate2.Service.Manager.pas(566) Hint: H2077 Value assigned to 'TCT2ServiceManager.EnsureRunning' never used
+X:\CTranslate2\CTranslate2.Service.Manager.pas(654) Hint: H2077 Value assigned to 'asked' never used
+166427 lines, 5.93 seconds, 3450992 bytes code, 391064 bytes data.
