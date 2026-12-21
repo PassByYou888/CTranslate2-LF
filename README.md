@@ -125,7 +125,7 @@
 
 ### 快速开始（预编译包）
 
-预编译二进制不放在源码树中，正式发布包放在 Releases：<https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0>（固定入口页：<https://gitee.com/passbyyou888/CTranslate2-LF/releases>），包含 CPU 包、GPU 分卷包和运行脚本；从源码构建见下文“C++ 一体构建”与 [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md)。
+预编译二进制不放在源码树中，正式发布包放在 Releases：<https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>（固定入口页：<https://github.com/PassByYou888/CTranslate2-LF/releases>），包含 CPU 包、GPU 分卷包和运行脚本；从源码构建见下文“C++ 一体构建”与 [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md)。
 
 模型权重不入库。首次使用先准备 Python 3.8+，然后拉取或校验模型（脚本自动选择模型目录：源码仓库为 `deploy\models`，解压后的 Release 包为 `<包根>\models`，也可用 `--dest` 指定）：
 
@@ -220,7 +220,7 @@ cmake --build build-gpu --config Release --parallel 16
 - **Pascal 编译兼容**：5 个 Pascal 客户端单元已通过 RAD Studio 37.0 `dcc32.exe` / `dcc64.exe` 的 Win32 / Win64 编译兼容验证（exit 0）；**只验证编译兼容，不提供 Delphi demo，未做 Delphi 运行验证**。运行期以 Lazarus/FPC 为准。
 - **未验证边界**：当前只在 Windows x64 上构建和验证，Linux、macOS 与其他编译器未实测；其他显卡、多卡 `--gpu-index`、不同 `compute_type` 落位以实际日志为准；CUDA 版 CTranslate2 以 `WITH_CUDNN=OFF` 构建，未做 cuDNN 路径验证；上游单元测试以 `BUILD_TESTS=OFF` 未编译未运行（计为跳过）；未做 1000 次长稳压测、吞吐/显存基准、HTTP 桥、MCP 工具与跨机 `tcp:` 网格。
 - **模型行为边界**：OPUS-MT 是约 1.55 亿参数级小模型，短句可能出现重复或音译，属于模型行为而非接口错误。
-- **发布产物**：CPU 包与 GPU 分卷包见 Releases：<https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0>；模型权重不入 Git、不进 Release 大附件，只通过公开 ModelScope 仓库下载。
+- **发布产物**：CPU 包与 GPU 分卷包见 Releases：<https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>；模型权重不入 Git、不进 Release 大附件，只通过公开 ModelScope 仓库下载。
 
 ## 许可证
 

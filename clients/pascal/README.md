@@ -29,7 +29,7 @@ Lazarus 工程（`.lpi`）在 `OtherUnitFiles` 写 `..\Common`（demo 工程已�
 & 'C:\lazarus\lazbuild.exe' "$repo\demos\CTranslate2Pascal_LCL\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi" --build-all
 ```
 
-运行期依赖 `Z.Core`、`Z.PascalStrings`、`Z.Json`、`Z.ShellRunner` 等 Z-core 单元以及 4 个 LingoFuse DLL，不需要 CTranslate2/SentencePiece/模型文件；单元注释统一英文、UI 中文。预编译服务端与 Pascal demo、运行库 DLL 也可直接从 Gitee Releases 获取：<https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0>；服务端 C++ 一体编译说明见仓库 [`docs/BUILD_CPP.md`](../../docs/BUILD_CPP.md)。
+运行期依赖 `Z.Core`、`Z.PascalStrings`、`Z.Json`、`Z.ShellRunner` 等 Z-core 单元以及 4 个 LingoFuse DLL，不需要 CTranslate2/SentencePiece/模型文件；单元注释统一英文、UI 中文。预编译服务端与 Pascal demo、运行库 DLL 也可直接从 GitHub Releases 获取：<https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>；服务端 C++ 一体编译说明见仓库 [`docs/BUILD_CPP.md`](../../docs/BUILD_CPP.md)。
 
 ## 编译兼容（Delphi）
 
@@ -122,11 +122,11 @@ end;
 ## 配套 demo 与发布包
 
 - Lazarus + FPC 可视化 demo：源码在仓库 `demos\CTranslate2Pascal_LCL\`；本机部署副本 `Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\`（exe 输出 `Q:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe`，界面可选 auto/cpu/gpu 后端，8 项自检，`--auto` 无人值守）。说明见 [`demos/CTranslate2Pascal_LCL/README.md`](../../demos/CTranslate2Pascal_LCL/README.md)。
-- 预编译服务端（CPU/GPU）与运行库、客户端在 Gitee Releases：<https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0>；模型权重不随包分发，用包内 `scripts\download_models.py` 下载到 `<包根>\models`。
+- 预编译服务端（CPU/GPU）与运行库、客户端在 GitHub Releases：<https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>；模型权重不随包分发，用包内 `scripts\download_models.py` 下载到 `<包根>\models`。
 - 知识库参考：`X:\Z-KB\70_L5_AI\CTranslate2-LF-Service-API.md`、`X:\Z-KB\70_L5_AI\CTranslate2-LingoFuse-Integration-Plan.md`、`X:\Z-KB\70_L5_AI\LingoFuse服务化范式-Laya与Sam3.md`、`X:\Z-KB\WorkLog\`。
 
 ## 0.3.0 增补
 
 - 服务端升级到 0.3.0（`CT2_SERVICE_VERSION='0.3.0'`）；`info` 新增 `models_ready`、`auto_fetch`、`auto_fetch_note`、`model_source`、`models_root` 字段（当前 `TCT2ServiceInfo` 尚未解析这些新增字段，不影响既有 6 个 API 调用）。
-- 首次启动缺模型时服务端可自动从 ModelScope 仓库 `PassByYou888/ctranslate2-lf-models` 补齐；`python download_models.py --check` 离线校验。开源仓库位于 Gitee <https://gitee.com/passbyyou888/CTranslate2-LF>；Pascal 单元在 `clients\pascal\`，LingoFuse Pascal 绑定已随仓放在 `LF\pascal\`，demo 源码在 `demos\CTranslate2Pascal_LCL\`。
+- 首次启动缺模型时服务端可自动从 ModelScope 仓库 `PassByYou888/ctranslate2-lf-models` 补齐；`python download_models.py --check` 离线校验。开源仓库位于 GitHub <https://github.com/PassByYou888/CTranslate2-LF>；Pascal 单元在 `clients\pascal\`，LingoFuse Pascal 绑定已随仓放在 `LF\pascal\`，demo 源码在 `demos\CTranslate2Pascal_LCL\`。
 - 0.3.0 之后的仓库整改把 CTranslate2 4.9.4 C++ 本体并入 `ctranslate2\`，C++ 端改为 CMake 一体构建；Pascal 端编译方式不变，仍为 Lazarus/FPC 直接编译，不使用 PascalMake。

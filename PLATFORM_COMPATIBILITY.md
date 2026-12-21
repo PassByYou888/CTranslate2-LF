@@ -1,7 +1,7 @@
 # CTranslate2-LF 平台、编译器与兼容性统一规范
 
-> 适用项目：`CTranslate2-LF`（Gitee：`passbyyou888/CTranslate2-LF`）
-> 规范版本：Z 系 Gitee 开源项目《平台与编译器兼容性统一规范》v1.0（2026-12-21）
+> 适用项目：`CTranslate2-LF`（GitHub：`PassByYou888/CTranslate2-LF`）
+> 规范版本：Z 系 GitHub 开源项目《平台与编译器兼容性统一规范》v1.0（2026-12-21）
 > 整理基线：`main` 分支提交 `5ec3eb6`（整理前 HEAD）；证据来自仓库 README、`docs/`、`THIRD_PARTY_NOTICES.md` 与本次文件扫描。
 
 ## 1. 规范摘要
@@ -69,7 +69,7 @@
 - GPU：设置 `CUDA_PATH` 指向 CUDA 12.x，`cmake -S . -B build-gpu -G "Visual Studio 17 2022" -A x64 -DCT2LF_BACKEND=gpu -DLINGOFUSE_BIN_DIR="X:/LingoFuse/Binary" -DCUDA_BIN_DIR="C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.6/bin"`，再 `cmake --build build-gpu --config Release`。完整说明见 `docs/BUILD_CPP.md`。
 - Pascal demo：`lazbuild --build-all demos\CTranslate2Pascal_LCL\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi`（不使用 PascalMake；LingoFuse 绑定随仓在 `LF\pascal\`，仍需外部 Z-core 单元目录）。
 - 模型与服务：`python download_models.py --check` 或 `python download_models.py`；`pwsh -File scripts\start_service.ps1 -Backend auto`。
-- 预编译包：Gitee Releases <https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0>。
+- 预编译包：GitHub Releases <https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>。
 
 ## 9. 复核记录与维护规则
 

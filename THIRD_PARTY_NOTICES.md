@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-CTranslate2-LF (CT2-LF) is an independent open-source integration project. It builds and redistributes binaries of the following third-party components in its release packages (prebuilt binaries are distributed through Gitee Releases, never committed to the source tree). The project's own source is licensed under the MIT License (see `LICENSE`); third-party components remain under their own licenses.
+CTranslate2-LF (CT2-LF) is an independent open-source integration project. It builds and redistributes binaries of the following third-party components in its release packages (prebuilt binaries are distributed through GitHub Releases, never committed to the source tree). The project's own source is licensed under the MIT License (see `LICENSE`); third-party components remain under their own licenses.
 
 ## CTranslate2
 

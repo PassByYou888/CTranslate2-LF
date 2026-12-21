@@ -1,7 +1,7 @@
 # CTranslate2-LF 许可协议统一说明
 
-> 适用项目：`CTranslate2-LF`（Gitee：`passbyyou888/CTranslate2-LF`）
-> 规范版本：Z 系 Gitee 开源项目《许可协议统一规范》v1.0（2026-12-21）
+> 适用项目：`CTranslate2-LF`（GitHub：`PassByYou888/CTranslate2-LF`）
+> 规范版本：Z 系 GitHub 开源项目《许可协议统一规范》v1.0（2026-12-21）
 > 整理基线：`main` 分支提交 `5ec3eb6`（整理前 HEAD）；本文件只汇总许可事实，不替代根 `LICENSE` 与第三方许可原文，也不构成法律意见。
 
 ## 1. 结论速览
@@ -32,7 +32,7 @@
 
 - OPUS-MT 英中/中英两个模型共 16 个文件（每个模型 8 个文件，含模型与词表配置），不入 Git；由 `download_models.py` 从 ModelScope 拉取并做大小与 SHA-256 校验，校验清单存 `source-data/`。
 - `docs/images/` 截图、`source-data/` 构建与运行日志、CPU/GPU 自检结果与 Delphi 编译日志；均为作者项目产物或实测证据。
-- 预编译 `ct2_lf_service.exe`、客户端与运行时 DLL 不入源码树，作为 Gitee Releases 附件分发（<https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0>）。
+- 预编译 `ct2_lf_service.exe`、客户端与运行时 DLL 不入源码树，作为 GitHub Releases 附件分发（<https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>）。
 
 ## 5. 专利、标准与名称
 

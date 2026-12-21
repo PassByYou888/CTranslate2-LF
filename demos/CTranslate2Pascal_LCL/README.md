@@ -119,5 +119,5 @@ pwsh -File scripts\run_q_demo.ps1 -Backend auto
 ## 0.3.0 开源整改补充（2026-12-21）
 
 - 仓库已随仓内置完整 CTranslate2 4.9.4 C++ 源码（`ctranslate2\`），根 `CMakeLists.txt` 改为 CTranslate2 + SentencePiece + `ct2_lf_service` 一体构建；服务端构建说明见仓库 `docs\BUILD_CPP.md`。
-- 预编译 CPU/GPU 服务端、运行库 DLL、脚本与 Pascal demo 发布到 Gitee Releases：<https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0>。模型权重仍不入库，用 `scripts\download_models.py` 下载到模型目录（Release 包解压后默认 `<包根>\models`）。
+- 预编译 CPU/GPU 服务端、运行库 DLL、脚本与 Pascal demo 发布到 GitHub Releases：<https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>。模型权重仍不入库，用 `scripts\download_models.py` 下载到模型目录（Release 包解压后默认 `<包根>\models`）。
 - Pascal 端继续只用 Lazarus `lazbuild` / FPC 编译，不使用 PascalMake；LingoFuse 绑定已随仓放在 `LF\pascal\`。

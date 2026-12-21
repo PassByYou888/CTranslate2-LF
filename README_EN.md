@@ -125,7 +125,7 @@ It is **not** an official OpenNMT repository and **not** an official LingoFuse r
 
 ### Quick start (prebuilt packages)
 
-Prebuilt binaries are not kept in the source tree. Official packages are attached to Releases: <https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0> (Releases index: <https://gitee.com/passbyyou888/CTranslate2-LF/releases>), including CPU and split GPU packages with runtime scripts; see "Integrated C++ build" below and [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md) for source builds.
+Prebuilt binaries are not kept in the source tree. Official packages are attached to Releases: <https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0> (Releases index: <https://github.com/PassByYou888/CTranslate2-LF/releases>), including CPU and split GPU packages with runtime scripts; see "Integrated C++ build" below and [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md) for source builds.
 
 Model weights are never stored in Git. Install Python 3.8+ and fetch or verify the models first (the script resolves the model root automatically to `deploy\models` in a source checkout and `<package>\models` in an extracted release package; `--dest` overrides both):
 
@@ -220,7 +220,7 @@ The integrated build produces `build-cpu\Release\ct2_lf_service.exe`, `ctranslat
 - **Pascal compile compatibility**: the five Pascal client units passed RAD Studio 37.0 `dcc32.exe` / `dcc64.exe` compile-only checks for Win32 and Win64 (exit 0); **compile compatibility only, no Delphi demo and no Delphi runtime test**. Runtime verification remains Lazarus/FPC.
 - **Untested boundaries**: only Windows x64 has been built and verified; Linux, macOS and other compilers are untested. Other GPUs, multi-GPU `--gpu-index` and different `compute_type` outcomes depend on actual logs; the CUDA CTranslate2 build uses `WITH_CUDNN=OFF`, so cuDNN paths were not verified; upstream unit tests were not compiled or run (`BUILD_TESTS=OFF`, treated as skipped); no 1000-request long-run stress test, throughput/VRAM benchmark, HTTP bridge, MCP tool or cross-machine `tcp:` mesh was performed.
 - **Model behavior boundary**: OPUS-MT is a small model of roughly 155 million parameters and may repeat or transliterate short sentences; this is model behavior, not an API error.
-- **Release artifacts**: CPU package and split GPU package are on Releases: <https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0>; model weights are never committed to Git or attached as large release files and are downloaded only from the public ModelScope repository.
+- **Release artifacts**: CPU package and split GPU package are on Releases: <https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>; model weights are never committed to Git or attached as large release files and are downloaded only from the public ModelScope repository.
 
 ## License
 

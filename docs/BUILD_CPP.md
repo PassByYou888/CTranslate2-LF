@@ -83,7 +83,7 @@ CT2-LF 不把 LingoFuse 静态链接进服务，而是通过 `LF/LingoFuse.c` �
 - `mimalloc64.dll`：mimalloc 分配器。
 - `mimalloc-redirect.dll`：mimalloc 重定向支持。
 
-这些 DLL 不属于源码树，也不提交到 Git；本地从 `X:\LingoFuse\Binary\` 获取，Gitee Releases 预编译包已随包附带。服务端与调用方都必须带齐这 4 个 DLL，版本需一致（0.3.0 对应 LingoFuse v5.05 / C4-v4.02 / Net-v5.02 / IOCP-v2.00 / IPC-v1.05 / Core-v18.1）。服务端额外需要 CTranslate2 运行库 `ctranslate2.dll`；GPU 变体额外需要 `cudart64_12.dll`、`cublas64_12.dll`、`cublasLt64_12.dll`（三者合计约 637 MB，受 Gitee 单附件 100 MB 限制时以分卷压缩包发布）。
+这些 DLL 不属于源码树，也不提交到 Git；本地从 `X:\LingoFuse\Binary\` 获取，GitHub Releases 预编译包已随包附带。服务端与调用方都必须带齐这 4 个 DLL，版本需一致（0.3.0 对应 LingoFuse v5.05 / C4-v4.02 / Net-v5.02 / IOCP-v2.00 / IPC-v1.05 / Core-v18.1）。服务端额外需要 CTranslate2 运行库 `ctranslate2.dll`；GPU 变体额外需要 `cudart64_12.dll`、`cublas64_12.dll`、`cublasLt64_12.dll`（三者合计约 637 MB，受 GitHub 单附件 100 MB 限制时以分卷压缩包发布）。
 
 Pascal 客户端接口只依赖 LingoFuse 与 Z-core，不需要 `ctranslate2.dll`、SentencePiece 或模型权重；客户端可连接本机 IPC 服务 `ipc:ct2`（App `CT2`），服务端和客户端分别部署在不同机器时使用 LingoFuse 支持的 `tcp:` 端点即可，当前版本主要验证本机 `ipc:ct2`。
 
