@@ -6,17 +6,17 @@ CTranslate2-LF 把本地编译的 CTranslate2 翻译引擎包装成一个独立�
 
 ## 演示截图
 
-![AIBASE4 CPU 回退模式 Pascal LCL 自检台](docs/images/ct2lf_pascal_demo_cpu.png)
+![AIBASE5 显式 CPU 模式 Pascal LCL 自检台](docs/images/ct2lf_pascal_demo_cpu.png)
 
-上图是在 AIBASE4（无 NVIDIA 显卡）用 `--backend=auto` 运行 Lazarus/FPC Pascal 自检台 `_1499_CTranslate2_LCL` 的结果：管理器优先启动 `gpu\ct2_lf_service.exe`，CUDA 探测到 0 块显卡后回退 CPU，8 项检查全部 PASS，耗时 12.4 秒完成服务启动与 8 项自检。
+上图是在 AIBASE5（Tesla P40，驱动 551.78，CUDA 12.6 变体）用 `--auto --backend=cpu` 显式选择「cpu（强制 CPU）」运行 Lazarus/FPC Pascal 自检台 `_1499_CTranslate2_LCL` 的结果：`backend=cpu`、`device=cpu`、`compute_type=int8`、`cuda_device_count=0`，8 项检查全部 PASS，`service_start` 12,312 ms、英→中 406 ms、中→英 609 ms、批量 3 句 406 ms。
 
-![HPC888 CUDA GPU 模式 Pascal LCL 自检台](docs/images/ct2lf_pascal_demo_gpu.png)
+![AIBASE5 显式 CUDA 模式 Pascal LCL 自检台](docs/images/ct2lf_pascal_demo_gpu.png)
 
-上图是在 HPC888（NVIDIA GeForce GTX TITAN X，驱动 561.17）用 `--backend=gpu` 运行同一个自检台的结果：`info` 返回 `backend=cuda`、`device=cuda:0`、`available_backends=["cpu","cuda"]`，`compute_type` 自动落位 `int8`，8 项检查全部 PASS，服务启动约 8.5 秒，英→中 297 ms、中→英 203 ms、批量 3 句 203 ms。HPC888 只作为 GPU 路径的临时测试机，测试包运行结束后即清理，工程源码与日常部署都在本地 AIBASE4。
+上图是在同一台 AIBASE5 上用 `--auto --backend=gpu` 显式选择「gpu（强制 CUDA）」运行结果：`backend=cuda`、`device=cuda:0`、`available_backends=["cpu","cuda"]`、`cuda_device_count=1`、`compute_type=int8`，8 项检查全部 PASS，`service_start` 12,109 ms、英→中 1,203 ms、中→英 407 ms、批量 3 句 407 ms。两张截图分别是强制 CPU 与强制 CUDA 的实跑结果，不使用 `auto` 回退截图。
 
 ## 快速开始
 
-预编译二进制不放在源码树中，正式发布包（`deploy\cpu\`、`deploy\gpu\`、客户端与运行时 DLL）放在 GitHub Releases 附件；从源码构建见下文“从源码构建”。模型权重同样不入库，首次使用先准备好 Python 3.8+，然后拉取或校验模型：
+预编译二进制不放在源码树中，正式发布包（`deploy\cpu\`、`deploy\gpu\`、客户端与运行时 DLL）放在 Gitee Releases 附件；从源码构建见下文“从源码构建”。模型权重同样不入库，首次使用先准备好 Python 3.8+，然后拉取或校验模型：
 
 ```powershell
 python download_models.py --check       # 离线校验 16 个模型文件，全部齐备返回 0
@@ -44,26 +44,24 @@ deploy\ct2lf_client.exe --mode shutdown                   # 优雅停止服务
 ## 仓库结构
 
 ```text
-.
-├─ src\ct2_lf_service.cpp             # 服务端：LF 注册、多后端、模型加载、自动补齐、JSON 信封
-├─ include\ct2lf_api.h                # v1 原生 C API 声明
-├─ LF\                                # LingoFuse C/C++ 运行时包装与 nlohmann/json（随仓只读依赖副本）
-├─ third_party\sentencepiece-0.2.1\   # SentencePiece 源码（构建目录不入库）
-├─ clients\pascal\                    # Pascal 客户端 5 单元 + README；legacy\ 为旧版独立客户端
-├─ demos\CTranslate2Pascal_LCL\       # Lazarus/FPC LCL 自检 demo 源码快照（编号 _1499）
-├─ scripts\
-│  ├─ download_models.py              # 模型下载器实现（ModelScope 默认 / HF 可选 / --check / 断点续传）
-│  ├─ start_service.ps1               # 选择 cpu/gpu 变体并后台启动服务
-│  ├─ run_q_demo.ps1                  # 启动 Q 盘 Lazarus demo 并输出结果 JSON
-│  └─ run_pascal_demo.ps1             # 旧版 ct2lf_client 9 项回归
-├─ download_models.py                 # 根目录统一下载入口（转发到 scripts\download_models.py）
-├─ docs\MODEL_DEPLOYMENT.md           # 多后端、部署、ModelScope 与下载器手册
-├─ docs\images\                       # demo 截图（CPU 与 GPU 实测）
-├─ source-data\                       # 验证证据：构建日志、CPU demo、GPU 实测、模型 SHA-256 与旧版回归
-├─ LICENSES\ + THIRD_PARTY_NOTICES.md # 第三方许可与模型归属
-├─ README.md / README_EN.md / llms.txt
-├─ CMakeLists.txt
-└─ deploy\ (不入库：本地构建与运行目录，含 exe、DLL、模型与日志)
+src\ct2_lf_service.cpp              # 服务端：LF 注册、多后端、模型加载、自动补齐、JSON 信封
+include\ct2lf_api.h                 # v1 原生 C API 声明
+LF\                                 # LingoFuse C/C++ 运行时包装与 nlohmann/json（随仓只读依赖副本）
+third_party\sentencepiece-0.2.1\    # SentencePiece 源码（构建目录不入库）
+clients\pascal\                     # Pascal 客户端 5 单元 + README；legacy\ 为旧版独立客户端
+demos\CTranslate2Pascal_LCL\        # Lazarus/FPC LCL 自检 demo 源码快照（编号 _1499）
+scripts\download_models.py          # 模型下载器实现（ModelScope 默认 / HF 可选 / --check / 断点续传）
+scripts\start_service.ps1           # 选择 cpu/gpu 变体并后台启动服务
+scripts\run_q_demo.ps1              # 启动 Q 盘 Lazarus demo 并输出结果 JSON
+scripts\run_pascal_demo.ps1         # 旧版 ct2lf_client 9 项回归
+download_models.py                  # 根目录统一下载入口（转发到 scripts\download_models.py）
+docs\MODEL_DEPLOYMENT.md            # 多后端、部署、ModelScope 与下载器手册
+docs\images\                        # demo 截图（显式 CPU 与显式 CUDA 实测）
+source-data\                        # 验证证据：CPU/GPU demo、显式 CPU/CUDA、Delphi 编译、模型 SHA-256 与旧版回归
+LICENSES\ + THIRD_PARTY_NOTICES.md  # 第三方许可与模型归属
+README.md / README_EN.md / llms.txt
+CMakeLists.txt
+deploy\                             # 不入库：本地构建与运行目录，含 exe、DLL、模型与日志
 ```
 
 ## 模型托管与下载
@@ -101,9 +99,11 @@ cmake --build build-gpu --config Release
 
 在 HPC888（NVIDIA GeForce GTX TITAN X 12 GB + Tesla P40 24 GB，驱动 561.17，CUDA Toolkit 12.6）上以 `--backend=gpu` 实测 GPU 变体：`ct2_lf_service.exe` 报告 `backend=cuda`、`device=cuda:0`、`cuda_device_count=1`、`available_backends=["cpu","cuda"]`、`models_loaded=2`、`models_ready=true`；`compute_type auto` 依次尝试 `int8_float16`、`float16` 被引擎以“该设备不支持高效计算”跳过，落到 `int8`；显式 `--compute-type float32` 也可用（两个模型分别 683 ms / 644 ms 加载）。同一 GPU 变体下 Pascal LCL demo `--backend=gpu --auto` 8/8 PASS（`source-data\gpu\gpu_demo_result.json`），`service_start` 8,516 ms、英→中 297 ms、中→英 203 ms、批量 3 句 203 ms，译文 `欢迎来到CTranslate2 与林多佛斯`；`--backend=auto` 在 HPC888 上自动选择 `cuda:0`。证据包括 `source-data\gpu\` 的 `gpu_probe.out`、`probe_auto.out`、`probe_float32.out`、`probe_int8_float16.err`、`probe_float16.err`、`nvidia_smi.txt`、`gpu_demo_result.json`、`gpu_demo_run.log`、`gpu_demo_service.log`、`gpu_demo_screen.png`。
 
+2026-12-21 晚在 AIBASE5（Tesla P40 24 GB，驱动 551.78，CUDA 12.6 变体）上重新构建 Lazarus/FPC demo，并分两次显式选择后端：`--auto --backend=cpu` 选中「cpu（强制 CPU）」，8/8 PASS（`source-data\cpu_explicit\result.json`），`backend=cpu`、`device=cpu`、`compute_type=int8`、`cuda_device_count=0`，`service_start` 12,312 ms、英→中 406 ms、中→英 609 ms、批量 406 ms；`--auto --backend=gpu` 选中「gpu（强制 CUDA）」，8/8 PASS（`source-data\gpu_explicit\result.json`），`backend=cuda`、`device=cuda:0`、`compute_type=int8`、`cuda_device_count=1`、`available_backends=["cpu","cuda"]`，`service_start` 12,109 ms、英→中 1,203 ms、中→英 407 ms、批量 407 ms。两张最新截图与日志在 `source-data\cpu_explicit\`、`source-data\gpu_explicit\`。五个 Pascal 接口单元另用 RAD Studio 37.0 `dcc32.exe` / `dcc64.exe` 做 Win32 / Win64 编译兼容验证，均 exit 0（仅要求编译兼容，不提供 Delphi demo，未做 Delphi 运行验证；日志见 `source-data\delphi_compile\`）。
+
 ## 已知边界
 
-当前只在 Windows x64 上构建和验证，Linux、macOS 与其他编译器未实测，需自行验证。GPU 实测只在 HPC888 的 GTX TITAN X 上完成，CTranslate2 报告 `cuda_device_count=1`（`nvidia-smi` 可见两张卡），Tesla P40、其他显卡与多卡 `--gpu-index` 未实测。GTX TITAN X 上 `int8_float16` 与 `float16` 被 CTranslate2 判定不支持高效计算并自动降级到 `int8`；新卡的默认落位以实际日志为准。CUDA 版 CTranslate2 以 `WITH_CUDNN=OFF` 构建，未做 cuDNN 路径验证。CTranslate2 上游单元测试以 `BUILD_TESTS=OFF` 未编译未运行（计为跳过），仅验证了引擎编译与 CT2-LF 服务/客户端端到端路径。OPUS-MT 是约 1.55 亿参数级小模型，短句可能出现重复或音译，属模型行为而非接口错误。未做 1000 次长稳压测、吞吐/显存基准、HTTP 桥、MCP 工具与跨机 `tcp:` 网格。LingoFuse 源码与知识库全程只读未改。
+当前只在 Windows x64 上构建和验证，Linux、macOS 与其他编译器未实测，需自行验证。Delphi 只验证了 RAD Studio 37.0 Win32 / Win64 编译兼容（`dcc32` / `dcc64` exit 0），运行期仍以 FPC 为准，未提供 Delphi demo。GPU 实测覆盖 HPC888 的 GTX TITAN X（探测与旧版 demo）和 AIBASE5 的 Tesla P40（显式 `--backend=gpu` 8/8 PASS）；CTranslate2 在 HPC888 报告 `cuda_device_count=1`（`nvidia-smi` 可见两张卡），其他显卡与多卡 `--gpu-index` 未实测。GTX TITAN X 上 `int8_float16` 与 `float16` 被 CTranslate2 判定不支持高效计算并自动降级到 `int8`；Tesla P40 上 `compute_type` 落位 `int8`，新卡的默认落位以实际日志为准。CUDA 版 CTranslate2 以 `WITH_CUDNN=OFF` 构建，未做 cuDNN 路径验证。CTranslate2 上游单元测试以 `BUILD_TESTS=OFF` 未编译未运行（计为跳过），仅验证了引擎编译与 CT2-LF 服务/客户端端到端路径。OPUS-MT 是约 1.55 亿参数级小模型，短句可能出现重复或音译，属模型行为而非接口错误。未做 1000 次长稳压测、吞吐/显存基准、HTTP 桥、MCP 工具与跨机 `tcp:` 网格。LingoFuse 源码与知识库全程只读未改。
 
 ## 许可与安全
 
@@ -114,5 +114,5 @@ cmake --build build-gpu --config Release
 - [`docs/MODEL_DEPLOYMENT.md`](docs/MODEL_DEPLOYMENT.md)：多后端、`info` 字段、模型部署、ModelScope 与下载器、故障排查
 - [`clients/pascal/README.md`](clients/pascal/README.md)：Pascal 接口单元、编译参数与方法说明
 - [`demos/CTranslate2Pascal_LCL/README.md`](demos/CTranslate2Pascal_LCL/README.md)：Lazarus demo 界面、点击路径与产物
-- [`source-data/`](source-data/)：构建日志、CPU/GPU demo 结果、模型 SHA-256 与 ModelScope 清单
+- [`source-data/`](source-data/)：构建日志、CPU/GPU demo 结果、显式 CPU/CUDA 实跑结果与 Delphi 编译日志、模型 SHA-256 与 ModelScope 清单
 - ModelScope 模型仓库：<https://www.modelscope.cn/models/PassByYou888/ctranslate2-lf-models>

@@ -24,6 +24,15 @@
 
 Lazarus 工程（`.lpi`）在 `OtherUnitFiles` 写 `..\Common`，并保证 exe 同目录或上一级目录放有 `LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`。运行期依赖 `Z.Core`、`Z.PascalStrings`、`Z.Json`、`Z.ShellRunner` 等 Z-core 单元，单元注释统一英文、UI 中文。
 
+## 编译兼容（Delphi）
+
+这 5 个单元除 FPC 外也做过 Delphi 编译兼容验证（只要求能编译，不提供 Delphi demo，运行期仍以 FPC 为主）：
+
+- 编译器：RAD Studio 37.0 `dcc32.exe` / `dcc64.exe`（Delphi for Win32 / Win64）。
+- 测试程序 `CT2DelphiCompileTest.dpr` 同时 uses `CTranslate2.Types/Json/Protocol/Client/Service.Manager` 五个单元；`Path` 加 `X:\`、`X:\LingoFuse\pascal`、`X:\CTranslate2`，Win32 与 Win64 编译均 exit 0，生成的 exe 运行输出 `0.3.0 ipc:ct2 auto`。
+- 兼容性修正：`CTranslate2.Client.pas` 与 `CTranslate2.Service.Manager.pas` 中的 `QWord` 全部改为 `UInt64`；`CTranslate2.Client.pas` 在 `MSWINDOWS` 下补 `Windows`（FPC）/`Winapi.Windows`（Delphi）单元以解析 `GetTickCount64`，FPC 同时重新编译 demo 验证通过。
+- 编译日志与测试程序：`Q:\CTranslate2Pascal_Demo\_evidence\delphi_compile\`（仓库归档在 `source-data\delphi_compile\`）。已有 Delphi 工程直接把这 5 个 `.pas` 加入搜索路径即可编译，不需链接 `ctranslate2.dll`、SentencePiece 或模型权重。
+
 ## 客户端用法（TCT2Client）
 
 ```pascal

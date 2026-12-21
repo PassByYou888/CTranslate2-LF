@@ -6,17 +6,17 @@ Version 0.3.0 builds on the 0.2.0 CPU/CUDA dual-variant design and adds ModelSco
 
 ## Demo screenshots
 
-![Pascal LCL self-test on AIBASE4 with CPU fallback](docs/images/ct2lf_pascal_demo_cpu.png)
+![Pascal LCL self-test on AIBASE5 with explicit CPU](docs/images/ct2lf_pascal_demo_cpu.png)
 
-The first screenshot shows the Lazarus/FPC LCL demo `_1499_CTranslate2_LCL` on AIBASE4 (no NVIDIA GPU) with `--backend=auto`: the manager prefers `gpu\ct2_lf_service.exe`, CTranslate2 reports 0 CUDA devices, the service falls back to CPU, and all 8 checks PASS in 12.4 seconds.
+The first screenshot shows the Lazarus/FPC LCL demo `_1499_CTranslate2_LCL` on AIBASE5 (Tesla P40, driver 551.78, CUDA 12.6 variant) with `--auto --backend=cpu`, explicitly selecting the `cpu` radio button. `info` reports `backend=cpu`, `device=cpu`, `compute_type=int8`, `cuda_device_count=0`; all 8 checks PASS. Service start took 12,312 ms, English-to-Chinese 406 ms, Chinese-to-English 609 ms and the 3-item batch 406 ms.
 
-![Pascal LCL self-test on HPC888 with CUDA GPU](docs/images/ct2lf_pascal_demo_gpu.png)
+![Pascal LCL self-test on AIBASE5 with explicit CUDA](docs/images/ct2lf_pascal_demo_gpu.png)
 
-The second screenshot shows the same demo on HPC888 (NVIDIA GeForce GTX TITAN X, driver 561.17) with `--backend=gpu`: `info` reports `backend=cuda`, `device=cuda:0`, `available_backends=["cpu","cuda"]`, `compute_type` automatically settles on `int8`, and all 8 checks PASS. Service start took about 8.5 seconds, English-to-Chinese 297 ms, Chinese-to-English 203 ms and the 3-item batch 203 ms. HPC888 was used only as a temporary GPU test runner; the copied test package was removed afterwards and all source work and normal deployment stay on the local AIBASE4 machine.
+The second screenshot shows the same demo on AIBASE5 with `--auto --backend=gpu`, explicitly selecting the `gpu` radio button. `info` reports `backend=cuda`, `device=cuda:0`, `available_backends=["cpu","cuda"]`, `cuda_device_count=1` and `compute_type=int8`; all 8 checks PASS. Service start took 12,109 ms, English-to-Chinese 1,203 ms, Chinese-to-English 407 ms and the 3-item batch 407 ms. These two screenshots are separate forced-CPU and forced-CUDA runs, not automatic-fallback captures.
 
 ## Quick start
 
-Prebuilt binaries are not kept in the source tree. Official packages (`deploy\cpu\`, `deploy\gpu\`, clients and runtime DLLs) are attached to GitHub Releases; build from source as described below. Model weights are never stored in Git. Install Python 3.8+ and fetch or verify the models first:
+Prebuilt binaries are not kept in the source tree. Official packages (`deploy\cpu\`, `deploy\gpu\`, clients and runtime DLLs) are attached to Gitee Releases; build from source as described below. Model weights are never stored in Git. Install Python 3.8+ and fetch or verify the models first:
 
 ```powershell
 python download_models.py --check       # offline check of all 16 model files; exit 0 only when READY
@@ -44,26 +44,24 @@ Requests and responses are UTF-8 JSON bytes terminated by a single NUL, transpor
 ## Repository layout
 
 ```text
-.
-├─ src\ct2_lf_service.cpp             # service: LF registration, backends, model loading, auto-fetch, JSON envelope
-├─ include\ct2lf_api.h                # v1 native C API declarations
-├─ LF\                                # vendored LingoFuse C/C++ runtime wrapper and nlohmann/json
-├─ third_party\sentencepiece-0.2.1\   # SentencePiece source (build directory not committed)
-├─ clients\pascal\                    # five Pascal client units + README; legacy\ keeps the old CLI client
-├─ demos\CTranslate2Pascal_LCL\       # Lazarus/FPC LCL self-test demo source snapshot (_1499)
-├─ scripts\
-│  ├─ download_models.py              # downloader: ModelScope default, HF optional, --check, range resume
-│  ├─ start_service.ps1               # choose cpu/gpu variant and start the service in background
-│  ├─ run_q_demo.ps1                  # run the Q-drive Lazarus demo and print its result JSON
-│  └─ run_pascal_demo.ps1             # legacy ct2lf_client 9-check regression
-├─ download_models.py                 # root download entry forwarding to scripts\download_models.py
-├─ docs\MODEL_DEPLOYMENT.md           # multi-backend, deployment, ModelScope and downloader manual
-├─ docs\images\                       # demo screenshots (CPU and GPU runs)
-├─ source-data\                       # evidence: build log, CPU/GPU demo runs, model SHA-256, legacy runs
-├─ LICENSES\ + THIRD_PARTY_NOTICES.md # third-party licenses and model attribution
-├─ README.md / README_EN.md / llms.txt
-├─ CMakeLists.txt
-└─ deploy\ (untracked: local build/runtime tree with exe, DLLs, models and logs)
+src\ct2_lf_service.cpp              # service: LF registration, backends, model loading, auto-fetch, JSON envelope
+include\ct2lf_api.h                 # v1 native C API declarations
+LF\                                 # vendored LingoFuse C/C++ runtime wrapper and nlohmann/json
+third_party\sentencepiece-0.2.1\    # SentencePiece source (build directory not committed)
+clients\pascal\                     # five Pascal client units + README; legacy\ keeps the old CLI client
+demos\CTranslate2Pascal_LCL\        # Lazarus/FPC LCL self-test demo source snapshot (_1499)
+scripts\download_models.py          # downloader: ModelScope default, HF optional, --check, range resume
+scripts\start_service.ps1           # choose cpu/gpu variant and start the service in background
+scripts\run_q_demo.ps1              # run the Q-drive Lazarus demo and print its result JSON
+scripts\run_pascal_demo.ps1         # legacy ct2lf_client 9-check regression
+download_models.py                  # root download entry forwarding to scripts\download_models.py
+docs\MODEL_DEPLOYMENT.md            # multi-backend, deployment, ModelScope and downloader manual
+docs\images\                        # demo screenshots (explicit CPU and explicit CUDA runs)
+source-data\                        # evidence: CPU/GPU demos, explicit CPU/CUDA, Delphi compile logs, model SHA-256, legacy runs
+LICENSES\ + THIRD_PARTY_NOTICES.md  # third-party licenses and model attribution
+README.md / README_EN.md / llms.txt
+CMakeLists.txt
+deploy\                             # untracked: local build/runtime tree with exe, DLLs, models and logs
 ```
 
 ## Model hosting and downloading
@@ -101,9 +99,11 @@ On 2026-12-21 AIBASE4 (Windows, no NVIDIA GPU) rebuilt both service variants and
 
 On HPC888 (NVIDIA GeForce GTX TITAN X 12 GB + Tesla P40 24 GB, driver 561.17, CUDA Toolkit 12.6) the GPU variant with `--backend=gpu` reported `backend=cuda`, `device=cuda:0`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, `models_loaded=2`, `models_ready=true`. `compute_type auto` skipped `int8_float16` and `float16` because CTranslate2 judged efficient computation unsupported on that device and settled on `int8`; explicit `--compute-type float32` also worked (models loaded in 683 ms and 644 ms). The Pascal LCL demo with `--backend=gpu --auto` passed 8/8 (`source-data\gpu\gpu_demo_result.json`): 8,516 ms service start, 297 ms en-zh, 203 ms zh-en and 203 ms batch, translation `欢迎来到CTranslate2 与林多佛斯`. With `--backend=auto` on HPC888 the service selected `cuda:0` automatically. Evidence is under `source-data\gpu\` (`gpu_probe.out`, `probe_auto.out`, `probe_float32.out`, `probe_int8_float16.err`, `probe_float16.err`, `nvidia_smi.txt`, `gpu_demo_result.json`, `gpu_demo_run.log`, `gpu_demo_service.log`, `gpu_demo_screen.png`).
 
+On the evening of 2026-12-21, AIBASE5 (Tesla P40 24 GB, driver 551.78, CUDA 12.6 variant) rebuilt the Lazarus/FPC demo and ran two explicit backend selections. `--auto --backend=cpu` selected the `cpu` radio button and passed 8/8 (`source-data\cpu_explicit\result.json`) with `backend=cpu`, `device=cpu`, `compute_type=int8`, `cuda_device_count=0`, 12,312 ms service start, 406 ms en-zh, 609 ms zh-en and 406 ms batch. `--auto --backend=gpu` selected the `gpu` radio button and passed 8/8 (`source-data\gpu_explicit\result.json`) with `backend=cuda`, `device=cuda:0`, `compute_type=int8`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, 12,109 ms service start, 1,203 ms en-zh, 407 ms zh-en and 407 ms batch. The latest screenshots and logs are under `source-data\cpu_explicit\` and `source-data\gpu_explicit\`. Separately, the five Pascal client units passed RAD Studio 37.0 `dcc32.exe` / `dcc64.exe` compile-only compatibility checks for Win32 and Win64 (exit 0); no Delphi demo is provided and Delphi runtime execution was not tested (logs under `source-data\delphi_compile\`).
+
 ## Known boundaries
 
-Only Windows x64 has been built and verified; Linux, macOS and other compilers are untested and need independent verification. GPU testing covered the GTX TITAN X on HPC888 only; `cuda_device_count=1` was reported by CTranslate2 even though `nvidia-smi` lists two GPUs, and Tesla P40, other GPUs and multi-GPU `--gpu-index` are untested. On the GTX TITAN X, `int8_float16` and `float16` were rejected by CTranslate2 and the service fell back to `int8`; newer GPUs may settle on `int8_float16` or `float16` depending on their actual log. The CUDA CTranslate2 build used `WITH_CUDNN=OFF`, so cuDNN paths were not verified. Upstream CTranslate2 unit tests were not compiled or run (`BUILD_TESTS=OFF`, counted as skipped); verification covers engine compilation and CT2-LF end-to-end service/client paths. OPUS-MT is a small model and may repeat or transliterate short sentences; this is model behavior, not an API error. Long-run 1000-request stress tests, throughput/VRAM benchmarks, the HTTP bridge, MCP tools and cross-machine `tcp:` mesh are not done. LingoFuse source and knowledge base were kept read-only throughout.
+Only Windows x64 has been built and verified; Linux, macOS and other compilers are untested and need independent verification. Delphi coverage is compile-only compatibility with RAD Studio 37.0 `dcc32` / `dcc64` for Win32 and Win64 (exit 0); runtime remains FPC-first and no Delphi demo is included. GPU testing covers the GTX TITAN X on HPC888 (probes and older demo) and the Tesla P40 on AIBASE5 (explicit `--backend=gpu` 8/8 PASS). CTranslate2 reported `cuda_device_count=1` on HPC888 even though `nvidia-smi` lists two GPUs; other GPUs and multi-GPU `--gpu-index` are untested. On the GTX TITAN X, `int8_float16` and `float16` were rejected by CTranslate2 and the service fell back to `int8`; on Tesla P40 `compute_type` settled on `int8`, and newer GPUs may settle differently depending on their actual log. The CUDA CTranslate2 build used `WITH_CUDNN=OFF`, so cuDNN paths were not verified. Upstream CTranslate2 unit tests were not compiled or run (`BUILD_TESTS=OFF`, counted as skipped); verification covers engine compilation and CT2-LF end-to-end service/client paths. OPUS-MT is a small model and may repeat or transliterate short sentences; this is model behavior, not an API error. Long-run 1000-request stress tests, throughput/VRAM benchmarks, the HTTP bridge, MCP tools and cross-machine `tcp:` mesh are not done. LingoFuse source and knowledge base were kept read-only throughout.
 
 ## License and security
 
@@ -114,5 +114,5 @@ Project source is MIT licensed (see [`LICENSE`](LICENSE)). Third-party component
 - [`docs/MODEL_DEPLOYMENT.md`](docs/MODEL_DEPLOYMENT.md): backends, `info` fields, deployment, ModelScope and downloader, troubleshooting
 - [`clients/pascal/README.md`](clients/pascal/README.md): Pascal units, compiler flags and method reference
 - [`demos/CTranslate2Pascal_LCL/README.md`](demos/CTranslate2Pascal_LCL/README.md): Lazarus demo UI, click path and artifacts
-- [`source-data/`](source-data/): build logs, CPU/GPU demo results, model SHA-256 and ModelScope manifest
+- [`source-data/`](source-data/): build logs, CPU/GPU demo results, explicit CPU/CUDA runs, Delphi compile logs, model SHA-256 and ModelScope manifest
 - ModelScope model repository: <https://www.modelscope.cn/models/PassByYou888/ctranslate2-lf-models>

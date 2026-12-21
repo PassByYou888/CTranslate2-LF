@@ -10,28 +10,15 @@
 ## 目录结构
 
 ```text
-Q:\CTranslate2Pascal_Demo\
-├─ README.md                         本文件
-├─ LEDGER.md                         编号台账（1 行）
-├─ Common\                           共享单元
-│  ├─ CTranslate2.Types.pas / Json.pas / Protocol.pas / Client.pas / Service.Manager.pas
-│  ├─ lingofuse_import.pas / lingofuse_helper.pas   （来自 X:\LingoFuse\pascal）
-│  └─ CT2Demo.Kit.pas                运行日志、截图（PrintWindow + BitBlt 回退）、文件读写、命令行解析
-├─ _1499_CTranslate2_LCL\            工程目录，恒为 4 个文件
-│  ├─ _1499_CTranslate2_LCL.lpi      Lazarus 工程（lazbuild 输入）
-│  ├─ _1499_CTranslate2_LCL.lpr      program 入口
-│  ├─ _1499_CTranslate2_LCLForm.pas  窗体逻辑（8 项检查、渲染、保存结果）
-│  └─ _1499_CTranslate2_LCLForm.lfm  窗体资源（全部控件、坐标、字体、事件都在这里）
-├─ Binary\
-│  ├─ _1499_CTranslate2_LCL.exe      本 demo
-│  ├─ LingoFuse64.dll / z_ipc_64.dll / mimalloc64.dll / mimalloc-redirect.dll
-│  ├─ cpu\                           CPU 变体：ct2_lf_service.exe + ctranslate2.dll + 4 个 LF DLL
-│  ├─ gpu\                           GPU（CUDA 12.6）变体：ct2_lf_service.exe + ctranslate2.dll + cudart/cublas/cublasLt + 4 个 LF DLL
-│  ├─ models\opus-mt-en-zh\          英→中小模型（约 160 MB）
-│  ├─ models\opus-mt-zh-en\          中→英小模型（约 160 MB）
-│  └─ _1499_CTranslate2_LCL_*.{exe 旁产物}  见下节
-└─ Temp\dcu\_1499_CTranslate2_LCL\   FPC 编译中间文件（dcu/o/ppu），工作结束可清空
+Q:\CTranslate2Pascal_Demo\README.md                         本文件
+Q:\CTranslate2Pascal_Demo\LEDGER.md                         编号台账（1 行）
+Q:\CTranslate2Pascal_Demo\Common\                           共享单元：CTranslate2.Types/Json/Protocol/Client/Service.Manager.pas、lingofuse_import.pas、lingofuse_helper.pas、CT2Demo.Kit.pas
+Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\            工程目录（4 个文件）：.lpi、.lpr、Form.pas、Form.lfm
+Q:\CTranslate2Pascal_Demo\Binary\                           运行目录：demo exe、LingoFuse64.dll、z_ipc_64.dll、mimalloc64.dll、mimalloc-redirect.dll、cpu\、gpu\、models\opus-mt-en-zh\、models\opus-mt-zh-en\ 以及运行产物
+Q:\CTranslate2Pascal_Demo\Temp\dcu\_1499_CTranslate2_LCL\   FPC 编译中间文件（dcu/o/ppu），工作结束可清空
 ```
+
+补充说明：`Common\` 中的 `lingofuse_import.pas` / `lingofuse_helper.pas` 来自 `X:\LingoFuse\pascal`；`Binary\cpu\` 放 CPU 变体（`ct2_lf_service.exe`、`ctranslate2.dll`、4 个 LF DLL），`Binary\gpu\` 放 GPU 变体（额外带 `cudart64_12.dll`、`cublas64_12.dll`、`cublasLt64_12.dll`）；两个模型目录各约 160 MB，由下载器从 ModelScope 补齐。
 
 `Common\` 里 5 个 `CTranslate2.*` 单元是 `X:\CTranslate2\` 的拷贝；如果更新了 X 盘接口，需要把对应 `.pas` 重新复制过来再编译。
 
@@ -80,27 +67,23 @@ pwsh -File D:\git\CTranslate2-LF\scripts\run_q_demo.ps1 -Backend auto
 
 ## 8 项检查
 
-| # | 名称 | 断言 | 通过示例（CPU 变体，auto） |
-|---|---|---|---|
-| 1 | `service_start` | `EnsureRunning` 成功、服务 `CT2` 的 `info` 应答 | `started: CT2-LF 0.2.0 backend=cpu (auto -> cpu) compute=int8 threads=2x4 models=2` |
-| 2 | `info_backend` | Protocol=1、ModelsLoaded≥1；选 `cpu` 时 Backend=`cpu`；选 `gpu` 时 `UsingGPU` | `backend=cpu device=cpu variant=cpu requested=auto compute=int8 available=[cpu]` |
-| 3 | `list_models` | 至少 2 个模型，含 `en-zh` 与 `zh-en` 方向且均 loaded | `opus-mt-en-zh [en-zh] loaded=cpu/int8; opus-mt-zh-en [zh-en] loaded=cpu/int8` |
-| 4 | `translate_en_zh` | `Hello, world! Welcome to CTranslate2 with LingoFuse.` auto → 方向 `en-zh` 且译文含汉字 | `欢迎来到CTranslate2 与林道佛斯`（src=17 tgt=14） |
-| 5 | `translate_zh_en` | `今天天气很好，我们一起去公园散步吧。` auto → 方向 `zh-en` 且译文含拉丁词 | `It's a nice day today, ... Let's go for a walk in the park ...`（src=10 tgt=30） |
-| 6 | `tokenize` | `CTranslate2 runs translation models behind LingoFuse.` 指定 `en-zh`：tokens≥5、Model=`opus-mt-en-zh`、Prefix=`>>cmn_Hans<<` | `tokens=13` |
-| 7 | `translate_batch` | 3 条英文一次批量：3 条非空、方向均为 `en-zh` | `items=3 wall=500 ms` |
-| 8 | `error_model_not_found` | 负向：`model='no-such-model'` 返回 `Ok=False` 且 `ErrorCode='model_not_found'` | `unknown model: no-such-model` |
+- 1 `service_start`：断言 `EnsureRunning` 成功、服务 `CT2` 的 `info` 应答；通过示例 `started: CT2-LF 0.3.0 backend=cpu (auto -> cpu) compute=int8 threads=2x4 models=2`。
+- 2 `info_backend`：断言 Protocol=1、ModelsLoaded≥1；选 `cpu` 时 Backend=`cpu`，选 `gpu` 时 `UsingGPU`；通过示例 `backend=cpu device=cpu variant=cpu requested=auto compute=int8 available=[cpu]`。
+- 3 `list_models`：至少 2 个模型，含 `en-zh` 与 `zh-en` 方向且均 loaded；通过示例 `opus-mt-en-zh [en-zh] loaded=cpu/int8; opus-mt-zh-en [zh-en] loaded=cpu/int8`。
+- 4 `translate_en_zh`：`Hello, world! Welcome to CTranslate2 with LingoFuse.` auto 判定方向 `en-zh` 且译文含汉字；通过示例 `欢迎来到CTranslate2 与林道佛斯`（src=17 tgt=14）。
+- 5 `translate_zh_en`：`今天天气很好，我们一起去公园散步吧。` auto 判定方向 `zh-en` 且译文含拉丁词；通过示例 `It's a nice day today, ... Let's go for a walk in the park ...`（src=10 tgt=30）。
+- 6 `tokenize`：`CTranslate2 runs translation models behind LingoFuse.` 指定 `en-zh`：tokens≥5、Model=`opus-mt-en-zh`、Prefix=`>>cmn_Hans<<`；通过示例 `tokens=13`。
+- 7 `translate_batch`：3 条英文一次批量：3 条非空、方向均为 `en-zh`；通过示例 `items=3 wall=500 ms`。
+- 8 `error_model_not_found`：负向 `model='no-such-model'` 返回 `Ok=False` 且 `ErrorCode='model_not_found'`；通过示例 `unknown model: no-such-model`。
 
-第 1 项失败时其余项记 `skipped: prerequisite failed`（FAIL）；第 1 项成功而后续某项异常也继续逐项记录，最后统一写入结果文件与截图。注意 `--backend=gpu` 在本机（无 NVIDIA 显卡）会在第 1 项失败，`_run.log` 与 `_result.json` 会写明「exit 7 = requested backend is unavailable」；CPU 变体收到 gpu 请求同样 exit 7，提示换 GPU 变体或 `--backend auto`。
+第 1 项失败时其余项记 `skipped: prerequisite failed`（FAIL）；第 1 项成功而后续某项异常也继续逐项记录，最后统一写入结果文件与截图。注意 `--backend=gpu` 在无 NVIDIA 显卡且无 CUDA 的机器上会在第 1 项失败，`_run.log` 与 `_result.json` 会写明「exit 7 = requested backend is unavailable」；CPU 变体收到 gpu 请求同样 exit 7，提示换 GPU 变体或 `--backend auto`。
 
 ## 运行产物（exe 旁，按 `ParamStr(0)` 定位，无绝对路径）
 
-| 文件 | 说明 |
-|---|---|
-| `_1499_CTranslate2_LCL_run.log` | 运行日志（UTF-8，带毫秒时间戳），含 8 项结果、阶段日志、截图记录、停止服务结果、`=== demo closed ===` |
-| `_1499_CTranslate2_LCL_result.json` | 机读结果（Z.Json 写出）：`demo/time/backend_choice/exe/all_pass/passed/total/service{ok,service,version,ct2,backend,backend_variant,backend_requested,backend_note,device,compute_type,available_backends,cuda_device_count,models_loaded,endpoint,app}/checks.items[]{ok,name,ms,detail}/output` |
-| `_1499_CTranslate2_LCL_service.log` | 子进程 stdout/stderr 每行加 `[svc] ` 前缀追加写出（启动参数、后端选择、模型加载、LF 日志、错误行） |
-| `_1499_CTranslate2_LCL_screen.png` | 完成态窗体截图（PrintWindow `PW_RENDERFULLCONTENT`，失败回退 BitBlt；BGRA→Z.MemoryRaster RGBA；本次 1256×899） |
+- `_1499_CTranslate2_LCL_run.log`：运行日志（UTF-8，带毫秒时间戳），含 8 项结果、阶段日志、截图记录、停止服务结果、`=== demo closed ===`。
+- `_1499_CTranslate2_LCL_result.json`：机读结果（Z.Json 写出），包含 `demo/time/backend_choice/exe/all_pass/passed/total/service{ok,service,version,ct2,backend,backend_variant,backend_requested,backend_note,device,compute_type,available_backends,cuda_device_count,models_loaded,endpoint,app}/checks.items[]{ok,name,ms,detail}/output`。
+- `_1499_CTranslate2_LCL_service.log`：子进程 stdout/stderr 每行加 `[svc] ` 前缀追加写出（启动参数、后端选择、模型加载、LF 日志、错误行）。
+- `_1499_CTranslate2_LCL_screen.png`：完成态窗体截图（PrintWindow `PW_RENDERFULLCONTENT`，失败回退 BitBlt；BGRA→Z.MemoryRaster RGBA；本次 1256×899）。
 
 ## 本次验收（2026-12-21，AIBASE4，Windows，无 NVIDIA 显卡）
 
@@ -124,3 +107,8 @@ pwsh -File D:\git\CTranslate2-LF\scripts\run_q_demo.ps1 -Backend auto
 
 - 服务端升级到 0.3.0：新增首次启动缺模型自动下载（`--no-auto-download` / `CT2LF_AUTO_FETCH=0` 可关）、`info` 增加 `models_ready` / `auto_fetch` / `model_source` 字段；`Binary\download_models.py` 与 `Binary\scripts\download_models.py` 为模型下载器副本，默认从 ModelScope 仓库 `PassByYou888/ctranslate2-lf-models` 补齐。
 - 2026-12-21 复测：本地 CPU 回退模式 8/8 PASS；HPC888 GPU 测试 `--backend=gpu` 8/8 PASS（backend=cuda, device=cuda:0, compute_type=int8）。
+
+## 显式 CPU 与显式 CUDA 截图（2026-12-21，AIBASE5）
+
+- 在 AIBASE5（Tesla P40，驱动 551.78，CUDA 12.6 变体）重新编译并运行两次：`--auto --backend=cpu` 选中单选钮 `cpu（强制 CPU）`，`--auto --backend=gpu` 选中 `gpu（强制 CUDA）`，两次均 8/8 PASS（exit 0）。CPU：`service_start` 12,312 ms、英→中 406 ms、中→英 609 ms、batch 406 ms，`backend=cpu`/`device=cpu`/`compute_type=int8`/`cuda_device_count=0`；GPU：`service_start` 12,109 ms、英→中 1,203 ms、中→英 407 ms、batch 407 ms，`backend=cuda`/`device=cuda:0`/`compute_type=int8`/`cuda_device_count=1`/`available_backends=["cpu","cuda"]`。截图、结果与日志归档在仓库 `source-data\cpu_explicit\` 与 `source-data\gpu_explicit\`（Q 盘运行副本在 `Q:\CTranslate2Pascal_Demo\_evidence\`）。
+- 兼容性：5 个接口单元已通过 RAD Studio 37.0 `dcc32` / `dcc64` 编译（Win32 / Win64 exit 0），但本 demo 仍只有 Lazarus/FPC 版本，不提供 Delphi demo、不做 Delphi 运行验证；编译日志在 `source-data\delphi_compile\`。
