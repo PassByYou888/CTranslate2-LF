@@ -14,7 +14,7 @@
 
 ## 编译（Lazarus / FPC 3.2.2，不使用 PascalMake）
 
-**构建方式明确为 Lazarus `lazbuild` 或 FPC 命令行直接编译，不使用 PascalMake。** 5 个接口单元在仓库 `clients\pascal\`，两个 LingoFuse 绑定单元在仓库 `LF\pascal\`（`lingofuse_import.pas`、`lingofuse_helper.pas`，随仓内置，无需再从 `<lingofuse-root>\pascal\` 取）。仍然需要外部 Z-core 单元目录（提供 `Z.Core`、`Z.PascalStrings`、`Z.UPascalStrings`、`Z.Json`、`Z.UnicodeMixedLib`、`Z.ListEngine`、`Z.ShellRunner` 等）；本机通常位于 `<workspace>`（`\\fileserver\CoreLibrary` / `<core-lib>` 的符号链接）。FPC 的 `fpc.cfg` 只配置了 Z-core 根目录，没有 `clients\pascal` 与 `LF\pascal`，因此编译时用 `-Fu` 显式加入这三个目录，或像 demo 一样把单元复制进工程 `Common\`。
+**构建方式明确为 Lazarus `lazbuild` 或 FPC 命令行直接编译，不使用 PascalMake。** 5 个接口单元在仓库 `clients\pascal\`，两个 LingoFuse 绑定单元在仓库 `LF\pascal\`（`lingofuse_import.pas`、`lingofuse_helper.pas`，随仓内置，无需再从 `<lingofuse-root>\pascal\` 取）。仍然需要外部 Z-core 单元目录（提供 `Z.Core`、`Z.PascalStrings`、`Z.UPascalStrings`、`Z.Json`、`Z.UnicodeMixedLib`、`Z.ListEngine`、`Z.ShellRunner` 等）；本机通常位于 `<workspace>`（`<core-lib>` / `<core-lib>` 的符号链接）。FPC 的 `fpc.cfg` 只配置了 Z-core 根目录，没有 `clients\pascal` 与 `LF\pascal`，因此编译时用 `-Fu` 显式加入这三个目录，或像 demo 一样把单元复制进工程 `Common\`。
 
 ```powershell
 $repo = '<你的 CTranslate2-LF 仓库路径>'

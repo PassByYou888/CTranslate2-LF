@@ -215,8 +215,8 @@ cmake --build build-gpu --config Release --parallel 16
 ## 项目状态与边界
 
 - **Windows x64 构建与运行已验证**：CPU 变体与 GPU/CUDA 变体均通过根 `CMakeLists.txt` 从随仓 CTranslate2 4.9.4 与 SentencePiece 0.2.1 一体构建。
-- **显式 CPU 与显式 CUDA 自检均通过**：2026-12-21 在 TestHost-5（NVIDIA GPU，CUDA 12.6 变体）运行 Lazarus/FPC 自检台 `_1499_CTranslate2_LCL`，`--auto --backend=cpu` 8/8 PASS（`backend=cpu`、`device=cpu`、`compute_type=int8`、`cuda_device_count=0`），`--auto --backend=gpu` 8/8 PASS（`backend=cuda`、`device=cuda:0`、`cuda_device_count=1`、`available_backends=["cpu","cuda"]`、`compute_type=int8`）。证据与截图在 `source-data\cpu_explicit\`、`source-data\gpu_explicit\` 与 `docs/images\`。
-- **其他实测记录**：2026-12-21 在 TestHost-1 完成 C++ 一体构建（CPU 与 CUDA 变体），在 TestHost-5 用 CUDA 变体运行 `ct2lf_client --mode demo` 9/9 PASS；更早的 TestHost-4 CPU 回退与 BuildHost 双 NVIDIA GPU 探测记录保存在 `source-data\`。模型下载器已实测 ModelScope 自动补齐、离线校验、断点续传与 hf-mirror 备用源。
+- **显式 CPU 与显式 CUDA 自检均通过**：2026-12-21 在 GPU 环境（CUDA）运行 Lazarus/FPC 自检台 `_1499_CTranslate2_LCL`，`--auto --backend=cpu` 8/8 PASS（`backend=cpu`、`device=cpu`、`compute_type=int8`、`cuda_device_count=0`），`--auto --backend=gpu` 8/8 PASS（`backend=cuda`、`device=cuda:0`、`cuda_device_count=1`、`available_backends=["cpu","cuda"]`、`compute_type=int8`）。证据与截图在 `source-data\cpu_explicit\`、`source-data\gpu_explicit\` 与 `docs/images\`。
+- **其他实测记录**：2026-12-21 在 CPU 环境 完成 C++ 一体构建（CPU 与 CUDA 变体），在 GPU 环境（CUDA） 用 CUDA 变体运行 `ct2lf_client --mode demo` 9/9 PASS；更早的 CPU 环境 CPU 回退与 GPU 环境（CUDA） 探测记录保存在 `source-data\`。模型下载器已实测 ModelScope 自动补齐、离线校验、断点续传与 hf-mirror 备用源。
 - **Pascal 编译兼容**：5 个 Pascal 客户端单元已通过 RAD Studio 37.0 `dcc32.exe` / `dcc64.exe` 的 Win32 / Win64 编译兼容验证（exit 0）；**只验证编译兼容，不提供 Delphi demo，未做 Delphi 运行验证**。运行期以 Lazarus/FPC 为准。
 - **未验证边界**：当前只在 Windows x64 上构建和验证，Linux、macOS 与其他编译器未实测；其他显卡、多卡 `--gpu-index`、不同 `compute_type` 落位以实际日志为准；CUDA 版 CTranslate2 以 `WITH_CUDNN=OFF` 构建，未做 cuDNN 路径验证；上游单元测试以 `BUILD_TESTS=OFF` 未编译未运行（计为跳过）；未做 1000 次长稳压测、吞吐/显存基准、HTTP 桥、MCP 工具与跨机 `tcp:` 网格。
 - **模型行为边界**：OPUS-MT 是约 1.55 亿参数级小模型，短句可能出现重复或音译，属于模型行为而非接口错误。
@@ -240,16 +240,16 @@ Pascal / Delphi / Lazarus 与跨语言基础设施作者，维护 LingoFuse、Z 
 
 ## 全部 Demo 界面截图
 
-下面两张截图是 Lazarus/FPC 自检台 `_1499_CTranslate2_LCL` 在 TestHost-5 上的真实运行结果，分别对应显式 CPU 与显式 CUDA，不使用 `auto` 回退截图。
+下面两张截图是 Lazarus/FPC 自检台 `_1499_CTranslate2_LCL` 在 GPU 环境（CUDA） 上的真实运行结果，分别对应显式 CPU 与显式 CUDA，不使用 `auto` 回退截图。
 
 ### Lazarus/FPC · 显式 CPU 模式
 
 **显式选择 cpu 后端：`backend=cpu`、`device=cpu`、`compute_type=int8`、`cuda_device_count=0`，8 项自检全部 PASS；service_start 12,312 ms、英→中 406 ms、中→英 609 ms、批量 3 句 406 ms。**
 
-![TestHost-5 显式 CPU 模式 Pascal LCL 自检台](docs/images/ct2lf_pascal_demo_cpu.png)
+![GPU 环境（CUDA） 显式 CPU 模式 Pascal LCL 自检台](docs/images/ct2lf_pascal_demo_cpu.png)
 
 ### Lazarus/FPC · 显式 CUDA 模式
 
 **显式选择 gpu 后端：`backend=cuda`、`device=cuda:0`、`cuda_device_count=1`、`available_backends=["cpu","cuda"]`、`compute_type=int8`，8 项自检全部 PASS；service_start 12,109 ms、英→中 1,203 ms、中→英 407 ms、批量 3 句 407 ms。**
 
-![TestHost-5 显式 CUDA 模式 Pascal LCL 自检台](docs/images/ct2lf_pascal_demo_gpu.png)
+![GPU 环境（CUDA） 显式 CUDA 模式 Pascal LCL 自检台](docs/images/ct2lf_pascal_demo_gpu.png)

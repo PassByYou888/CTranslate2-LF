@@ -11,7 +11,7 @@
 - 已验证平台与编译器：见第 3 节（只列仓库有记录者）。
 - 源码设计或可移植目标：3 条，见第 4 节。
 - 明确不支持或未实测：4 条，见第 4 节。
-- 统一结论：Windows x64 上 MSVC 2022/CMake 构建 CPU 与 CUDA 12.6 双变体；TestHost-4/BuildHost/TestHost-5 端到端 8/8 PASS，Pascal 客户端 FPC 3.2.2 运行、Delphi 37 仅编译；Linux/macOS 未验证。
+- 统一结论：Windows x64 上 MSVC 2022/CMake 构建 CPU 与 CUDA 12.6 双变体；CPU 环境/GPU 环境（CUDA）/GPU 环境（CUDA） 端到端 8/8 PASS，Pascal 客户端 FPC 3.2.2 运行、Delphi 37 仅编译；Linux/macOS 未验证。
 
 ## 2. 兼容性分级图例
 
@@ -23,12 +23,12 @@
 ## 3. 已验证环境
 
 - Windows x64：Visual Studio 2022（MSVC，MSBuild 17.14.60）与 CMake 3.24+ 构建 CPU/Ruy 变体与 CUDA 12.6 GPU 变体；仓库内置 CTranslate2 4.9.4 C++ 源码，以 `WITH_CUDA=ON`、`WITH_CUDNN=OFF`、`WITH_MKL=OFF`、`WITH_RUY=ON`、`OPENMP_RUNTIME=COMP`、`BUILD_TESTS=OFF` 构建，提交 `767f1168`。
-- TestHost-4（Windows x64，本机无 NVIDIA 显卡）：`--backend=auto` 走 GPU 变体回退 CPU，Lazarus demo `_1499_CTranslate2_LCL` 8/8 PASS；强制 `--backend gpu` 退出码 7；空目录 `--no-auto-download` 退出码 2；ModelScope 自动补齐 16 个文件、`.part` 断点续传与 `--check` 实测通过，hf 备用源实测通过。
-- BuildHost（双路 NVIDIA GPU，CUDA Toolkit 12.6）：GPU 变体 `backend=cuda`、`device=cuda:0`、`models_loaded=2`、`models_ready=true`；Pascal demo `--backend=gpu --auto` 8/8 PASS；`--backend=auto` 自动选 `cuda:0`；`compute_type auto` 在 NVIDIA GPU 降级到 `int8`，显式 `float32` 可用。
-- TestHost-5（独立 NVIDIA GPU，CUDA 12.6）：显式 `--backend=cpu` 与 `--backend=gpu` 两次 LCL 自检均 8/8 PASS（`source-data/cpu_explicit`、`source-data/gpu_explicit`）。
+- CPU 环境（Windows x64，本机无 NVIDIA 显卡）：`--backend=auto` 走 GPU 变体回退 CPU，Lazarus demo `_1499_CTranslate2_LCL` 8/8 PASS；强制 `--backend gpu` 退出码 7；空目录 `--no-auto-download` 退出码 2；ModelScope 自动补齐 16 个文件、`.part` 断点续传与 `--check` 实测通过，hf 备用源实测通过。
+- GPU 环境（CUDA，CUDA Toolkit 12.6）：GPU 变体 `backend=cuda`、`device=cuda:0`、`models_loaded=2`、`models_ready=true`；Pascal demo `--backend=gpu --auto` 8/8 PASS；`--backend=auto` 自动选 `cuda:0`；`compute_type auto` 在 NVIDIA GPU 降级到 `int8`，显式 `float32` 可用。
+- GPU 环境（CUDA，CUDA 12.6）：显式 `--backend=cpu` 与 `--backend=gpu` 两次 LCL 自检均 8/8 PASS（`source-data/cpu_explicit`、`source-data/gpu_explicit`）。
 - Pascal 客户端与 demo：Lazarus 4.8 / FPC 3.2.2 构建并运行通过；RAD Studio 37.0 `dcc32`/`dcc64` 对 Win32/Win64 仅做编译兼容验证，均 exit 0，不提供 Delphi demo。
 - 模型下载器：Python 3.8+ 仅依赖标准库；离线 `--check` 校验 16 个文件；ModelScope 与 hf-mirror.com 下载及断点续传实测通过。
-- 一体构建整改（2026-12-21）：TestHost-1 上用仓库内置 `ctranslate2\` + SentencePiece 源码通过根 CMake 成功编译 CPU/GPU 两个变体（VS2022 + CMake 3.31 + CUDA 12.6）；CPU 变体在 TestHost-1 配合 Lazarus/FPC demo 8/8 PASS；GPU 变体在 TestHost-5 NVIDIA GPU 上 `--backend gpu` 返回 `backend=cuda`、`device=cuda:0`、`compute_type=int8`，JSON 客户端 9/9 PASS。
+- 一体构建整改（2026-12-21）：CPU 环境 上用仓库内置 `ctranslate2\` + SentencePiece 源码通过根 CMake 成功编译 CPU/GPU 两个变体（VS2022 + CMake 3.31 + CUDA 12.6）；CPU 变体在 CPU 环境 配合 Lazarus/FPC demo 8/8 PASS；GPU 变体在 GPU 环境（CUDA） NVIDIA GPU 上 `--backend gpu` 返回 `backend=cuda`、`device=cuda:0`、`compute_type=int8`，JSON 客户端 9/9 PASS。
 
 ## 4. 源码设计目标、未验证平台与不支持项
 

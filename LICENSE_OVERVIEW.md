@@ -50,7 +50,7 @@
 
 - 当前只在 Windows x64 构建与验证；Linux、macOS 与其他编译器未实测。
 - CTranslate2 上游以 `BUILD_TESTS=OFF` 构建，上游单元测试未编译未运行；只验证了引擎编译与 CT2-LF 服务/客户端端到端路径。
-- GPU 仅覆盖 BuildHost 的 两张 NVIDIA GPU，以及 TestHost-5 的 NVIDIA GPU；其他显卡与多卡 `--gpu-index` 未实测；CUDA 版 `WITH_CUDNN=OFF`，未验证 cuDNN 路径。
+- GPU 仅覆盖 GPU 环境（CUDA） 的 两张 NVIDIA GPU，以及 GPU 环境（CUDA） 的 NVIDIA GPU；其他显卡与多卡 `--gpu-index` 未实测；CUDA 版 `WITH_CUDNN=OFF`，未验证 cuDNN 路径。
 - 未做 1000 次长稳压测、吞吐/显存基准、HTTP 桥、MCP 工具与跨机 `tcp:` 网格；OPUS-MT 约 1.55 亿参数，短句可能出现重复或音译（模型行为）。
 - CTranslate2 捆绑上游组件与 CUDA 运行库的许可全文不全部随本仓存放，正式分发二进制前须核对上游许可与 NVIDIA EULA 并随包保留声明。
 

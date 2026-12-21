@@ -88,7 +88,7 @@ pwsh -File scripts\run_q_demo.ps1 -Backend auto
 - `_1499_CTranslate2_LCL_service.log`：子进程 stdout/stderr 每行加 `[svc] ` 前缀追加写出（启动参数、后端选择、模型加载、LF 日志、错误行）。
 - `_1499_CTranslate2_LCL_screen.png`：完成态窗体截图（PrintWindow `PW_RENDERFULLCONTENT`，失败回退 BitBlt；BGRA→Z.MemoryRaster RGBA；本次 1256×899）。
 
-## 本次验收（2026-12-21，TestHost-4，Windows，无 NVIDIA 显卡）
+## 本次验收（2026-12-21，CPU 环境，Windows，无 NVIDIA 显卡）
 
 - 构建：`lazbuild --build-all` 退出码 0（约 31 s，42 万行，43 warning / 40 hint 来自 Z-core 等依赖单元），产物 `Binary\_1499_CTranslate2_LCL.exe` 13,790,208 字节。
 - 运行：`_1499_CTranslate2_LCL.exe --auto` → 约 17 s 后自动退出，退出码 0（`--auto --backend=auto`）。初测（`Binary\gpu` 尚空）管理器选 `Binary\cpu\ct2_lf_service.exe`（CPU 变体），8/8 PASS；补齐 `Binary\gpu` 后最终验收经 `scripts\run_q_demo.ps1 -Backend auto` 运行，管理器优先选中 `Binary\gpu\ct2_lf_service.exe`（GPU 变体），服务以 `--backend auto` 探测到 0 个 CUDA 设备后回退 CPU，`_result.json`：`all_pass=true`、`passed=8`、`total=8`、`backend_choice="auto"`、`exe="<demos>\CTranslate2Pascal_Demo\Binary\gpu\ct2_lf_service.exe"`、`service.backend="cpu"`、`service.backend_variant="gpu"`、`service.backend_requested="auto"`、`service.backend_note="CUDA probe: CTranslate2 reports 0 CUDA devices (no NVIDIA GPU / driver)"`、`service.compute_type="int8"`、`service.available_backends="cpu"`、`service.cuda_device_count=0`、`service.models_loaded=2`、`service.ct2="767f1168 (CUDA 12.6 build, CPU/Ruy fallback)"`。
@@ -109,11 +109,11 @@ pwsh -File scripts\run_q_demo.ps1 -Backend auto
 ## 0.3.0 变更
 
 - 服务端升级到 0.3.0：新增首次启动缺模型自动下载（`--no-auto-download` / `CT2LF_AUTO_FETCH=0` 可关）、`info` 增加 `models_ready` / `auto_fetch` / `model_source` 字段；`Binary\download_models.py` 与 `Binary\scripts\download_models.py` 为模型下载器副本，默认从 ModelScope 仓库 `PassByYou888/ctranslate2-lf-models` 补齐。
-- 2026-12-21 复测：本地 CPU 回退模式 8/8 PASS；BuildHost GPU 测试 `--backend=gpu` 8/8 PASS（backend=cuda, device=cuda:0, compute_type=int8）。
+- 2026-12-21 复测：本地 CPU 回退模式 8/8 PASS；GPU 环境（CUDA） GPU 测试 `--backend=gpu` 8/8 PASS（backend=cuda, device=cuda:0, compute_type=int8）。
 
-## 显式 CPU 与显式 CUDA 截图（2026-12-21，TestHost-5）
+## 显式 CPU 与显式 CUDA 截图（2026-12-21，GPU 环境（CUDA））
 
-- 在 TestHost-5（NVIDIA GPU，CUDA 12.6 变体）重新编译并运行两次：`--auto --backend=cpu` 选中单选钮 `cpu（强制 CPU）`，`--auto --backend=gpu` 选中 `gpu（强制 CUDA）`，两次均 8/8 PASS（exit 0）。CPU：`service_start` 12,312 ms、英→中 406 ms、中→英 609 ms、batch 406 ms，`backend=cpu`/`device=cpu`/`compute_type=int8`/`cuda_device_count=0`；GPU：`service_start` 12,109 ms、英→中 1,203 ms、中→英 407 ms、batch 407 ms，`backend=cuda`/`device=cuda:0`/`compute_type=int8`/`cuda_device_count=1`/`available_backends=["cpu","cuda"]`。截图、结果与日志归档在仓库 `source-data\cpu_explicit\` 与 `source-data\gpu_explicit\`（图形 Demo 目录运行副本在 `<demos>\CTranslate2Pascal_Demo\_evidence\`）。
+- 在 GPU 环境（CUDA）重新编译并运行两次：`--auto --backend=cpu` 选中单选钮 `cpu（强制 CPU）`，`--auto --backend=gpu` 选中 `gpu（强制 CUDA）`，两次均 8/8 PASS（exit 0）。CPU：`service_start` 12,312 ms、英→中 406 ms、中→英 609 ms、batch 406 ms，`backend=cpu`/`device=cpu`/`compute_type=int8`/`cuda_device_count=0`；GPU：`service_start` 12,109 ms、英→中 1,203 ms、中→英 407 ms、batch 407 ms，`backend=cuda`/`device=cuda:0`/`compute_type=int8`/`cuda_device_count=1`/`available_backends=["cpu","cuda"]`。截图、结果与日志归档在仓库 `source-data\cpu_explicit\` 与 `source-data\gpu_explicit\`（图形 Demo 目录运行副本在 `<demos>\CTranslate2Pascal_Demo\_evidence\`）。
 - 兼容性：5 个接口单元已通过 RAD Studio 37.0 `dcc32` / `dcc64` 编译（Win32 / Win64 exit 0），但本 demo 仍只有 Lazarus/FPC 版本，不提供 Delphi demo、不做 Delphi 运行验证；编译日志在 `source-data\delphi_compile\`。
 
 ## 0.3.0 开源整改补充（2026-12-21）
