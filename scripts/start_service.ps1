@@ -3,7 +3,7 @@ param(
     [string]$Backend = 'auto',
     [string]$Endpoint = 'ipc:ct2',
     [string]$App = 'CT2',
-    [string]$Deploy = (Join-Path (Split-Path $PSScriptRoot -Parent) 'deploy'),
+    [string]$Deploy = '',
     [string]$Models = '',
     [ValidateSet('auto', 'int8', 'int8_float16', 'float16', 'float32')]
     [string]$ComputeType = 'auto',
@@ -12,6 +12,23 @@ param(
     [int]$IntraThreads = 4,
     [switch]$Foreground
 )
+
+# Deploy root resolution:
+#   source checkout -> <repo>\deploy (contains cpu\ and/or gpu\)
+#   extracted release -> <package root> (cpu\ and/or gpu\ sit next to scripts\)
+$scriptParent = Split-Path $PSScriptRoot -Parent
+if (-not $Deploy) {
+    $sourceDeploy = Join-Path $scriptParent 'deploy'
+    if ((Test-Path -LiteralPath (Join-Path $sourceDeploy 'cpu\ct2_lf_service.exe')) -or
+        (Test-Path -LiteralPath (Join-Path $sourceDeploy 'gpu\ct2_lf_service.exe'))) {
+        $Deploy = $sourceDeploy
+    } elseif ((Test-Path -LiteralPath (Join-Path $scriptParent 'cpu\ct2_lf_service.exe')) -or
+              (Test-Path -LiteralPath (Join-Path $scriptParent 'gpu\ct2_lf_service.exe'))) {
+        $Deploy = $scriptParent
+    } else {
+        $Deploy = $sourceDeploy
+    }
+}
 
 # Select the backend variant directory:
 #   cpu  -> deploy\cpu\ct2_lf_service.exe with --backend cpu

@@ -200,7 +200,13 @@ def find_root(arg_dest: str | None) -> Path:
     env = os.environ.get("CT2LF_MODELS")
     if env:
         return Path(env).resolve()
-    return Path(__file__).resolve().parent.parent / "deploy" / "models"
+    base = Path(__file__).resolve().parent.parent
+    # Extracted release package: <root>/scripts/download_models.py plus
+    # <root>/cpu, <root>/gpu (or ct2_lf_service.exe); models belong in <root>/models.
+    if (base / "cpu").is_dir() or (base / "gpu").is_dir() or (base / "ct2_lf_service.exe").is_file():
+        return base / "models"
+    # Source checkout: models default to <repo>/deploy/models.
+    return base / "deploy" / "models"
 
 
 def write_local_manifest(root: Path, model_names: list[str]) -> None:
@@ -247,7 +253,8 @@ def main(argv: list[str] | None = None) -> int:
                    help="modelscope = PassByYou888/ctranslate2-lf-models (default, China-friendly); "
                         "hf = upstream via hf-mirror.com")
     p.add_argument("--dest", default=None,
-                   help="model cache root (default: CT2LF_MODELS env, else <repo>/deploy/models)")
+                   help="model cache root (default: CT2LF_MODELS env, else <repo>/deploy/models "
+                        "in a source checkout, or <package>/models in an extracted release)")
     p.add_argument("--check", action="store_true",
                    help="verify local files, sizes and SHA-256 offline; exit 0 only when all ready")
     p.add_argument("--force", action="store_true", help="re-download even if local files are valid")
