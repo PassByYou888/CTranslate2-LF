@@ -133,10 +133,10 @@ models\opus-mt-zh-en\            中→英模型目录：与英→中目录同�
 根目录 `download_models.py` 是统一入口，实际实现位于 `scripts\download_models.py`；仅依赖 Python 3.8+ 标准库，不需要安装 modelscope 或 huggingface 包。若本机已装可选包 `certifi`，HTTPS 校验会使用它的 CA 包（部分 Windows Python 构建访问 hf-mirror 时需要），未安装时退回 Python 默认信任库。
 
 ```powershell
-python download_models.py                       # 默认从 ModelScope 补齐两个模型到 deploy\models
+python download_models.py                       # 默认从 ModelScope 补齐两个模型（源码仓库为 deploy\models，解压后的 Release 包为 <包根>\models）
 python download_models.py --check               # 离线校验 16 个文件齐全、大小与 SHA-256；exit 0=READY
 python download_models.py --model en-zh         # 只处理一个模型组（en-zh | zh-en | all）
-python download_models.py --dest D:\models      # 指定缓存根（默认 CT2LF_MODELS 环境变量，其次 <repo>\deploy\models）
+python download_models.py --dest D:\models      # 指定缓存根（默认 CT2LF_MODELS 环境变量，其次按源码仓库或 Release 布局自动选择）
 python download_models.py --source hf           # 显式切回上游 hf-mirror.com（默认 modelscope）
 python download_models.py --force               # 忽略本地缓存强制重下
 ```
@@ -149,27 +149,22 @@ AIBASE4 实测：空模型目录下默认启动自动下载 16 个文件后加�
 
 ## 五、从源码构建两个变体
 
-依赖：Visual Studio 2022（MSVC x64，本机实测 MSBuild 17.14.60）、CMake、已构建的 CTranslate2 与 SentencePiece 静态库、LingoFuse 运行时 DLL（`X:\LingoFuse\Binary\`，只读）。CPU 变体引用 `D:\git\CTranslate2\build\Release\ctranslate2.lib`；GPU 变体引用 CUDA 构建 `D:\git\CTranslate2\build-cuda\Release\ctranslate2.lib`（若目录名不同，通过 CMake cache 变量 `CT2_ROOT`、`CT2_BUILD_SUBDIR`、`CT2_LIB`、`CUDA_BIN_DIR` 覆盖）。
+仓库已将完整上游 CTranslate2 4.9.4 C++ 源码放在 `ctranslate2\`，根目录 `CMakeLists.txt` 默认把 CTranslate2 本体、`third_party\sentencepiece-0.2.1\` 静态库与 `src\ct2_lf_service.cpp` 接口层一次性构建，不再要求外部预编译 `ctranslate2.lib`。构建环境为 Windows x64、Visual Studio 2022（MSVC x64，实测 MSBuild 17.14.60）、CMake 3.24+；GPU 变体另需 CUDA Toolkit 12.x（实测 12.6），并准备 LingoFuse 运行时 DLL 目录（`LINGOFUSE_BIN_DIR`，如 `X:\LingoFuse\Binary\`）。完整参数、可选变量、依赖说明与故障排查见 [`BUILD_CPP.md`](BUILD_CPP.md)。
 
 ```powershell
-# CUDA 版 CTranslate2
-cmake -S D:\git\CTranslate2 -B D:\git\CTranslate2\build-cuda -G "Visual Studio 17 2022" -A x64 `
-  -DWITH_CUDA=ON -DWITH_CUDNN=OFF -DWITH_MKL=OFF -DWITH_RUY=ON -DWITH_DNNL=OFF `
-  -DWITH_OPENBLAS=OFF -DWITH_ACCELERATE=OFF -DOPENMP_RUNTIME=COMP -DBUILD_TESTS=OFF `
-  -DBUILD_CLI=ON "-DCMAKE_CUDA_ARCHITECTURES=61-real;75-real;86-real;89-real;86-virtual"
-cmake --build D:\git\CTranslate2\build-cuda --config Release --target ctranslate2
+# CPU 变体（一体构建）-> build-cpu\Release
+cmake -S . -B build-cpu -G "Visual Studio 17 2022" -A x64 `
+  -DCT2LF_BACKEND=cpu -DLINGOFUSE_BIN_DIR="X:/LingoFuse/Binary"
+cmake --build build-cpu --config Release --parallel 16
 
-# CT2-LF CPU 变体
-cmake -S D:\git\CTranslate2-LF -B D:\git\CTranslate2-LF\build -G "Visual Studio 17 2022" -A x64 -DCT2LF_BACKEND=cpu
-cmake --build D:\git\CTranslate2-LF\build --config Release
-
-# CT2-LF GPU 变体（CUDA_PATH 指向 CUDA 12.x）
-$env:CUDA_PATH = 'C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6'
-cmake -S D:\git\CTranslate2-LF -B D:\git\CTranslate2-LF\build-gpu -G "Visual Studio 17 2022" -A x64 -DCT2LF_BACKEND=gpu
-cmake --build D:\git\CTranslate2-LF\build-gpu --config Release
+# GPU 变体（一体构建）-> build-gpu\Release（CUDA_PATH 指向 CUDA 12.x）
+cmake -S . -B build-gpu -G "Visual Studio 17 2022" -A x64 `
+  -DCT2LF_BACKEND=gpu -DLINGOFUSE_BIN_DIR="X:/LingoFuse/Binary" `
+  -DCUDA_BIN_DIR="C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.6/bin"
+cmake --build build-gpu --config Release --parallel 16
 ```
 
-SentencePiece 0.2.1 源码在 `third_party\sentencepiece-0.2.1\`，静态库构建目录 `third_party\sentencepiece-build\` 不入库，按需用 MSVC x64 Release 构建到该路径（或改 cache 变量 `SPM_LIB`）。`CMakeLists.txt` 的 post-build 会把对应 `ctranslate2.dll`、4 个 LingoFuse 运行时 DLL、以及 GPU 变体的 3 个 CUDA 运行时 DLL 复制到 `build[ -gpu ]\Release\`。CTranslate2 上游以 `BUILD_TESTS=OFF` 构建（单元测试未编译、未运行，计为跳过），CUDA 引擎自身编译退出码 0；CT2-LF 的验收证据见 `source-data\`。
+根 CMake 对内置 CTranslate2 以 `WITH_CUDA=OFF/ON`（按变体）、`WITH_CUDNN=OFF`、`WITH_MKL=OFF`、`WITH_RUY=ON`、`OPENMP_RUNTIME=COMP`、`BUILD_TESTS=OFF` 构建，GPU 默认架构为 `61-real;75-real;86-real;89-real;86-virtual`；默认同时产出 `ct2-translator.exe`（`build-*\ctranslate2-build\cli\Release\`，运行前把 `ctranslate2.dll` 放到同目录）。`CMakeLists.txt` 的 post-build 会把对应 `ctranslate2.dll`、4 个 LingoFuse 运行时 DLL、以及 GPU 变体的 3 个 CUDA 运行时 DLL 复制到 `build*\Release\`。旧的 `CT2LF_BUNDLED_CT2=OFF` 外部预编译回退模式仍保留，但仅作兼容用途。CTranslate2 上游以 `BUILD_TESTS=OFF` 构建（单元测试未编译、未运行，计为跳过）；CT2-LF 的验收证据见 `source-data\`。
 
 ## 六、部署到目标机
 
@@ -181,7 +176,7 @@ SentencePiece 0.2.1 源码在 `third_party\sentencepiece-0.2.1\`，静态库构�
 
 ### 带 NVIDIA 显卡的 Windows 机器
 
-1. 安装 NVIDIA 显卡驱动（支持 CUDA 12 运行库；不需要安装 CUDA Toolkit）。
+1. 安装 NVIDIA 显卡驱动（支持 CUDA 12 运行库；如使用只含 exe 与 `ctranslate2.dll` 的 GPU 包，还需安装 CUDA 12.x 运行库，或使用随 Release 分卷附带的 CUDA 运行库包）。
 2. 拷贝 `deploy\gpu\`、`deploy\models\`（以及可选 `deploy\cpu\`）到目标目录。
 3. 运行 `pwsh -File scripts\start_service.ps1 -Backend gpu`；若只想让它有卡用卡、无卡用 CPU，用 `-Backend auto`。
 4. 验证：`ct2lf_client.exe --mode info` 应看到 `backend="cuda"`、`device="cuda:0"`、`cuda_device_count>=1`、`available_backends` 含 `"cuda"`；`compute_type` 按显卡能力自动落位（HPC888 的 GTX TITAN X 与 AIBASE5 的 Tesla P40 实测均落到 `int8`，新卡通常为 `int8_float16` 或 `float16`）。若返回退出码 7，日志会写明 `0 CUDA devices`（驱动/显卡问题）或提示该 exe 是 CPU 变体。
@@ -197,7 +192,7 @@ SentencePiece 0.2.1 源码在 `third_party\sentencepiece-0.2.1\`，静态库构�
 
 ## 七、Pascal 接口与 Q 盘 demo
 
-- 接口单元在仓库 `clients\pascal\`（5 个单元，详见该目录 `README.md`），并同步保留在 `X:\CTranslate2\`；`TCT2ServiceManager` 的 `CT2DefaultServiceConfig` 按 `gpu\ct2_lf_service.exe` → `cpu\ct2_lf_service.exe` → 单 exe 的顺序自动找变体，并把 `--backend` 传下去。
+- 接口单元在仓库 `clients\pascal\`（5 个单元，详见该目录 `README.md`），并同步保留在 `X:\CTranslate2\`；LingoFuse Pascal 绑定 `lingofuse_import.pas` 与 `lingofuse_helper.pas` 已随仓放在 `LF\pascal\`，不再要求从 `X:\LingoFuse\pascal\` 取。编译统一使用 Lazarus/FPC 直接编译，不使用 PascalMake。
 - 可视化自检 demo 源码快照在 `demos\CTranslate2Pascal_LCL\`（Lazarus + FPC LCL，编号 `_1499_CTranslate2_LCL`），可部署在 `Q:\CTranslate2Pascal_Demo\`；界面可选 `auto / cpu / gpu` 后端。演示说明见 `demos\CTranslate2Pascal_LCL\README.md`。
 - 命令行运行 demo：`pwsh -File scripts\run_q_demo.ps1 -Backend auto`；`-Backend gpu` 在无卡机器上会如实展示启动失败（退出码 7 的提示）。
 - 0.3.0 验证证据：AIBASE4 本地 CPU 回退 `auto` 模式 8/8 PASS（`source-data\demo\`）；HPC888 GPU 测试机 `--backend=gpu` 模式 8/8 PASS（`source-data\gpu\`，`backend=cuda`、`device=cuda:0`、`compute_type=int8`）；AIBASE5 显式 `--backend=cpu` 与显式 `--backend=gpu` 各 8/8 PASS（`source-data\cpu_explicit\`、`source-data\gpu_explicit\`）。

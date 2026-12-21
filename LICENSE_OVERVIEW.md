@@ -21,7 +21,7 @@
 
 ## 3. 第三方组件与派生来源
 
-- CTranslate2（OpenNMT/CTranslate2，提交 `767f1168`，MIT，Copyright (c) 2018- SYSTRAN）：以本地编译的 `ctranslate2.dll` 动态链接，仓库不修改其源码；全文 `LICENSES/CTranslate2-MIT.txt`。其构建可能捆绑的 cpu_features（Apache-2.0）、ruy（Apache-2.0）、cutlass（BSD-3-Clause）、spdlog（MIT）、cxxopts（MIT）、thrust/CCCL（Apache-2.0 with LLVM exceptions）按上游各自许可执行，全文见上游源码树。
+- CTranslate2（OpenNMT/CTranslate2，版本 4.9.4，提交 `767f1168`，MIT，Copyright (c) 2018- SYSTRAN）：完整 C++ 源码随仓放在 `ctranslate2/`（MIT，不改其源码），由根 `CMakeLists.txt` 与 `src/ct2_lf_service.cpp` 一体编译为 `ctranslate2.dll` 与 `ct2_lf_service.exe`；全文 `LICENSES/CTranslate2-MIT.txt`。其构建可能捆绑的 cpu_features（Apache-2.0）、ruy（Apache-2.0）、cutlass（BSD-3-Clause）、spdlog（MIT）、cxxopts（MIT）、thrust/CCCL（Apache-2.0 with LLVM exceptions）按上游各自许可执行，全文见上游源码树。
 - SentencePiece 0.2.1（Apache-2.0，Copyright (c) 2018 Google Inc.）：`third_party/sentencepiece-0.2.1/` 为未修改源码，静态链接 `sentencepiece.lib`；全文 `LICENSES/SentencePiece-Apache-2.0.txt`。
 - LingoFuse（MIT，Copyright (c) 2026 老张）：`LF/` 为 C/C++ 运行时包装与加载器只读依赖副本；部署/发布包链接 `LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`；全文 `LICENSES/LingoFuse-MIT.txt`。
 - nlohmann/json 3.12.0（MIT，Copyright (c) 2013-2025 Niels Lohmann）：`LF/nlohmann/json.hpp` 未修改随仓；全文 `LICENSES/nlohmann-json-MIT.txt`。
@@ -32,7 +32,7 @@
 
 - OPUS-MT 英中/中英两个模型共 16 个文件（每个模型 8 个文件，含模型与词表配置），不入 Git；由 `download_models.py` 从 ModelScope 拉取并做大小与 SHA-256 校验，校验清单存 `source-data/`。
 - `docs/images/` 截图、`source-data/` 构建与运行日志、CPU/GPU 自检结果与 Delphi 编译日志；均为作者项目产物或实测证据。
-- 预编译 `ct2_lf_service.exe`、客户端与运行时 DLL 不入源码树，作为 Gitee Release 附件分发。
+- 预编译 `ct2_lf_service.exe`、客户端与运行时 DLL 不入源码树，作为 Gitee Releases 附件分发（<https://gitee.com/passbyyou888/CTranslate2-LF/releases/tag/v0.3.0>）。
 
 ## 5. 专利、标准与名称
 

@@ -1,10 +1,10 @@
 # Third-Party Notices
 
-CTranslate2-LF (CT2-LF) is an independent open-source integration project. It links against and redistributes binaries of the following third-party components in its release packages (prebuilt binaries are distributed through GitHub Releases, never committed to the source tree). The project's own source is licensed under the MIT License (see `LICENSE`); third-party components remain under their own licenses.
+CTranslate2-LF (CT2-LF) is an independent open-source integration project. It builds and redistributes binaries of the following third-party components in its release packages (prebuilt binaries are distributed through Gitee Releases, never committed to the source tree). The project's own source is licensed under the MIT License (see `LICENSE`); third-party components remain under their own licenses.
 
 ## CTranslate2
 
-CTranslate2-LF links a locally built CTranslate2 shared library (`ctranslate2.dll`, commit `767f1168`, OpenNMT/CTranslate2) and includes no modifications to its source. License: MIT. Copyright (c) 2018- SYSTRAN. Full text: `LICENSES/CTranslate2-MIT.txt`. Upstream: <https://github.com/OpenNMT/CTranslate2>.
+CTranslate2-LF vendors the complete upstream CTranslate2 4.9.4 C++ source under `ctranslate2/` (commit `767f1168`, OpenNMT/CTranslate2) and builds `ctranslate2.dll` from that source with the service; the vendored source is unmodified (nested `.git` metadata, tests, examples, Docker files and Python virtual environments were excluded). License: MIT. Copyright (c) 2018- SYSTRAN. Full text: `LICENSES/CTranslate2-MIT.txt`. Upstream: <https://github.com/OpenNMT/CTranslate2>.
 
 CTranslate2 builds bundle or link additional upstream components, each under its own license: cpu_features (Apache-2.0), ruy (Apache-2.0), cutlass (BSD-3-Clause), spdlog (MIT), cxxopts (MIT), thrust/CCCL (Apache-2.0 with LLVM exceptions as declared upstream). Their license texts are available in the CTranslate2 source tree and upstream repositories.
 
@@ -14,7 +14,7 @@ CTranslate2-LF statically links SentencePiece 0.2.1 (`sentencepiece.lib`) and ve
 
 ## LingoFuse
 
-CTranslate2-LF vendors the LingoFuse C/C++ runtime wrapper headers and loader under `LF/` (from the LingoFuse project) and links the LingoFuse runtime DLLs (`LingoFuse64.dll`, `z_ipc_64.dll`, `mimalloc64.dll`, `mimalloc-redirect.dll`) in deployment and release packages. The source and knowledge base of LingoFuse are read-only and are not modified by this repository. License: MIT. Copyright (c) 2026 老张. Full text: `LICENSES/LingoFuse-MIT.txt`.
+CTranslate2-LF vendors the LingoFuse C/C++ runtime wrapper headers and loader under `LF/` and the Pascal bindings (`lingofuse_import.pas`, `lingofuse_helper.pas`) under `LF/pascal/` (from the LingoFuse project), and links the LingoFuse runtime DLLs (`LingoFuse64.dll`, `z_ipc_64.dll`, `mimalloc64.dll`, `mimalloc-redirect.dll`) in deployment and release packages. The source and knowledge base of LingoFuse are read-only and are not modified by this repository. License: MIT. Copyright (c) 2026 老张. Full text: `LICENSES/LingoFuse-MIT.txt`.
 
 ## nlohmann/json
 
