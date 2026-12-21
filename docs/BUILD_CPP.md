@@ -27,7 +27,7 @@
 ```powershell
 cmake -S . -B build-cpu -G "Visual Studio 17 2022" -A x64 `
   -DCT2LF_BACKEND=cpu `
-  -DLINGOFUSE_BIN_DIR="X:/LingoFuse/Binary"
+  -DLINGOFUSE_BIN_DIR="<lingofuse-root>/Binary"
 cmake --build build-cpu --config Release --parallel 16
 ```
 
@@ -36,8 +36,8 @@ cmake --build build-cpu --config Release --parallel 16
 ```powershell
 cmake -S . -B build-gpu -G "Visual Studio 17 2022" -A x64 `
   -DCT2LF_BACKEND=gpu `
-  -DLINGOFUSE_BIN_DIR="X:/LingoFuse/Binary" `
-  -DCUDA_BIN_DIR="C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.6/bin"
+  -DLINGOFUSE_BIN_DIR="<lingofuse-root>/Binary" `
+  -DCUDA_BIN_DIR="<ProgramFiles>/NVIDIA GPU Computing Toolkit/CUDA/v12.6/bin"
 cmake --build build-gpu --config Release --parallel 16
 ```
 
@@ -49,8 +49,8 @@ cmake --build build-gpu --config Release --parallel 16
 - `CT2LF_BUNDLED_CT2=ON|OFF`：默认 `ON`，从仓库内 `ctranslate2/` 构建 CTranslate2 本体。仅兼容旧构建方式时才设为 `OFF`，此时改用 `CT2_ROOT`、`CT2_BUILD_SUBDIR`、`CT2_LIB` 指向外部预构建的 `ctranslate2.lib`/`ctranslate2.dll`。
 - `CT2LF_BUILD_CT2_CLI=ON|OFF`：默认 `ON`，同时构建上游 `ct2-translator.exe`；不需要命令行工具时设为 `OFF`。
 - `CT2LF_BUNDLED_SPM=ON|OFF`：默认 `ON`，从 `third_party/sentencepiece-0.2.1` 编译静态库；设为 `OFF` 时用 `SPM_LIB` 指向外部 `sentencepiece.lib`。
-- `LINGOFUSE_BIN_DIR`：LingoFuse 运行库目录，默认 `X:/LingoFuse/Binary`。
-- `CUDA_BIN_DIR`：CUDA 运行库目录，默认 `C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.6/bin`。
+- `LINGOFUSE_BIN_DIR`：LingoFuse 运行库目录，默认 `<lingofuse-root>/Binary`。
+- `CUDA_BIN_DIR`：CUDA 运行库目录，默认 `<ProgramFiles>/NVIDIA GPU Computing Toolkit/CUDA/v12.6/bin`。
 
 根 CMake 对内置 CTranslate2 固定使用以下上游选项：`WITH_MKL=OFF`、`WITH_DNNL=OFF`、`WITH_ACCELERATE=OFF`、`WITH_OPENBLAS=OFF`、`WITH_RUY=ON`、`WITH_CUDNN=OFF`、`WITH_TENSOR_PARALLEL=OFF`、`WITH_FLASH_ATTN=OFF`、`OPENMP_RUNTIME=COMP`、`BUILD_TESTS=OFF`；GPU 变体额外 `WITH_CUDA=ON`，CPU 变体 `WITH_CUDA=OFF`。CPU 推理依赖 CTranslate2 内置 Ruy 与 MSVC OpenMP，不依赖 MKL/oneDNN。
 
@@ -83,7 +83,7 @@ CT2-LF 不把 LingoFuse 静态链接进服务，而是通过 `LF/LingoFuse.c` �
 - `mimalloc64.dll`：mimalloc 分配器。
 - `mimalloc-redirect.dll`：mimalloc 重定向支持。
 
-这些 DLL 不属于源码树，也不提交到 Git；本地从 `X:\LingoFuse\Binary\` 获取，GitHub Releases 预编译包已随包附带。服务端与调用方都必须带齐这 4 个 DLL，版本需一致（0.3.0 对应 LingoFuse v5.05 / C4-v4.02 / Net-v5.02 / IOCP-v2.00 / IPC-v1.05 / Core-v18.1）。服务端额外需要 CTranslate2 运行库 `ctranslate2.dll`；GPU 变体额外需要 `cudart64_12.dll`、`cublas64_12.dll`、`cublasLt64_12.dll`（三者合计约 637 MB，受 GitHub 单附件 100 MB 限制时以分卷压缩包发布）。
+这些 DLL 不属于源码树，也不提交到 Git；本地从 `<lingofuse-root>\Binary\` 获取，GitHub Releases 预编译包已随包附带。服务端与调用方都必须带齐这 4 个 DLL，版本需一致（0.3.0 对应 LingoFuse v5.05 / C4-v4.02 / Net-v5.02 / IOCP-v2.00 / IPC-v1.05 / Core-v18.1）。服务端额外需要 CTranslate2 运行库 `ctranslate2.dll`；GPU 变体额外需要 `cudart64_12.dll`、`cublas64_12.dll`、`cublasLt64_12.dll`（三者合计约 637 MB，受 GitHub 单附件 100 MB 限制时以分卷压缩包发布）。
 
 Pascal 客户端接口只依赖 LingoFuse 与 Z-core，不需要 `ctranslate2.dll`、SentencePiece 或模型权重；客户端可连接本机 IPC 服务 `ipc:ct2`（App `CT2`），服务端和客户端分别部署在不同机器时使用 LingoFuse 支持的 `tcp:` 端点即可，当前版本主要验证本机 `ipc:ct2`。
 
@@ -103,7 +103,7 @@ Pascal 客户端接口只依赖 LingoFuse 与 Z-core，不需要 `ctranslate2.dl
 python scripts\download_models.py --check                 # 离线校验 16 个文件，全部就绪返回 0
 python scripts\download_models.py                         # 下载两个模型到默认模型根目录
 python scripts\download_models.py --model en-zh           # 只下载英中模型
-python scripts\download_models.py --dest D:\ct2\models    # 指定模型根目录
+python scripts\download_models.py --dest <workspace>\models    # 指定模型根目录
 python scripts\download_models.py --source hf             # 切到 hf-mirror.com 备用源
 python scripts\download_models.py --force                 # 忽略本地有效文件强制重下
 ```
@@ -139,7 +139,7 @@ python scripts\download_models.py --dest .\deploy\models --check
 
 ## 8. 本次一体构建实测记录
 
-- 2026-12-21 AIBASE1（Windows x64，VS2022 MSVC 19.44，CMake 3.31.2，CUDA 12.6.85，无 NVIDIA 显卡）：按第 3 节命令完成 CPU 与 GPU 两个变体的一体构建，exit code 均为 0；CPU 产出 `ct2_lf_service.exe` 638,976 B、`ctranslate2.dll` 3,154,944 B、`ct2-translator.exe` 263,168 B；GPU 产出 `ct2_lf_service.exe` 641,024 B、`ctranslate2.dll` 45,250,048 B，并自动放置 3 个 CUDA 运行库与 4 个 LingoFuse DLL。
-- CPU 服务端到端：在 AIBASE1 用新构建的 `cpu\ct2_lf_service.exe` 加载本机模型并运行 Lazarus/FPC 自检台 `_1499_CTranslate2_LCL --auto --backend=cpu`，8/8 PASS（`backend=cpu`、`device=cpu`、`compute_type=int8`、`models_loaded=2`；`service_start` 14,500 ms、英→中 407 ms、中→英 703 ms、批量 391 ms）。
-- GPU 运行时验证：把 GPU 变体产物与模型放到共享盘，在 AIBASE5（Tesla P40，驱动 551.78）上执行 `ct2_lf_service.exe --backend gpu --models <models> --no-auto-download`；`ct2lf_client --mode info` 返回 `backend=cuda`、`device=cuda:0`、`cuda_device_count=1`、`available_backends=["cpu","cuda"]`、`compute_type=int8`、`models_loaded=2`、`models_ready=true`；`ct2lf_client --mode demo` 9/9 PASS（英→中 384 ms、中→英 500 ms、混合批量 1,152 ms）。
+- 2026-12-21 TestHost-1（Windows x64，VS2022 MSVC 19.44，CMake 3.31.2，CUDA 12.6.85，无 NVIDIA 显卡）：按第 3 节命令完成 CPU 与 GPU 两个变体的一体构建，exit code 均为 0；CPU 产出 `ct2_lf_service.exe` 638,976 B、`ctranslate2.dll` 3,154,944 B、`ct2-translator.exe` 263,168 B；GPU 产出 `ct2_lf_service.exe` 641,024 B、`ctranslate2.dll` 45,250,048 B，并自动放置 3 个 CUDA 运行库与 4 个 LingoFuse DLL。
+- CPU 服务端到端：在 TestHost-1 用新构建的 `cpu\ct2_lf_service.exe` 加载本机模型并运行 Lazarus/FPC 自检台 `_1499_CTranslate2_LCL --auto --backend=cpu`，8/8 PASS（`backend=cpu`、`device=cpu`、`compute_type=int8`、`models_loaded=2`；`service_start` 14,500 ms、英→中 407 ms、中→英 703 ms、批量 391 ms）。
+- GPU 运行时验证：把 GPU 变体产物与模型放到共享盘，在 TestHost-5（NVIDIA GPU）上执行 `ct2_lf_service.exe --backend gpu --models <models> --no-auto-download`；`ct2lf_client --mode info` 返回 `backend=cuda`、`device=cuda:0`、`cuda_device_count=1`、`available_backends=["cpu","cuda"]`、`compute_type=int8`、`models_loaded=2`、`models_ready=true`；`ct2lf_client --mode demo` 9/9 PASS（英→中 384 ms、中→英 500 ms、混合批量 1,152 ms）。
 - 下载脚本：`python scripts\download_models.py --check --dest <本机模型目录>` 对两个模型均返回 READY（exit 0）；模拟 Release 包根布局时自动解析模型根为 `<包根>\models`。预编译 CPU 包内 `scripts\start_service.ps1 -Backend cpu`、`ct2lf_client.exe --mode info` 与 `--mode shutdown` 均已冒烟通过。

@@ -11,7 +11,7 @@
 - 已验证平台与编译器：见第 3 节（只列仓库有记录者）。
 - 源码设计或可移植目标：3 条，见第 4 节。
 - 明确不支持或未实测：4 条，见第 4 节。
-- 统一结论：Windows x64 上 MSVC 2022/CMake 构建 CPU 与 CUDA 12.6 双变体；AIBASE4/HPC888/AIBASE5 端到端 8/8 PASS，Pascal 客户端 FPC 3.2.2 运行、Delphi 37 仅编译；Linux/macOS 未验证。
+- 统一结论：Windows x64 上 MSVC 2022/CMake 构建 CPU 与 CUDA 12.6 双变体；TestHost-4/BuildHost/TestHost-5 端到端 8/8 PASS，Pascal 客户端 FPC 3.2.2 运行、Delphi 37 仅编译；Linux/macOS 未验证。
 
 ## 2. 兼容性分级图例
 
@@ -23,12 +23,12 @@
 ## 3. 已验证环境
 
 - Windows x64：Visual Studio 2022（MSVC，MSBuild 17.14.60）与 CMake 3.24+ 构建 CPU/Ruy 变体与 CUDA 12.6 GPU 变体；仓库内置 CTranslate2 4.9.4 C++ 源码，以 `WITH_CUDA=ON`、`WITH_CUDNN=OFF`、`WITH_MKL=OFF`、`WITH_RUY=ON`、`OPENMP_RUNTIME=COMP`、`BUILD_TESTS=OFF` 构建，提交 `767f1168`。
-- AIBASE4（Windows x64，本机无 NVIDIA 显卡）：`--backend=auto` 走 GPU 变体回退 CPU，Lazarus demo `_1499_CTranslate2_LCL` 8/8 PASS；强制 `--backend gpu` 退出码 7；空目录 `--no-auto-download` 退出码 2；ModelScope 自动补齐 16 个文件、`.part` 断点续传与 `--check` 实测通过，hf 备用源实测通过。
-- HPC888（NVIDIA GeForce GTX TITAN X 12 GB + Tesla P40 24 GB，驱动 561.17，CUDA Toolkit 12.6）：GPU 变体 `backend=cuda`、`device=cuda:0`、`models_loaded=2`、`models_ready=true`；Pascal demo `--backend=gpu --auto` 8/8 PASS；`--backend=auto` 自动选 `cuda:0`；`compute_type auto` 在 GTX TITAN X 降级到 `int8`，显式 `float32` 可用。
-- AIBASE5（Tesla P40 24 GB，驱动 551.78，CUDA 12.6）：显式 `--backend=cpu` 与 `--backend=gpu` 两次 LCL 自检均 8/8 PASS（`source-data/cpu_explicit`、`source-data/gpu_explicit`）。
+- TestHost-4（Windows x64，本机无 NVIDIA 显卡）：`--backend=auto` 走 GPU 变体回退 CPU，Lazarus demo `_1499_CTranslate2_LCL` 8/8 PASS；强制 `--backend gpu` 退出码 7；空目录 `--no-auto-download` 退出码 2；ModelScope 自动补齐 16 个文件、`.part` 断点续传与 `--check` 实测通过，hf 备用源实测通过。
+- BuildHost（双路 NVIDIA GPU，CUDA Toolkit 12.6）：GPU 变体 `backend=cuda`、`device=cuda:0`、`models_loaded=2`、`models_ready=true`；Pascal demo `--backend=gpu --auto` 8/8 PASS；`--backend=auto` 自动选 `cuda:0`；`compute_type auto` 在 NVIDIA GPU 降级到 `int8`，显式 `float32` 可用。
+- TestHost-5（独立 NVIDIA GPU，CUDA 12.6）：显式 `--backend=cpu` 与 `--backend=gpu` 两次 LCL 自检均 8/8 PASS（`source-data/cpu_explicit`、`source-data/gpu_explicit`）。
 - Pascal 客户端与 demo：Lazarus 4.8 / FPC 3.2.2 构建并运行通过；RAD Studio 37.0 `dcc32`/`dcc64` 对 Win32/Win64 仅做编译兼容验证，均 exit 0，不提供 Delphi demo。
 - 模型下载器：Python 3.8+ 仅依赖标准库；离线 `--check` 校验 16 个文件；ModelScope 与 hf-mirror.com 下载及断点续传实测通过。
-- 一体构建整改（2026-12-21）：AIBASE1 上用仓库内置 `ctranslate2\` + SentencePiece 源码通过根 CMake 成功编译 CPU/GPU 两个变体（VS2022 + CMake 3.31 + CUDA 12.6）；CPU 变体在 AIBASE1 配合 Lazarus/FPC demo 8/8 PASS；GPU 变体在 AIBASE5 Tesla P40 上 `--backend gpu` 返回 `backend=cuda`、`device=cuda:0`、`compute_type=int8`，JSON 客户端 9/9 PASS。
+- 一体构建整改（2026-12-21）：TestHost-1 上用仓库内置 `ctranslate2\` + SentencePiece 源码通过根 CMake 成功编译 CPU/GPU 两个变体（VS2022 + CMake 3.31 + CUDA 12.6）；CPU 变体在 TestHost-1 配合 Lazarus/FPC demo 8/8 PASS；GPU 变体在 TestHost-5 NVIDIA GPU 上 `--backend gpu` 返回 `backend=cuda`、`device=cuda:0`、`compute_type=int8`，JSON 客户端 9/9 PASS。
 
 ## 4. 源码设计目标、未验证平台与不支持项
 
@@ -59,14 +59,14 @@
 
 ## 7. 兼容性边界与已知限制
 
-- GPU 实测仅覆盖 GTX TITAN X 与 Tesla P40；实测卡上 `compute_type` 落到 `int8`，其他显卡默认落位以实际日志为准。
+- GPU 实测仅覆盖 NVIDIA GPU 与 NVIDIA GPU；实测卡上 `compute_type` 落到 `int8`，其他显卡默认落位以实际日志为准。
 - CUDA 版关闭 cuDNN，未验证 cuDNN 路径；未做多卡与 `--gpu-index` 实测。
 - OPUS-MT 为约 1.55 亿参数小模型，短句可能出现重复或音译，属模型行为而非接口错误。
 
 ## 8. 构建与验证入口
 
-- CPU：`cmake -S . -B build-cpu -G "Visual Studio 17 2022" -A x64 -DCT2LF_BACKEND=cpu -DLINGOFUSE_BIN_DIR="X:/LingoFuse/Binary"`，再 `cmake --build build-cpu --config Release`。
-- GPU：设置 `CUDA_PATH` 指向 CUDA 12.x，`cmake -S . -B build-gpu -G "Visual Studio 17 2022" -A x64 -DCT2LF_BACKEND=gpu -DLINGOFUSE_BIN_DIR="X:/LingoFuse/Binary" -DCUDA_BIN_DIR="C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.6/bin"`，再 `cmake --build build-gpu --config Release`。完整说明见 `docs/BUILD_CPP.md`。
+- CPU：`cmake -S . -B build-cpu -G "Visual Studio 17 2022" -A x64 -DCT2LF_BACKEND=cpu -DLINGOFUSE_BIN_DIR="<lingofuse-root>/Binary"`，再 `cmake --build build-cpu --config Release`。
+- GPU：设置 `CUDA_PATH` 指向 CUDA 12.x，`cmake -S . -B build-gpu -G "Visual Studio 17 2022" -A x64 -DCT2LF_BACKEND=gpu -DLINGOFUSE_BIN_DIR="<lingofuse-root>/Binary" -DCUDA_BIN_DIR="<ProgramFiles>/NVIDIA GPU Computing Toolkit/CUDA/v12.6/bin"`，再 `cmake --build build-gpu --config Release`。完整说明见 `docs/BUILD_CPP.md`。
 - Pascal demo：`lazbuild --build-all demos\CTranslate2Pascal_LCL\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi`（不使用 PascalMake；LingoFuse 绑定随仓在 `LF\pascal\`，仍需外部 Z-core 单元目录）。
 - 模型与服务：`python download_models.py --check` 或 `python download_models.py`；`pwsh -File scripts\start_service.ps1 -Backend auto`。
 - 预编译包：GitHub Releases <https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>。

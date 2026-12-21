@@ -215,8 +215,8 @@ The integrated build produces `build-cpu\Release\ct2_lf_service.exe`, `ctranslat
 ## Project status and boundaries
 
 - **Windows x64 build and runtime verified**: both the CPU variant and the GPU/CUDA variant were built from the bundled CTranslate2 4.9.4 and SentencePiece 0.2.1 through the root `CMakeLists.txt`.
-- **Explicit CPU and explicit CUDA self-tests passed**: on 2026-12-21 at AIBASE5 (Tesla P40, driver 551.78, CUDA 12.6 variant), the Lazarus/FPC self-test `_1499_CTranslate2_LCL` passed 8/8 with `--auto --backend=cpu` (`backend=cpu`, `device=cpu`, `compute_type=int8`, `cuda_device_count=0`) and 8/8 with `--auto --backend=gpu` (`backend=cuda`, `device=cuda:0`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, `compute_type=int8`). Evidence and screenshots are in `source-data\cpu_explicit\`, `source-data\gpu_explicit\` and `docs/images\`.
-- **Other verification records**: on 2026-12-21 AIBASE1 completed the integrated C++ build for both CPU and CUDA variants, AIBASE5 ran `ct2lf_client --mode demo` 9/9 PASS against the CUDA variant; earlier AIBASE4 CPU fallback and HPC888 GTX TITAN X / Tesla P40 probe records are in `source-data\`. The model downloader was verified for ModelScope auto-fetch, offline `--check`, resume and the hf-mirror fallback.
+- **Explicit CPU and explicit CUDA self-tests passed**: on 2026-12-21 at TestHost-5 (NVIDIA GPU, CUDA 12.6 variant), the Lazarus/FPC self-test `_1499_CTranslate2_LCL` passed 8/8 with `--auto --backend=cpu` (`backend=cpu`, `device=cpu`, `compute_type=int8`, `cuda_device_count=0`) and 8/8 with `--auto --backend=gpu` (`backend=cuda`, `device=cuda:0`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, `compute_type=int8`). Evidence and screenshots are in `source-data\cpu_explicit\`, `source-data\gpu_explicit\` and `docs/images\`.
+- **Other verification records**: on 2026-12-21 TestHost-1 completed the integrated C++ build for both CPU and CUDA variants, TestHost-5 ran `ct2lf_client --mode demo` 9/9 PASS against the CUDA variant; earlier TestHost-4 CPU fallback and BuildHost 双 NVIDIA GPU probe records are in `source-data\`. The model downloader was verified for ModelScope auto-fetch, offline `--check`, resume and the hf-mirror fallback.
 - **Pascal compile compatibility**: the five Pascal client units passed RAD Studio 37.0 `dcc32.exe` / `dcc64.exe` compile-only checks for Win32 and Win64 (exit 0); **compile compatibility only, no Delphi demo and no Delphi runtime test**. Runtime verification remains Lazarus/FPC.
 - **Untested boundaries**: only Windows x64 has been built and verified; Linux, macOS and other compilers are untested. Other GPUs, multi-GPU `--gpu-index` and different `compute_type` outcomes depend on actual logs; the CUDA CTranslate2 build uses `WITH_CUDNN=OFF`, so cuDNN paths were not verified; upstream unit tests were not compiled or run (`BUILD_TESTS=OFF`, treated as skipped); no 1000-request long-run stress test, throughput/VRAM benchmark, HTTP bridge, MCP tool or cross-machine `tcp:` mesh was performed.
 - **Model behavior boundary**: OPUS-MT is a small model of roughly 155 million parameters and may repeat or transliterate short sentences; this is model behavior, not an API error.
@@ -240,16 +240,16 @@ Issues, PRs and direct integration are welcome. Before adopting it, compile and 
 
 ## All demo screenshots
 
-The two screenshots below are real runs of the Lazarus/FPC self-test `_1499_CTranslate2_LCL` on AIBASE5 for explicit CPU and explicit CUDA; they are not `auto` fallback captures.
+The two screenshots below are real runs of the Lazarus/FPC self-test `_1499_CTranslate2_LCL` on TestHost-5 for explicit CPU and explicit CUDA; they are not `auto` fallback captures.
 
 ### Lazarus/FPC · explicit CPU mode
 
 **Explicitly selected cpu backend: `backend=cpu`, `device=cpu`, `compute_type=int8`, `cuda_device_count=0`; all 8 checks PASS; service_start 12,312 ms, en-to-zh 406 ms, zh-to-en 609 ms, batch of 3 sentences 406 ms.**
 
-![Pascal LCL self-test on AIBASE5 with explicit CPU](docs/images/ct2lf_pascal_demo_cpu.png)
+![Pascal LCL self-test on TestHost-5 with explicit CPU](docs/images/ct2lf_pascal_demo_cpu.png)
 
 ### Lazarus/FPC · explicit CUDA mode
 
 **Explicitly selected gpu backend: `backend=cuda`, `device=cuda:0`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, `compute_type=int8`; all 8 checks PASS; service_start 12,109 ms, en-to-zh 1,203 ms, zh-to-en 407 ms, batch of 3 sentences 407 ms.**
 
-![Pascal LCL self-test on AIBASE5 with explicit CUDA](docs/images/ct2lf_pascal_demo_gpu.png)
+![Pascal LCL self-test on TestHost-5 with explicit CUDA](docs/images/ct2lf_pascal_demo_gpu.png)

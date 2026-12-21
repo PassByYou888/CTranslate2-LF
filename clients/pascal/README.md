@@ -14,19 +14,19 @@
 
 ## 编译（Lazarus / FPC 3.2.2，不使用 PascalMake）
 
-**构建方式明确为 Lazarus `lazbuild` 或 FPC 命令行直接编译，不使用 PascalMake。** 5 个接口单元在仓库 `clients\pascal\`，两个 LingoFuse 绑定单元在仓库 `LF\pascal\`（`lingofuse_import.pas`、`lingofuse_helper.pas`，随仓内置，无需再从 `X:\LingoFuse\pascal\` 取）。仍然需要外部 Z-core 单元目录（提供 `Z.Core`、`Z.PascalStrings`、`Z.UPascalStrings`、`Z.Json`、`Z.UnicodeMixedLib`、`Z.ListEngine`、`Z.ShellRunner` 等）；本机通常位于 `C:\zcorelib`（`\\hpc888\CoreLibrary` / `X:\` 的符号链接）。FPC 的 `fpc.cfg` 只配置了 Z-core 根目录，没有 `clients\pascal` 与 `LF\pascal`，因此编译时用 `-Fu` 显式加入这三个目录，或像 demo 一样把单元复制进工程 `Common\`。
+**构建方式明确为 Lazarus `lazbuild` 或 FPC 命令行直接编译，不使用 PascalMake。** 5 个接口单元在仓库 `clients\pascal\`，两个 LingoFuse 绑定单元在仓库 `LF\pascal\`（`lingofuse_import.pas`、`lingofuse_helper.pas`，随仓内置，无需再从 `<lingofuse-root>\pascal\` 取）。仍然需要外部 Z-core 单元目录（提供 `Z.Core`、`Z.PascalStrings`、`Z.UPascalStrings`、`Z.Json`、`Z.UnicodeMixedLib`、`Z.ListEngine`、`Z.ShellRunner` 等）；本机通常位于 `<workspace>`（`\\fileserver\CoreLibrary` / `<core-lib>` 的符号链接）。FPC 的 `fpc.cfg` 只配置了 Z-core 根目录，没有 `clients\pascal` 与 `LF\pascal`，因此编译时用 `-Fu` 显式加入这三个目录，或像 demo 一样把单元复制进工程 `Common\`。
 
 ```powershell
 $repo = '<你的 CTranslate2-LF 仓库路径>'
-& 'C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi -O2 `
-  -Fu'C:\zcorelib' -Fu"$repo\clients\pascal" -Fu"$repo\LF\pascal" `
-  -FU D:\Tmp\ct2x -o D:\Tmp\ct2x\my_app.exe my_app.lpr
+& '<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi -O2 `
+  -Fu'<workspace>' -Fu"$repo\clients\pascal" -Fu"$repo\LF\pascal" `
+  -FU <temp>\ct2x -o <temp>\ct2x\my_app.exe my_app.lpr
 ```
 
 Lazarus 工程（`.lpi`）在 `OtherUnitFiles` 写 `..\Common`（demo 工程已包含两个 LingoFuse 绑定与 5 个接口单元），并保证 exe 同目录放有 `LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`。LCL 自检 demo 的编译命令：
 
 ```powershell
-& 'C:\lazarus\lazbuild.exe' "$repo\demos\CTranslate2Pascal_LCL\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi" --build-all
+& '<Lazarus>\lazbuild.exe' "$repo\demos\CTranslate2Pascal_LCL\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi" --build-all
 ```
 
 运行期依赖 `Z.Core`、`Z.PascalStrings`、`Z.Json`、`Z.ShellRunner` 等 Z-core 单元以及 4 个 LingoFuse DLL，不需要 CTranslate2/SentencePiece/模型文件；单元注释统一英文、UI 中文。预编译服务端与 Pascal demo、运行库 DLL 也可直接从 GitHub Releases 获取：<https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>；服务端 C++ 一体编译说明见仓库 [`docs/BUILD_CPP.md`](../../docs/BUILD_CPP.md)。
@@ -36,9 +36,9 @@ Lazarus 工程（`.lpi`）在 `OtherUnitFiles` 写 `..\Common`（demo 工程已�
 这 5 个单元除 FPC 外也做过 Delphi 编译兼容验证（只要求能编译，不提供 Delphi demo，运行期仍以 FPC 为主）：
 
 - 编译器：RAD Studio 37.0 `dcc32.exe` / `dcc64.exe`（Delphi for Win32 / Win64）。
-- 测试程序 `CT2DelphiCompileTest.dpr` 同时 uses `CTranslate2.Types/Json/Protocol/Client/Service.Manager` 五个单元；`Path` 加 Z-core 根目录、仓库 `clients\pascal`、仓库 `LF\pascal`（本机验证时为 `X:\`、`X:\LingoFuse\pascal`、`X:\CTranslate2`），Win32 与 Win64 编译均 exit 0，生成的 exe 运行输出 `0.3.0 ipc:ct2 auto`。
+- 测试程序 `CT2DelphiCompileTest.dpr` 同时 uses `CTranslate2.Types/Json/Protocol/Client/Service.Manager` 五个单元；`Path` 加 Z-core 根目录、仓库 `clients\pascal`、仓库 `LF\pascal`（本机验证时为 `<core-lib>`、`<lingofuse-root>\pascal`、`<core-lib>\CTranslate2`），Win32 与 Win64 编译均 exit 0，生成的 exe 运行输出 `0.3.0 ipc:ct2 auto`。
 - 兼容性修正：`CTranslate2.Client.pas` 与 `CTranslate2.Service.Manager.pas` 中的 `QWord` 全部改为 `UInt64`；`CTranslate2.Client.pas` 在 `MSWINDOWS` 下补 `Windows`（FPC）/`Winapi.Windows`（Delphi）单元以解析 `GetTickCount64`，FPC 同时重新编译 demo 验证通过。
-- 编译日志与测试程序：`Q:\CTranslate2Pascal_Demo\_evidence\delphi_compile\`（仓库归档在 `source-data\delphi_compile\`）。已有 Delphi 工程直接把这 5 个 `.pas` 加入搜索路径即可编译，不需链接 `ctranslate2.dll`、SentencePiece 或模型权重。
+- 编译日志与测试程序：`<demos>\CTranslate2Pascal_Demo\_evidence\delphi_compile\`（仓库归档在 `source-data\delphi_compile\`）。已有 Delphi 工程直接把这 5 个 `.pas` 加入搜索路径即可编译，不需链接 `ctranslate2.dll`、SentencePiece 或模型权重。
 
 ## 客户端用法（TCT2Client）
 
@@ -110,7 +110,7 @@ end;
 
 - `TCT2ServiceConfig` 字段：`ExePath`、`VariantLabel`（`gpu`/`cpu`）、`ModelsRoot`、`Endpoint`、`App`、`Backend`、`ComputeType`、`ExtraArgs`、`LogFile`、`StartupTimeoutMs`、`SearchNote`；方法 `CommandLine` 生成最终命令行。
 - 辅助函数：`CT2ExeDir`、`CT2FindServiceExe(RootDir, Backend, out VariantLabel, Note)`、`CT2FindModelsRoot(RootDir)`、`CT2DefaultServiceConfig(BaseDir='', Backend='auto', LogFile='')`。
-- 发现规则：从 exe 所在目录出发，`Backend='auto'` 优先 `gpu\ct2_lf_service.exe` → `cpu\ct2_lf_service.exe` → 单 exe；`cpu` 先 `cpu\` 后单 exe；`gpu` 先 `gpu\` 后单 exe。模型根依次找 `<dir>\models` → `<dir>\..\models` → 环境变量 `CT2LF_MODELS` → 开发机回退 `D:\git\CTranslate2\local_resources\models`。解压 Release 包后把 demo exe 放在包根或 `cpu`/`gpu` 子目录旁，即可自动找到 `<包根>\models`。
+- 发现规则：从 exe 所在目录出发，`Backend='auto'` 优先 `gpu\ct2_lf_service.exe` → `cpu\ct2_lf_service.exe` → 单 exe；`cpu` 先 `cpu\` 后单 exe；`gpu` 先 `gpu\` 后单 exe。模型根依次找 `<dir>\models` → `<dir>\..\models` → 环境变量 `CT2LF_MODELS` → 开发机回退 `<repos>\CTranslate2\local_resources\models`。解压 Release 包后把 demo exe 放在包根或 `cpu`/`gpu` 子目录旁，即可自动找到 `<包根>\models`。
 - 启动：用 `TShellRunner`（隐藏窗口、不显示 stdout/stderr）运行 `CommandLine`；子进程每行 stdout/stderr 加 `[svc] ` 前缀追加写 `Config_.LogFile`；每 100 ms 探活 `LF.CheckApi(App, 'info')` 直到就绪或 `StartupTimeoutMs`。进程提前退出时 `EnsureRunning` 返回失败，`LastMessage` 带退出码（`7` 会说明请求的后端不可用）和日志末 10 行。
 - 停止：`StopService(TimeoutMs)` 只停止自己启动的服务——先发 `shutdown` API，再循环 `FRunner.WaitForExit(100)` 轮询子进程句柄（`TShellRunner.Running` 只有 `WaitForExit` 才会更新，不能只 `Sleep`），超时后 `Terminate` 兜底；不是自己启动的服务保留运行并返回 True（`Attach` 可附着到已在运行的服务）。
 - 属性：`Config_`、`StartedByUs`、`ProcessRunning`、`ServiceExitCode`、`LastMessage`、`LaunchCount`、`TraceLines`。
@@ -121,9 +121,9 @@ end;
 
 ## 配套 demo 与发布包
 
-- Lazarus + FPC 可视化 demo：源码在仓库 `demos\CTranslate2Pascal_LCL\`；本机部署副本 `Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\`（exe 输出 `Q:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe`，界面可选 auto/cpu/gpu 后端，8 项自检，`--auto` 无人值守）。说明见 [`demos/CTranslate2Pascal_LCL/README.md`](../../demos/CTranslate2Pascal_LCL/README.md)。
+- Lazarus + FPC 可视化 demo：源码在仓库 `demos\CTranslate2Pascal_LCL\`；本机部署副本 `<demos>\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\`（exe 输出 `<demos>\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe`，界面可选 auto/cpu/gpu 后端，8 项自检，`--auto` 无人值守）。说明见 [`demos/CTranslate2Pascal_LCL/README.md`](../../demos/CTranslate2Pascal_LCL/README.md)。
 - 预编译服务端（CPU/GPU）与运行库、客户端在 GitHub Releases：<https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>；模型权重不随包分发，用包内 `scripts\download_models.py` 下载到 `<包根>\models`。
-- 知识库参考：`X:\Z-KB\70_L5_AI\CTranslate2-LF-Service-API.md`、`X:\Z-KB\70_L5_AI\CTranslate2-LingoFuse-Integration-Plan.md`、`X:\Z-KB\70_L5_AI\LingoFuse服务化范式-Laya与Sam3.md`、`X:\Z-KB\WorkLog\`。
+- 知识库参考：`<docs-kb>\70_L5_AI\CTranslate2-LF-Service-API.md`、`<docs-kb>\70_L5_AI\CTranslate2-LingoFuse-Integration-Plan.md`、`<docs-kb>\70_L5_AI\LingoFuse服务化范式-Laya与Sam3.md`、`<docs-kb>\WorkLog\`。
 
 ## 0.3.0 增补
 

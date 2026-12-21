@@ -1,26 +1,26 @@
-# CTranslate2Pascal_Demo（Q 盘 demo，编号 `_1499_CTranslate2_LCL`）
+# CTranslate2Pascal_Demo（图形 Demo，编号 `_1499_CTranslate2_LCL`）
 
 本目录是 CT2-LF 翻译服务 0.3.0（CTranslate2 × LingoFuse）的 **Lazarus 4.8 + FPC 3.2.2 + LCL** 可视化自检 demo。窗体用纯 LCL 控件（无 OpenGL），用来验证「选择后端变体 → 启动 `ct2_lf_service.exe` → 通过 Pascal 接口调用 `CT2` App 的翻译服务 → 8 项检查 → 写结果与截图 → 停止自己启动的服务」整链路。
 
 - 编号：`1499`（承接上一批 demo 最大编号 1498）。
 - 工程名 / exe 名：`_1499_CTranslate2_LCL`；窗体标题「CTranslate2 × LingoFuse 翻译服务自检台（LCL）」。
-- Pascal 接口来源（只读参考）：`X:\CTranslate2\` 的 5 个单元 `CTranslate2.Types/Json/Protocol/Client/Service.Manager.pas`；本 demo 把它们复制到 `Common\` 以便从 `..\Common` 相对路径编译。
-- 知识库：`X:\Z-KB\70_L5_AI\CTranslate2-LF-Service-API.md`、`X:\Z-KB\70_L5_AI\CTranslate2-LingoFuse-Integration-Plan.md`、`X:\Z-KB\70_L5_AI\LingoFuse服务化范式-Laya与Sam3.md`、`X:\Z-KB\WorkLog\20261221_CTranslate2_MultiBackend_PascalDemo.md`。
+- Pascal 接口来源（只读参考）：`<core-lib>\CTranslate2\` 的 5 个单元 `CTranslate2.Types/Json/Protocol/Client/Service.Manager.pas`；本 demo 把它们复制到 `Common\` 以便从 `..\Common` 相对路径编译。
+- 知识库：`<docs-kb>\70_L5_AI\CTranslate2-LF-Service-API.md`、`<docs-kb>\70_L5_AI\CTranslate2-LingoFuse-Integration-Plan.md`、`<docs-kb>\70_L5_AI\LingoFuse服务化范式-Laya与Sam3.md`、`<docs-kb>\WorkLog\20261221_CTranslate2_MultiBackend_PascalDemo.md`。
 
 ## 目录结构
 
 ```text
-Q:\CTranslate2Pascal_Demo\README.md                         本文件
-Q:\CTranslate2Pascal_Demo\LEDGER.md                         编号台账（1 行）
-Q:\CTranslate2Pascal_Demo\Common\                           共享单元：CTranslate2.Types/Json/Protocol/Client/Service.Manager.pas、lingofuse_import.pas、lingofuse_helper.pas、CT2Demo.Kit.pas
-Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\            工程目录（4 个文件）：.lpi、.lpr、Form.pas、Form.lfm
-Q:\CTranslate2Pascal_Demo\Binary\                           运行目录：demo exe、LingoFuse64.dll、z_ipc_64.dll、mimalloc64.dll、mimalloc-redirect.dll、cpu\、gpu\、models\opus-mt-en-zh\、models\opus-mt-zh-en\ 以及运行产物
-Q:\CTranslate2Pascal_Demo\Temp\dcu\_1499_CTranslate2_LCL\   FPC 编译中间文件（dcu/o/ppu），工作结束可清空
+<demos>\CTranslate2Pascal_Demo\README.md                         本文件
+<demos>\CTranslate2Pascal_Demo\LEDGER.md                         编号台账（1 行）
+<demos>\CTranslate2Pascal_Demo\Common\                           共享单元：CTranslate2.Types/Json/Protocol/Client/Service.Manager.pas、lingofuse_import.pas、lingofuse_helper.pas、CT2Demo.Kit.pas
+<demos>\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\            工程目录（4 个文件）：.lpi、.lpr、Form.pas、Form.lfm
+<demos>\CTranslate2Pascal_Demo\Binary\                           运行目录：demo exe、LingoFuse64.dll、z_ipc_64.dll、mimalloc64.dll、mimalloc-redirect.dll、cpu\、gpu\、models\opus-mt-en-zh\、models\opus-mt-zh-en\ 以及运行产物
+<demos>\CTranslate2Pascal_Demo\Temp\dcu\_1499_CTranslate2_LCL\   FPC 编译中间文件（dcu/o/ppu），工作结束可清空
 ```
 
-补充说明：`Common\` 中的 `lingofuse_import.pas` / `lingofuse_helper.pas` 来自 `X:\LingoFuse\pascal`，仓库内 `LF\pascal\` 保留同源副本；`Binary\cpu\` 放 CPU 变体（`ct2_lf_service.exe`、`ctranslate2.dll`、4 个 LF DLL），`Binary\gpu\` 放 GPU 变体（额外带 `cudart64_12.dll`、`cublas64_12.dll`、`cublasLt64_12.dll`）；两个模型目录各约 160 MB，由下载器从 ModelScope 补齐。
+补充说明：`Common\` 中的 `lingofuse_import.pas` / `lingofuse_helper.pas` 来自 `<lingofuse-root>\pascal`，仓库内 `LF\pascal\` 保留同源副本；`Binary\cpu\` 放 CPU 变体（`ct2_lf_service.exe`、`ctranslate2.dll`、4 个 LF DLL），`Binary\gpu\` 放 GPU 变体（额外带 `cudart64_12.dll`、`cublas64_12.dll`、`cublasLt64_12.dll`）；两个模型目录各约 160 MB，由下载器从 ModelScope 补齐。
 
-`Common\` 里 5 个 `CTranslate2.*` 单元是 `X:\CTranslate2\` 的拷贝；如果更新了 X 盘接口，需要把对应 `.pas` 重新复制过来再编译。
+`Common\` 里 5 个 `CTranslate2.*` 单元是 `<core-lib>\CTranslate2\` 的拷贝；如果更新了 核心库接口，需要把对应 `.pas` 重新复制过来再编译。
 
 ## 界面与用途（点击路径）
 
@@ -37,13 +37,13 @@ Q:\CTranslate2Pascal_Demo\Temp\dcu\_1499_CTranslate2_LCL\   FPC 编译中间文�
 
 ## 构建
 
-工具链：Lazarus 4.8 / FPC 3.2.2（`C:\lazarus\lazbuild.exe`）。编译方式为 Lazarus `lazbuild` 或 FPC 命令行直接编译，**不使用 PascalMake**。`.lpi` 已声明 `OtherUnitFiles=..\Common`、`UnitOutputDirectory=..\Temp\dcu\_1499_CTranslate2_LCL`、`TargetFilename=..\Binary\_1499_CTranslate2_LCL`，均相对路径，整个树可搬移。`Common\` 已包含 5 个接口单元与 `LF\pascal\` 的两个 LingoFuse 绑定副本；若用 FPC 独立命令行编译，还需通过 `-Fu` 指向外部 Z-core 单元目录（`Z.Core`、`Z.PascalStrings`、`Z.Json`、`Z.ShellRunner` 等）。
+工具链：Lazarus 4.8 / FPC 3.2.2（`<Lazarus>\lazbuild.exe`）。编译方式为 Lazarus `lazbuild` 或 FPC 命令行直接编译，**不使用 PascalMake**。`.lpi` 已声明 `OtherUnitFiles=..\Common`、`UnitOutputDirectory=..\Temp\dcu\_1499_CTranslate2_LCL`、`TargetFilename=..\Binary\_1499_CTranslate2_LCL`，均相对路径，整个树可搬移。`Common\` 已包含 5 个接口单元与 `LF\pascal\` 的两个 LingoFuse 绑定副本；若用 FPC 独立命令行编译，还需通过 `-Fu` 指向外部 Z-core 单元目录（`Z.Core`、`Z.PascalStrings`、`Z.Json`、`Z.ShellRunner` 等）。
 
 ```powershell
-& 'C:\lazarus\lazbuild.exe' 'Q:\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi' --build-all
+& '<Lazarus>\lazbuild.exe' '<demos>\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi' --build-all
 
 # 仓库内源码也可直接编译（输出到 demos\CTranslate2Pascal_LCL\Binary）
-& 'C:\lazarus\lazbuild.exe' 'demos\CTranslate2Pascal_LCL\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi' --build-all
+& '<Lazarus>\lazbuild.exe' 'demos\CTranslate2Pascal_LCL\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi' --build-all
 ```
 
 源码与资源统一 UTF-8 无 BOM、CRLF（`.lfm` 必须 CRLF）。`.pas` 里 `{$R *.lfm}` 只保留在 `implementation` 段之后一处（接口段多写一处会触发 `Duplicate resource: Type = 10, Name = TCT2DEMOFORM`）。
@@ -52,13 +52,13 @@ Q:\CTranslate2Pascal_Demo\Temp\dcu\_1499_CTranslate2_LCL\   FPC 编译中间文�
 
 ```powershell
 # 交互：双击 exe，选后端，点【开始自检】
-Q:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe
-Q:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe --backend=gpu
+<demos>\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe
+<demos>\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe --backend=gpu
 
 # 无人值守：自动选后端、跑 8 项、写产物、截屏后 0.6 s 自动关闭
-Q:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe --auto
-Q:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe --auto --backend=cpu
-Q:\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe --auto --backend=gpu
+<demos>\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe --auto
+<demos>\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe --auto --backend=cpu
+<demos>\CTranslate2Pascal_Demo\Binary\_1499_CTranslate2_LCL.exe --auto --backend=gpu
 
 # 或在仓库里用脚本启动
 pwsh -File scripts\run_q_demo.ps1 -Backend auto
@@ -88,10 +88,10 @@ pwsh -File scripts\run_q_demo.ps1 -Backend auto
 - `_1499_CTranslate2_LCL_service.log`：子进程 stdout/stderr 每行加 `[svc] ` 前缀追加写出（启动参数、后端选择、模型加载、LF 日志、错误行）。
 - `_1499_CTranslate2_LCL_screen.png`：完成态窗体截图（PrintWindow `PW_RENDERFULLCONTENT`，失败回退 BitBlt；BGRA→Z.MemoryRaster RGBA；本次 1256×899）。
 
-## 本次验收（2026-12-21，AIBASE4，Windows，无 NVIDIA 显卡）
+## 本次验收（2026-12-21，TestHost-4，Windows，无 NVIDIA 显卡）
 
 - 构建：`lazbuild --build-all` 退出码 0（约 31 s，42 万行，43 warning / 40 hint 来自 Z-core 等依赖单元），产物 `Binary\_1499_CTranslate2_LCL.exe` 13,790,208 字节。
-- 运行：`_1499_CTranslate2_LCL.exe --auto` → 约 17 s 后自动退出，退出码 0（`--auto --backend=auto`）。初测（`Binary\gpu` 尚空）管理器选 `Binary\cpu\ct2_lf_service.exe`（CPU 变体），8/8 PASS；补齐 `Binary\gpu` 后最终验收经 `scripts\run_q_demo.ps1 -Backend auto` 运行，管理器优先选中 `Binary\gpu\ct2_lf_service.exe`（GPU 变体），服务以 `--backend auto` 探测到 0 个 CUDA 设备后回退 CPU，`_result.json`：`all_pass=true`、`passed=8`、`total=8`、`backend_choice="auto"`、`exe="Q:\\CTranslate2Pascal_Demo\\Binary\\gpu\\ct2_lf_service.exe"`、`service.backend="cpu"`、`service.backend_variant="gpu"`、`service.backend_requested="auto"`、`service.backend_note="CUDA probe: CTranslate2 reports 0 CUDA devices (no NVIDIA GPU / driver)"`、`service.compute_type="int8"`、`service.available_backends="cpu"`、`service.cuda_device_count=0`、`service.models_loaded=2`、`service.ct2="767f1168 (CUDA 12.6 build, CPU/Ruy fallback)"`。
+- 运行：`_1499_CTranslate2_LCL.exe --auto` → 约 17 s 后自动退出，退出码 0（`--auto --backend=auto`）。初测（`Binary\gpu` 尚空）管理器选 `Binary\cpu\ct2_lf_service.exe`（CPU 变体），8/8 PASS；补齐 `Binary\gpu` 后最终验收经 `scripts\run_q_demo.ps1 -Backend auto` 运行，管理器优先选中 `Binary\gpu\ct2_lf_service.exe`（GPU 变体），服务以 `--backend auto` 探测到 0 个 CUDA 设备后回退 CPU，`_result.json`：`all_pass=true`、`passed=8`、`total=8`、`backend_choice="auto"`、`exe="<demos>\CTranslate2Pascal_Demo\Binary\gpu\ct2_lf_service.exe"`、`service.backend="cpu"`、`service.backend_variant="gpu"`、`service.backend_requested="auto"`、`service.backend_note="CUDA probe: CTranslate2 reports 0 CUDA devices (no NVIDIA GPU / driver)"`、`service.compute_type="int8"`、`service.available_backends="cpu"`、`service.cuda_device_count=0`、`service.models_loaded=2`、`service.ct2="767f1168 (CUDA 12.6 build, CPU/Ruy fallback)"`。
 - 日志尾：`=== summary: 8/8 PASS ===` → `result written: ..._result.json` → `screenshot: true path=printwindow size=1256x899` → `自检完成：8/8 PASS 后端=auto` → `stopping service started by this demo...` → `stop_service: service stopped running=false`（约 4.5 s）→ `=== demo closed ===`。最终验收（GPU 变体回退 CPU）产物：`_result.json` 3,644 B、`_run.log` 2,508 B、`_service.log` 4,222 B、`_screen.png` 125,870 B（1256×899）；`service_start` 9,829 ms、`info_backend` 109 ms、`list_models` 94 ms、`translate_en_zh` 500 ms、`translate_zh_en` 812 ms、`tokenize` 94 ms、`translate_batch` 406 ms、`error_model_not_found` 110 ms。
 - `Binary\gpu\` 放置了 GPU 变体全部 9 个文件（含 `cudart64_12.dll`、`cublas64_12.dll`、`cublasLt64_12.dll`）；本机无卡，`auto` 时管理器优先选 GPU 变体并由服务探测 CUDA 后回退 CPU，`Binary\cpu\` 为 CPU 变体，两种变体均实测 8/8 PASS。
 - 已知偏差：本会话图片上传网络故障（`imagex.bytedanceapi.com ERR_CONNECTION_RESET`），`_screen.png` 已由 PrintWindow 成功生成且尺寸 1256×899，但未能用视觉工具逐像素目检中文渲染与遮挡；如需目检可在本机直接打开该 PNG。
@@ -105,15 +105,15 @@ pwsh -File scripts\run_q_demo.ps1 -Backend auto
 - 关闭窗体时先释放 `TCT2Client` 再 `StopService`，避免服务还有活跃连接时发 shutdown。
 - Pascal `{ ... }` 注释内不能出现 JSON 的花括号；代码注释英文，UI 文案中文；`TShellRunner.OnStdOutLine := DoRunnerLine;` 不带 `@`。
 - 文本框中文经 `TPascalString.Text` 赋给 `string` 会出现 FPC UnicodeString→AnsiString 警告，但界面/日志/JSON 实测中文正常（FPC 3.2.2 默认 UTF-8 字符串页）。
-- **SMB 路径启动弹安全警告**：在 PowerShell 里用 `Start-Process`（走 ShellExecute）启动 `Q:\...exe` 会弹「打开文件 - 安全警告」并阻塞自动化直到人工点『运行』；`scripts\run_q_demo.ps1` 改用 `System.Diagnostics.ProcessStartInfo` + `UseShellExecute = \False`（CreateProcess 直启）后无人值守正常。
+- **SMB 路径启动弹安全警告**：在 PowerShell 里用 `Start-Process`（走 ShellExecute）启动 `<demos>\...exe` 会弹「打开文件 - 安全警告」并阻塞自动化直到人工点『运行』；`scripts\run_q_demo.ps1` 改用 `System.Diagnostics.ProcessStartInfo` + `UseShellExecute = \False`（CreateProcess 直启）后无人值守正常。
 ## 0.3.0 变更
 
 - 服务端升级到 0.3.0：新增首次启动缺模型自动下载（`--no-auto-download` / `CT2LF_AUTO_FETCH=0` 可关）、`info` 增加 `models_ready` / `auto_fetch` / `model_source` 字段；`Binary\download_models.py` 与 `Binary\scripts\download_models.py` 为模型下载器副本，默认从 ModelScope 仓库 `PassByYou888/ctranslate2-lf-models` 补齐。
-- 2026-12-21 复测：本地 CPU 回退模式 8/8 PASS；HPC888 GPU 测试 `--backend=gpu` 8/8 PASS（backend=cuda, device=cuda:0, compute_type=int8）。
+- 2026-12-21 复测：本地 CPU 回退模式 8/8 PASS；BuildHost GPU 测试 `--backend=gpu` 8/8 PASS（backend=cuda, device=cuda:0, compute_type=int8）。
 
-## 显式 CPU 与显式 CUDA 截图（2026-12-21，AIBASE5）
+## 显式 CPU 与显式 CUDA 截图（2026-12-21，TestHost-5）
 
-- 在 AIBASE5（Tesla P40，驱动 551.78，CUDA 12.6 变体）重新编译并运行两次：`--auto --backend=cpu` 选中单选钮 `cpu（强制 CPU）`，`--auto --backend=gpu` 选中 `gpu（强制 CUDA）`，两次均 8/8 PASS（exit 0）。CPU：`service_start` 12,312 ms、英→中 406 ms、中→英 609 ms、batch 406 ms，`backend=cpu`/`device=cpu`/`compute_type=int8`/`cuda_device_count=0`；GPU：`service_start` 12,109 ms、英→中 1,203 ms、中→英 407 ms、batch 407 ms，`backend=cuda`/`device=cuda:0`/`compute_type=int8`/`cuda_device_count=1`/`available_backends=["cpu","cuda"]`。截图、结果与日志归档在仓库 `source-data\cpu_explicit\` 与 `source-data\gpu_explicit\`（Q 盘运行副本在 `Q:\CTranslate2Pascal_Demo\_evidence\`）。
+- 在 TestHost-5（NVIDIA GPU，CUDA 12.6 变体）重新编译并运行两次：`--auto --backend=cpu` 选中单选钮 `cpu（强制 CPU）`，`--auto --backend=gpu` 选中 `gpu（强制 CUDA）`，两次均 8/8 PASS（exit 0）。CPU：`service_start` 12,312 ms、英→中 406 ms、中→英 609 ms、batch 406 ms，`backend=cpu`/`device=cpu`/`compute_type=int8`/`cuda_device_count=0`；GPU：`service_start` 12,109 ms、英→中 1,203 ms、中→英 407 ms、batch 407 ms，`backend=cuda`/`device=cuda:0`/`compute_type=int8`/`cuda_device_count=1`/`available_backends=["cpu","cuda"]`。截图、结果与日志归档在仓库 `source-data\cpu_explicit\` 与 `source-data\gpu_explicit\`（图形 Demo 目录运行副本在 `<demos>\CTranslate2Pascal_Demo\_evidence\`）。
 - 兼容性：5 个接口单元已通过 RAD Studio 37.0 `dcc32` / `dcc64` 编译（Win32 / Win64 exit 0），但本 demo 仍只有 Lazarus/FPC 版本，不提供 Delphi demo、不做 Delphi 运行验证；编译日志在 `source-data\delphi_compile\`。
 
 ## 0.3.0 开源整改补充（2026-12-21）

@@ -10,15 +10,15 @@ CT2-LF 从 0.2.0 起把后端编译成两个可执行变体，0.3.0 起增加运
 
 - CTranslate2 以 `WITH_CUDA=OFF`、`WITH_RUY=ON` 构建，`ctranslate2.dll` 仅约 3.15 MB，不依赖任何 CUDA 运行库。
 - 只带 CPU / Ruy 后端，`info.available_backends` 只有 `["cpu"]`。
-- 默认 `--compute-type auto` 解析链：`int8` → `float32`（AIBASE4 实测落在 `int8`）。
+- 默认 `--compute-type auto` 解析链：`int8` → `float32`（TestHost-4 实测落在 `int8`）。
 - 需要的文件：`ct2_lf_service.exe`、`ctranslate2.dll`、`LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`。
 
 ### 2. GPU 变体（`deploy\gpu\`）
 
 - CTranslate2 以 `WITH_CUDA=ON`、`WITH_CUDNN=OFF`、`WITH_MKL=OFF`、`WITH_RUY=ON`、`OPENMP_RUNTIME=COMP` 构建，CUDA 工具链为 CUDA 12.6，目标架构 `61-real;75-real;86-real;89-real;86-virtual`。
 - `ctranslate2.dll` 约 45.2 MB，**同时包含 CUDA 与 CPU/Ruy 两个后端**：有 NVIDIA 显卡和驱动时走 CUDA，没有时仍可以回退 CPU。
-- 除 CPU 变体的 6 个文件外，还必须把 CUDA 运行库放在 exe 同目录：`cudart64_12.dll`、`cublas64_12.dll`、`cublasLt64_12.dll`。这三个 DLL 来自 `C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin`，随 exe 分发后目标机无需另装 CUDA Toolkit，但**需要安装版本匹配的 NVIDIA 显卡驱动**。
-- 默认 `--compute-type auto` 解析链：`int8_float16` → `float16` → `int8` → `float32`（首个模型创建 `Translator` 时确定，之后全局固定）。在 HPC888 的 NVIDIA GeForce GTX TITAN X（驱动 561.17，CTranslate2 报告 1 个可用 CUDA 设备）上实测：`int8_float16` 与 `float16` 被引擎判定为“该设备不支持高效计算”而跳过，自动落到 `int8`；显式 `--compute-type float32` 也可用。在 AIBASE5 的 Tesla P40（驱动 551.78）上显式 `--backend=gpu` 实测落位 `int8`，8/8 PASS。较新的显卡（算力支持 FP16/INT8 向量指令时）会自动选到 `int8_float16` 或 `float16`，以目标机实际日志为准。
+- 除 CPU 变体的 6 个文件外，还必须把 CUDA 运行库放在 exe 同目录：`cudart64_12.dll`、`cublas64_12.dll`、`cublasLt64_12.dll`。这三个 DLL 来自 `<ProgramFiles>\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin`，随 exe 分发后目标机无需另装 CUDA Toolkit，但**需要安装版本匹配的 NVIDIA 显卡驱动**。
+- 默认 `--compute-type auto` 解析链：`int8_float16` → `float16` → `int8` → `float32`（首个模型创建 `Translator` 时确定，之后全局固定）。在 BuildHost 的 独立 NVIDIA GPU（CTranslate2 报告 1 个可用 CUDA 设备）上实测：`int8_float16` 与 `float16` 被引擎判定为“该设备不支持高效计算”而跳过，自动落到 `int8`；显式 `--compute-type float32` 也可用。在 TestHost-5 的 NVIDIA GPU（）上显式 `--backend=gpu` 实测落位 `int8`，8/8 PASS。较新的显卡（算力支持 FP16/INT8 向量指令时）会自动选到 `int8_float16` 或 `float16`，以目标机实际日志为准。
 - 需要的文件：`ct2_lf_service.exe`、`ctranslate2.dll`、`cudart64_12.dll`、`cublas64_12.dll`、`cublasLt64_12.dll`、`LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`。
 - `info` 的 `ct2` 字段会显示 `767f1168 (CUDA 12.6 build, CPU/Ruy fallback)`，可与 CPU 变体的 `767f1168 (local CPU/Ruy build)` 区分。
 
@@ -34,7 +34,7 @@ deploy\logs\                       start_service.ps1 写出的服务日志
 deploy\ct2lf_client.exe            可选的 JSON 命令行客户端（旧版 9 项 demo 用，需同目录 4 个 LF DLL）
 ```
 
-`ct2_lf_service.exe` 找不到 `--models` 时按以下顺序找模型根目录：`--models` 参数 → 环境变量 `CT2LF_MODELS` → `<exe 所在目录>\models` → `<exe 所在目录>\..\models`（`deploy\cpu|gpu` 共用 `deploy\models`）→ 开发机回退 `D:\git\CTranslate2\local_resources\models`。模型目录本身不随源码仓库分发，由 `.gitignore` 排除。
+`ct2_lf_service.exe` 找不到 `--models` 时按以下顺序找模型根目录：`--models` 参数 → 环境变量 `CT2LF_MODELS` → `<exe 所在目录>\models` → `<exe 所在目录>\..\models`（`deploy\cpu|gpu` 共用 `deploy\models`）→ 开发机回退 `<repos>\CTranslate2\local_resources\models`。模型目录本身不随源码仓库分发，由 `.gitignore` 排除。
 
 ## 二、运行期选择后端
 
@@ -73,7 +73,7 @@ ct2_lf_service.exe
 - 模型与下载相关：`models_loaded`、`models_ready`（只报告当前是否已有可用模型，**不会触发下载**）、`auto_fetch`（布尔）、`auto_fetch_note`（默认/关闭来源）、`model_source`（`modelscope`/`hf`）、`models_root`。
 - 基础字段：`service`、`version`（`0.3.0`）、`ct2`、`protocol`、`endpoint`、`app`、`inter_threads`、`intra_threads`、`max_concurrent`、`requests`、`errors`、`uptime_s`。
 
-AIBASE4（无 NVIDIA 显卡）上用 GPU 变体加 `--backend auto` 的实测片段：
+TestHost-4（无 NVIDIA 显卡）上用 GPU 变体加 `--backend auto` 的实测片段：
 
 ```json
 {"backend":"cpu","backend_variant":"gpu","backend_requested":"auto",
@@ -83,7 +83,7 @@ AIBASE4（无 NVIDIA 显卡）上用 GPU 变体加 `--backend auto` 的实测片
  "models_ready":true,"auto_fetch":true,"model_source":"modelscope","version":"0.3.0"}
 ```
 
-HPC888（2 张 NVIDIA 卡，驱动 561.17）上同一 GPU 变体的实测片段：
+BuildHost（2 张 NVIDIA 卡）上同一 GPU 变体的实测片段：
 
 ```json
 {"backend":"cuda","backend_variant":"gpu","backend_requested":"gpu",
@@ -92,7 +92,7 @@ HPC888（2 张 NVIDIA 卡，驱动 561.17）上同一 GPU 变体的实测片段�
  "compute_type":"int8","compute_type_requested":"auto","version":"0.3.0"}
 ```
 
-HPC888 作为 GTX TITAN X 的临时 GPU 测试机，测试包运行结束后即清理；AIBASE5（Tesla P40）用于显式 CPU 与显式 CUDA 验收。日常开发、源码与部署仍在本地开发机与共享盘工作区进行。
+BuildHost 作为 NVIDIA GPU 的临时 GPU 测试机，测试包运行结束后即清理；TestHost-5（NVIDIA GPU）用于显式 CPU 与显式 CUDA 验收。日常开发、源码与部署仍在本地开发机与共享盘工作区进行。
 
 ## 三、模型目录规范与 ModelScope 托管
 
@@ -136,7 +136,7 @@ models\opus-mt-zh-en\            中→英模型目录：与英→中目录同�
 python download_models.py                       # 默认从 ModelScope 补齐两个模型（源码仓库为 deploy\models，解压后的 Release 包为 <包根>\models）
 python download_models.py --check               # 离线校验 16 个文件齐全、大小与 SHA-256；exit 0=READY
 python download_models.py --model en-zh         # 只处理一个模型组（en-zh | zh-en | all）
-python download_models.py --dest D:\models      # 指定缓存根（默认 CT2LF_MODELS 环境变量，其次按源码仓库或 Release 布局自动选择）
+python download_models.py --dest <models>      # 指定缓存根（默认 CT2LF_MODELS 环境变量，其次按源码仓库或 Release 布局自动选择）
 python download_models.py --source hf           # 显式切回上游 hf-mirror.com（默认 modelscope）
 python download_models.py --force               # 忽略本地缓存强制重下
 ```
@@ -145,22 +145,22 @@ python download_models.py --force               # 忽略本地缓存强制重下
 
 首次启动自动补齐：`ct2_lf_service.exe` 在加载模型前检查默认两个模型是否齐全（`opus-mt-en-zh`、`opus-mt-zh-en` 各 8 个文件）；缺失或不完整且自动下载开启时，同步调用同目录/上级/仓库 `scripts\download_models.py --source <model_source> --dest <models_root> --target service`，成功后再加载模型对外服务。关闭方式：命令行 `--no-auto-download` 或环境变量 `CT2LF_AUTO_FETCH=0`（`false/off/no` 均可）；下载器定位顺序为 `CT2LF_DOWNLOAD_SCRIPT`、exe 同目录、exe 上级目录、exe 上级 `scripts\`、仓库根、仓库 `scripts\`；Python 解释器按 `CT2LF_PYTHON`、PATH 中 `python.exe`/`python3.exe`/`py.exe -3` 查找。若目录中放的是自定义模型（非两个默认 OPUS-MT 目录），自动补齐自动跳过。`info`/探活只返回 `models_ready`、`auto_fetch`、`model_source` 等状态，不触发下载。
 
-AIBASE4 实测：空模型目录下默认启动自动下载 16 个文件后加载 2 个模型并返回 `info.models_ready=true`；加 `--no-auto-download` 时 0.5 秒内以退出码 2 结束、不创建目录并提示运行 `download_models.py`；`.part` 截断到 5 MB 后重跑可续传并通过 `--check`；两模型齐全时 `--check` 为 `READY` 且重复运行只做本地校验跳过、不发起下载。
+TestHost-4 实测：空模型目录下默认启动自动下载 16 个文件后加载 2 个模型并返回 `info.models_ready=true`；加 `--no-auto-download` 时 0.5 秒内以退出码 2 结束、不创建目录并提示运行 `download_models.py`；`.part` 截断到 5 MB 后重跑可续传并通过 `--check`；两模型齐全时 `--check` 为 `READY` 且重复运行只做本地校验跳过、不发起下载。
 
 ## 五、从源码构建两个变体
 
-仓库已将完整上游 CTranslate2 4.9.4 C++ 源码放在 `ctranslate2\`，根目录 `CMakeLists.txt` 默认把 CTranslate2 本体、`third_party\sentencepiece-0.2.1\` 静态库与 `src\ct2_lf_service.cpp` 接口层一次性构建，不再要求外部预编译 `ctranslate2.lib`。构建环境为 Windows x64、Visual Studio 2022（MSVC x64，实测 MSBuild 17.14.60）、CMake 3.24+；GPU 变体另需 CUDA Toolkit 12.x（实测 12.6），并准备 LingoFuse 运行时 DLL 目录（`LINGOFUSE_BIN_DIR`，如 `X:\LingoFuse\Binary\`）。完整参数、可选变量、依赖说明与故障排查见 [`BUILD_CPP.md`](BUILD_CPP.md)。
+仓库已将完整上游 CTranslate2 4.9.4 C++ 源码放在 `ctranslate2\`，根目录 `CMakeLists.txt` 默认把 CTranslate2 本体、`third_party\sentencepiece-0.2.1\` 静态库与 `src\ct2_lf_service.cpp` 接口层一次性构建，不再要求外部预编译 `ctranslate2.lib`。构建环境为 Windows x64、Visual Studio 2022（MSVC x64，实测 MSBuild 17.14.60）、CMake 3.24+；GPU 变体另需 CUDA Toolkit 12.x（实测 12.6），并准备 LingoFuse 运行时 DLL 目录（`LINGOFUSE_BIN_DIR`，如 `<lingofuse-root>\Binary\`）。完整参数、可选变量、依赖说明与故障排查见 [`BUILD_CPP.md`](BUILD_CPP.md)。
 
 ```powershell
 # CPU 变体（一体构建）-> build-cpu\Release
 cmake -S . -B build-cpu -G "Visual Studio 17 2022" -A x64 `
-  -DCT2LF_BACKEND=cpu -DLINGOFUSE_BIN_DIR="X:/LingoFuse/Binary"
+  -DCT2LF_BACKEND=cpu -DLINGOFUSE_BIN_DIR="<lingofuse-root>/Binary"
 cmake --build build-cpu --config Release --parallel 16
 
 # GPU 变体（一体构建）-> build-gpu\Release（CUDA_PATH 指向 CUDA 12.x）
 cmake -S . -B build-gpu -G "Visual Studio 17 2022" -A x64 `
-  -DCT2LF_BACKEND=gpu -DLINGOFUSE_BIN_DIR="X:/LingoFuse/Binary" `
-  -DCUDA_BIN_DIR="C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.6/bin"
+  -DCT2LF_BACKEND=gpu -DLINGOFUSE_BIN_DIR="<lingofuse-root>/Binary" `
+  -DCUDA_BIN_DIR="<ProgramFiles>/NVIDIA GPU Computing Toolkit/CUDA/v12.6/bin"
 cmake --build build-gpu --config Release --parallel 16
 ```
 
@@ -179,7 +179,7 @@ cmake --build build-gpu --config Release --parallel 16
 1. 安装 NVIDIA 显卡驱动（支持 CUDA 12 运行库；如使用只含 exe 与 `ctranslate2.dll` 的 GPU 包，还需安装 CUDA 12.x 运行库，或使用随 Release 分卷附带的 CUDA 运行库包）。
 2. 拷贝 `deploy\gpu\`、`deploy\models\`（以及可选 `deploy\cpu\`）到目标目录。
 3. 运行 `pwsh -File scripts\start_service.ps1 -Backend gpu`；若只想让它有卡用卡、无卡用 CPU，用 `-Backend auto`。
-4. 验证：`ct2lf_client.exe --mode info` 应看到 `backend="cuda"`、`device="cuda:0"`、`cuda_device_count>=1`、`available_backends` 含 `"cuda"`；`compute_type` 按显卡能力自动落位（HPC888 的 GTX TITAN X 与 AIBASE5 的 Tesla P40 实测均落到 `int8`，新卡通常为 `int8_float16` 或 `float16`）。若返回退出码 7，日志会写明 `0 CUDA devices`（驱动/显卡问题）或提示该 exe 是 CPU 变体。
+4. 验证：`ct2lf_client.exe --mode info` 应看到 `backend="cuda"`、`device="cuda:0"`、`cuda_device_count>=1`、`available_backends` 含 `"cuda"`；`compute_type` 按显卡能力自动落位（BuildHost 的 NVIDIA GPU 与 TestHost-5 的 NVIDIA GPU 实测均落到 `int8`，新卡通常为 `int8_float16` 或 `float16`）。若返回退出码 7，日志会写明 `0 CUDA devices`（驱动/显卡问题）或提示该 exe 是 CPU 变体。
 5. 多卡机器用 `-GpuIndex 1`（或 `--gpu-index 1`）指定显卡；`-ComputeType float32` 可强制不使用量化。
 
 ### 故障排查要点
@@ -190,10 +190,10 @@ cmake --build build-gpu --config Release --parallel 16
 - GPU 变体加载 `ctranslate2.dll` 失败：检查 `cudart64_12.dll`、`cublas64_12.dll`、`cublasLt64_12.dll` 是否与 exe 同目录（可用 `dumpbin /dependents ctranslate2.dll` 核对）。
 - 两个变体不能同时以同一 `endpoint+app`（默认 `ipc:ct2` + `CT2`）启动，后者会启动失败或抢占；切换变体前先 `ct2lf_client.exe --mode shutdown` 或结束旧进程。
 
-## 七、Pascal 接口与 Q 盘 demo
+## 七、Pascal 接口与 图形 Demo
 
-- 接口单元在仓库 `clients\pascal\`（5 个单元，详见该目录 `README.md`），并同步保留在 `X:\CTranslate2\`；LingoFuse Pascal 绑定 `lingofuse_import.pas` 与 `lingofuse_helper.pas` 已随仓放在 `LF\pascal\`，不再要求从 `X:\LingoFuse\pascal\` 取。编译统一使用 Lazarus/FPC 直接编译，不使用 PascalMake。
-- 可视化自检 demo 源码快照在 `demos\CTranslate2Pascal_LCL\`（Lazarus + FPC LCL，编号 `_1499_CTranslate2_LCL`），可部署在 `Q:\CTranslate2Pascal_Demo\`；界面可选 `auto / cpu / gpu` 后端。演示说明见 `demos\CTranslate2Pascal_LCL\README.md`。
+- 接口单元在仓库 `clients\pascal\`（5 个单元，详见该目录 `README.md`），并同步保留在 `<core-lib>\CTranslate2\`；LingoFuse Pascal 绑定 `lingofuse_import.pas` 与 `lingofuse_helper.pas` 已随仓放在 `LF\pascal\`，不再要求从 `<lingofuse-root>\pascal\` 取。编译统一使用 Lazarus/FPC 直接编译，不使用 PascalMake。
+- 可视化自检 demo 源码快照在 `demos\CTranslate2Pascal_LCL\`（Lazarus + FPC LCL，编号 `_1499_CTranslate2_LCL`），可部署在 `<demos>\CTranslate2Pascal_Demo\`；界面可选 `auto / cpu / gpu` 后端。演示说明见 `demos\CTranslate2Pascal_LCL\README.md`。
 - 命令行运行 demo：`pwsh -File scripts\run_q_demo.ps1 -Backend auto`；`-Backend gpu` 在无卡机器上会如实展示启动失败（退出码 7 的提示）。
-- 0.3.0 验证证据：AIBASE4 本地 CPU 回退 `auto` 模式 8/8 PASS（`source-data\demo\`）；HPC888 GPU 测试机 `--backend=gpu` 模式 8/8 PASS（`source-data\gpu\`，`backend=cuda`、`device=cuda:0`、`compute_type=int8`）；AIBASE5 显式 `--backend=cpu` 与显式 `--backend=gpu` 各 8/8 PASS（`source-data\cpu_explicit\`、`source-data\gpu_explicit\`）。
+- 0.3.0 验证证据：TestHost-4 本地 CPU 回退 `auto` 模式 8/8 PASS（`source-data\demo\`）；BuildHost GPU 测试机 `--backend=gpu` 模式 8/8 PASS（`source-data\gpu\`，`backend=cuda`、`device=cuda:0`、`compute_type=int8`）；TestHost-5 显式 `--backend=cpu` 与显式 `--backend=gpu` 各 8/8 PASS（`source-data\cpu_explicit\`、`source-data\gpu_explicit\`）。
 - Delphi 编译兼容：5 个接口单元在 RAD Studio 37.0 `dcc32.exe` / `dcc64.exe` Win32 与 Win64 编译均 exit 0；仅要求编译兼容，不提供 Delphi demo、不做 Delphi 运行验证，日志见 `source-data\delphi_compile\`。
