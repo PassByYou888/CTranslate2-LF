@@ -253,3 +253,20 @@ Pascal / Delphi / Lazarus 与跨语言基础设施作者，维护 LingoFuse、Z 
 **显式选择 gpu 后端：`backend=cuda`、`device=cuda:0`、`cuda_device_count=1`、`available_backends=["cpu","cuda"]`、`compute_type=int8`，8 项自检全部 PASS；service_start 12,109 ms、英→中 1,203 ms、中→英 407 ms、批量 3 句 407 ms。**
 
 ![GPU 环境（CUDA） 显式 CUDA 模式 Pascal LCL 自检台](docs/images/ct2lf_pascal_demo_gpu.png)
+
+---
+
+## 技术体系构成
+
+按项目源码文件归类：
+
+- 跨语言 RPC 与分布式体系（S07）
+- AI 体系（S17）
+
+## 代码量统计
+
+- 代码行（非空、非注释）：2,145,247 行
+- 物理行：2,809,162 行
+- 代码文件：10,274 个
+- 语言构成：C/C++ 1,586,782 行（74.0%）；HTML/CSS 470,521 行（21.9%）；Python 61,684 行（2.9%）；Pascal 15,507 行（0.7%）；JavaScript 6,854 行（0.3%）；其余语言合计 3,899 行（0.2%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。

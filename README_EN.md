@@ -253,3 +253,20 @@ The two screenshots below are real runs of the Lazarus/FPC self-test `_1499_CTra
 **Explicitly selected gpu backend: `backend=cuda`, `device=cuda:0`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, `compute_type=int8`; all 8 checks PASS; service_start 12,109 ms, en-to-zh 1,203 ms, zh-to-en 407 ms, batch of 3 sentences 407 ms.**
 
 ![Pascal LCL self-test on GPU 环境（CUDA） with explicit CUDA](docs/images/ct2lf_pascal_demo_gpu.png)
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Cross-Language RPC & Distributed Systems (S07)
+- AI (S17)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 2,145,247
+- Physical lines: 2,809,162
+- Code files: 10,274
+- Language breakdown: C/C++ 1,586,782 (74.0%); HTML/CSS 470,521 (21.9%); Python 61,684 (2.9%); Pascal 15,507 (0.7%); JavaScript 6,854 (0.3%); Other languages 3,899 (0.2%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
