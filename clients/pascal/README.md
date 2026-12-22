@@ -12,9 +12,9 @@
 - `CTranslate2.Client.pas`：`TCT2Client = class(TCore_Object)`（别名 `TCT2LFClient = TCT2Client`）。
 - `CTranslate2.Service.Manager.pas`：`TCT2ServiceConfig` 与 `TCT2ServiceManager`，负责发现变体 exe、找模型、启动/探活/停止自己启动的服务。
 
-## 编译（Lazarus / FPC 3.2.2，不使用 PascalMake）
+## 编译（Pascal Make / Lazarus / FPC 3.2.2）
 
-**构建方式明确为 Lazarus `lazbuild` 或 FPC 命令行直接编译，不使用 PascalMake。** 5 个接口单元在仓库 `clients\pascal\`，两个 LingoFuse 绑定单元在仓库 `LF\pascal\`（`lingofuse_import.pas`、`lingofuse_helper.pas`，随仓内置，无需再从 `<lingofuse-root>\pascal\` 取）。仍然需要外部 Z-core 单元目录（提供 `Z.Core`、`Z.PascalStrings`、`Z.UPascalStrings`、`Z.Json`、`Z.UnicodeMixedLib`、`Z.ListEngine`、`Z.ShellRunner` 等）；本机通常位于 `<workspace>`（`<core-lib>` / `<core-lib>` 的符号链接）。FPC 的 `fpc.cfg` 只配置了 Z-core 根目录，没有 `clients\pascal` 与 `LF\pascal`，因此编译时用 `-Fu` 显式加入这三个目录，或像 demo 一样把单元复制进工程 `Common\`。
+**工程文件由 Pascal Make（`demos\CTranslate2Pascal_LCL\pmmake.pms`）生成/矫正并驱动构建，也兼容 Lazarus `lazbuild` 或 FPC 命令行直接编译。** 5 个接口单元在仓库 `clients\pascal\`，两个 LingoFuse 绑定单元在仓库 `LF\pascal\`（`lingofuse_import.pas`、`lingofuse_helper.pas`，随仓内置，无需再从 `<lingofuse-root>\pascal\` 取）。仍然需要外部 Z-core 单元目录（提供 `Z.Core`、`Z.PascalStrings`、`Z.UPascalStrings`、`Z.Json`、`Z.UnicodeMixedLib`、`Z.ListEngine`、`Z.ShellRunner` 等）；本机通常位于 `<workspace>`（`<core-lib>` / `<core-lib>` 的符号链接）。FPC 的 `fpc.cfg` 只配置了 Z-core 根目录，没有 `clients\pascal` 与 `LF\pascal`，因此编译时用 `-Fu` 显式加入这三个目录，或像 demo 一样把单元复制进工程 `Common\`。
 
 ```powershell
 $repo = '<你的 CTranslate2-LF 仓库路径>'
@@ -26,7 +26,7 @@ $repo = '<你的 CTranslate2-LF 仓库路径>'
 Lazarus 工程（`.lpi`）在 `OtherUnitFiles` 写 `..\Common`（demo 工程已包含两个 LingoFuse 绑定与 5 个接口单元），并保证 exe 同目录放有 `LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`。LCL 自检 demo 的编译命令：
 
 ```powershell
-& '<Lazarus>\lazbuild.exe' "$repo\demos\CTranslate2Pascal_LCL\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi" --build-all
+pmmake demos\CTranslate2Pascal_LCL\pmmake.pms --build --mode=Release
 ```
 
 运行期依赖 `Z.Core`、`Z.PascalStrings`、`Z.Json`、`Z.ShellRunner` 等 Z-core 单元以及 4 个 LingoFuse DLL，不需要 CTranslate2/SentencePiece/模型文件；单元注释统一英文、UI 中文。预编译服务端与 Pascal demo、运行库 DLL 也可直接从 GitHub Releases 获取：<https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>；服务端 C++ 一体编译说明见仓库 [`docs/BUILD_CPP.md`](../../docs/BUILD_CPP.md)。
@@ -129,4 +129,4 @@ end;
 
 - 服务端升级到 0.3.0（`CT2_SERVICE_VERSION='0.3.0'`）；`info` 新增 `models_ready`、`auto_fetch`、`auto_fetch_note`、`model_source`、`models_root` 字段（当前 `TCT2ServiceInfo` 尚未解析这些新增字段，不影响既有 6 个 API 调用）。
 - 首次启动缺模型时服务端可自动从 ModelScope 仓库 `PassByYou888/ctranslate2-lf-models` 补齐；`python download_models.py --check` 离线校验。开源仓库位于 GitHub <https://github.com/PassByYou888/CTranslate2-LF>；Pascal 单元在 `clients\pascal\`，LingoFuse Pascal 绑定已随仓放在 `LF\pascal\`，demo 源码在 `demos\CTranslate2Pascal_LCL\`。
-- 0.3.0 之后的仓库整改把 CTranslate2 4.9.4 C++ 本体并入 `ctranslate2\`，C++ 端改为 CMake 一体构建；Pascal 端编译方式不变，仍为 Lazarus/FPC 直接编译，不使用 PascalMake。
+- 0.3.0 之后的仓库整改把 CTranslate2 4.9.4 C++ 本体并入 `ctranslate2\`，C++ 端改为 CMake 一体构建；Pascal 端由 Pascal Make（`demos\CTranslate2Pascal_LCL\pmmake.pms`）统一生成/矫正工程并驱动构建，同时保留 Lazarus/FPC 直接编译兼容。

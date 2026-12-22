@@ -37,7 +37,7 @@
 
 ## 构建
 
-工具链：Lazarus 4.8 / FPC 3.2.2（`<Lazarus>\lazbuild.exe`）。编译方式为 Lazarus `lazbuild` 或 FPC 命令行直接编译，**不使用 PascalMake**。`.lpi` 已声明 `OtherUnitFiles=..\Common`、`UnitOutputDirectory=..\Temp\dcu\_1499_CTranslate2_LCL`、`TargetFilename=..\Binary\_1499_CTranslate2_LCL`，均相对路径，整个树可搬移。`Common\` 已包含 5 个接口单元与 `LF\pascal\` 的两个 LingoFuse 绑定副本；若用 FPC 独立命令行编译，还需通过 `-Fu` 指向外部 Z-core 单元目录（`Z.Core`、`Z.PascalStrings`、`Z.Json`、`Z.ShellRunner` 等）。
+工具链：Lazarus 4.8 / FPC 3.2.2（`<Lazarus>\lazbuild.exe`）。工程文件由 Pascal Make（`pmmake.pms`）生成/矫正并驱动构建，也兼容 Lazarus `lazbuild` 或 FPC 命令行直接编译。`.lpi` 已声明 `OtherUnitFiles=..\Common`、`UnitOutputDirectory=..\Temp\dcu\_1499_CTranslate2_LCL`、`TargetFilename=..\Binary\_1499_CTranslate2_LCL`，均相对路径，整个树可搬移。`Common\` 已包含 5 个接口单元与 `LF\pascal\` 的两个 LingoFuse 绑定副本；若用 FPC 独立命令行编译，还需通过 `-Fu` 指向外部 Z-core 单元目录（`Z.Core`、`Z.PascalStrings`、`Z.Json`、`Z.ShellRunner` 等）。
 
 ```powershell
 & '<Lazarus>\lazbuild.exe' '<demos>\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi' --build-all
@@ -120,4 +120,4 @@ pwsh -File scripts\run_q_demo.ps1 -Backend auto
 
 - 仓库已随仓内置完整 CTranslate2 4.9.4 C++ 源码（`ctranslate2\`），根 `CMakeLists.txt` 改为 CTranslate2 + SentencePiece + `ct2_lf_service` 一体构建；服务端构建说明见仓库 `docs\BUILD_CPP.md`。
 - 预编译 CPU/GPU 服务端、运行库 DLL、脚本与 Pascal demo 发布到 GitHub Releases：<https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>。模型权重仍不入库，用 `scripts\download_models.py` 下载到模型目录（Release 包解压后默认 `<包根>\models`）。
-- Pascal 端继续只用 Lazarus `lazbuild` / FPC 编译，不使用 PascalMake；LingoFuse 绑定已随仓放在 `LF\pascal\`。
+- Pascal 端由 Pascal Make（`pmmake.pms`）生成/矫正工程并驱动构建，同时兼容 Lazarus `lazbuild` / FPC 编译；LingoFuse 绑定已随仓放在 `LF\pascal\`。

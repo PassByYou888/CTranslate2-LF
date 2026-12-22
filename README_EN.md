@@ -181,12 +181,12 @@ With `model="auto"`, text containing CJK ideographs routes to `zh-en`, otherwise
 
 `clients/pascal/` ships five pure Object Pascal units: `CTranslate2.Types.pas`, `CTranslate2.Json.pas`, `CTranslate2.Protocol.pas`, `CTranslate2.Client.pas` and `CTranslate2.Service.Manager.pas`. `TCT2Client` provides idempotent `Connect`, `Sync` for GUI timers, `CallRaw` as the unified entry point, hot-path retries and process-wide LingoFuse mesh reference counting; `TCT2ServiceManager` resolves the service in `gpu`, `cpu`, then single-exe order and handles start, probe and graceful stop.
 
-The units never link CTranslate2 or SentencePiece; they depend only on the LingoFuse Pascal bindings and runtime DLLs. `lingofuse_import.pas` and `lingofuse_helper.pas` are vendored in `LF\pascal\`. Pascal is built with Lazarus `lazbuild` or the FPC command line, **not with PascalMake**; an external Z-core unit directory (`Z.Core`, `Z.PascalStrings`, `Z.Json`, `Z.ShellRunner`, etc., passed with `-Fu`) is still required. See [`clients/pascal/README.md`](clients/pascal/README.md) for full API and compiler flag details.
+The units never link CTranslate2 or SentencePiece; they depend only on the LingoFuse Pascal bindings and runtime DLLs. `lingofuse_import.pas` and `lingofuse_helper.pas` are vendored in `LF\pascal\`. Pascal is built through Pascal Make (`pmmake demos\CTranslate2Pascal_LCL\pmmake.pms --build --mode=Release`), with Lazarus `lazbuild` or the FPC command line, **not with PascalMake**; an external Z-core unit directory (`Z.Core`, `Z.PascalStrings`, `Z.Json`, `Z.ShellRunner`, etc., passed with `-Fu`) is still required. See [`clients/pascal/README.md`](clients/pascal/README.md) for full API and compiler flag details.
 
 `demos/CTranslate2Pascal_LCL/` is the source snapshot of the Lazarus 4.8 + FPC 3.2.2 + LCL visual self-test `_1499_CTranslate2_LCL`. The UI offers `auto / cpu / gpu` backend radio buttons and a Start button, executes `service_start`, `info_backend`, `list_models`, `translate_en_zh`, `translate_zh_en`, `tokenize`, `translate_batch` and `error_model_not_found`, writes `_result.json`, `_run.log`, `_service.log` and `_screen.png`, and supports unattended runs via `--auto`. Build with:
 
 ```powershell
-lazbuild --build-all demos\CTranslate2Pascal_LCL\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi
+pmmake demos\CTranslate2Pascal_LCL\pmmake.pms --build --mode=Release
 ```
 
 The project outputs the executable to `..\Binary` and intermediates to `..\Temp`. See [`demos/CTranslate2Pascal_LCL/README.md`](demos/CTranslate2Pascal_LCL/README.md) for UI, click path and artifact details.
@@ -213,7 +213,7 @@ The integrated build produces `build-cpu\Release\ct2_lf_service.exe`, `ctranslat
 
 - [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md) — integrated CMake build of CTranslate2 + SentencePiece + service, dependencies, LingoFuse runtime and model directory guide.
 - [`docs/MODEL_DEPLOYMENT.md`](docs/MODEL_DEPLOYMENT.md) — backends, `info` fields, model deployment, ModelScope and downloader, troubleshooting.
-- [`clients/pascal/README.md`](clients/pascal/README.md) — Pascal units, compiler flags (Lazarus/FPC, no PascalMake) and method reference.
+- [`clients/pascal/README.md`](clients/pascal/README.md) — Pascal units, compiler flags (Lazarus/FPC via Pascal Make) and method reference.
 - [`demos/CTranslate2Pascal_LCL/README.md`](demos/CTranslate2Pascal_LCL/README.md) — Lazarus demo UI, click path and artifacts.
 - [`source-data/`](source-data/) — build logs, CPU/GPU demo results, explicit CPU/CUDA runs, Delphi compile logs, model SHA-256 values and ModelScope manifest.
 - [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md) — platform and compiler compatibility boundaries.

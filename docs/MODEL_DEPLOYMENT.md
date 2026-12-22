@@ -192,7 +192,7 @@ cmake --build build-gpu --config Release --parallel 16
 
 ## 七、Pascal 接口与 图形 Demo
 
-- 接口单元在仓库 `clients\pascal\`（5 个单元，详见该目录 `README.md`），并同步保留在 `<core-lib>\CTranslate2\`；LingoFuse Pascal 绑定 `lingofuse_import.pas` 与 `lingofuse_helper.pas` 已随仓放在 `LF\pascal\`，不再要求从 `<lingofuse-root>\pascal\` 取。编译统一使用 Lazarus/FPC 直接编译，不使用 PascalMake。
+- 接口单元在仓库 `clients\pascal\`（5 个单元，详见该目录 `README.md`），并同步保留在 `<core-lib>\CTranslate2\`；LingoFuse Pascal 绑定 `lingofuse_import.pas` 与 `lingofuse_helper.pas` 已随仓放在 `LF\pascal\`，不再要求从 `<lingofuse-root>\pascal\` 取。编译统一由 Pascal Make 生成/矫正工程并驱动构建，同时兼容 Lazarus/FPC 直接编译。
 - 可视化自检 demo 源码快照在 `demos\CTranslate2Pascal_LCL\`（Lazarus + FPC LCL，编号 `_1499_CTranslate2_LCL`），可部署在 `<demos>\CTranslate2Pascal_Demo\`；界面可选 `auto / cpu / gpu` 后端。演示说明见 `demos\CTranslate2Pascal_LCL\README.md`。
 - 命令行运行 demo：`pwsh -File scripts\run_q_demo.ps1 -Backend auto`；`-Backend gpu` 在无卡机器上会如实展示启动失败（退出码 7 的提示）。
 - 0.3.0 验证证据：CPU 环境 本地 CPU 回退 `auto` 模式 8/8 PASS（`source-data\demo\`）；GPU 环境（CUDA） GPU 测试机 `--backend=gpu` 模式 8/8 PASS（`source-data\gpu\`，`backend=cuda`、`device=cuda:0`、`compute_type=int8`）；GPU 环境（CUDA） 显式 `--backend=cpu` 与显式 `--backend=gpu` 各 8/8 PASS（`source-data\cpu_explicit\`、`source-data\gpu_explicit\`）。

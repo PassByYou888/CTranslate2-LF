@@ -67,7 +67,7 @@
 
 - CPU：`cmake -S . -B build-cpu -G "Visual Studio 17 2022" -A x64 -DCT2LF_BACKEND=cpu -DLINGOFUSE_BIN_DIR="<lingofuse-root>/Binary"`，再 `cmake --build build-cpu --config Release`。
 - GPU：设置 `CUDA_PATH` 指向 CUDA 12.x，`cmake -S . -B build-gpu -G "Visual Studio 17 2022" -A x64 -DCT2LF_BACKEND=gpu -DLINGOFUSE_BIN_DIR="<lingofuse-root>/Binary" -DCUDA_BIN_DIR="<ProgramFiles>/NVIDIA GPU Computing Toolkit/CUDA/v12.6/bin"`，再 `cmake --build build-gpu --config Release`。完整说明见 `docs/BUILD_CPP.md`。
-- Pascal demo：`lazbuild --build-all demos\CTranslate2Pascal_LCL\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi`（不使用 PascalMake；LingoFuse 绑定随仓在 `LF\pascal\`，仍需外部 Z-core 单元目录）。
+- Pascal demo：`pmmake demos\CTranslate2Pascal_LCL\pmmake.pms --build --mode=Release`（由 Pascal Make 生成/矫正 `demos\CTranslate2Pascal_LCL\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi`；LingoFuse 绑定随仓在 `LF\pascal\`，仍需外部 Z-core 单元目录）。
 - 模型与服务：`python download_models.py --check` 或 `python download_models.py`；`pwsh -File scripts\start_service.ps1 -Backend auto`。
 - 预编译包：GitHub Releases <https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>。
 

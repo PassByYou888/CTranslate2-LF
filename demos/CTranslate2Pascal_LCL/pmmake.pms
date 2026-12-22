@@ -1,0 +1,29 @@
+# ===========================================================================
+# CTranslate2-LF Pascal LCL demo build script (Pascal Make / pmmake)
+#
+#   pmmake demos\CTranslate2Pascal_LCL\pmmake.pms
+#   pmmake demos\CTranslate2Pascal_LCL\pmmake.pms --build --mode=Release
+#
+# Generates or corrects the Lazarus demo project (.lpi) and builds it through
+# lazbuild.  All paths are relative to this script's folder.
+# ===========================================================================
+
+defaults begin
+  optimize    = 2;
+  debuginfo   = off;
+  modes       = Debug, Release;
+  defaultmode = Release;
+  emitpaths   = off;
+  scan        = off;
+end
+
+discover '.' begin
+  depth    = 2;
+  kinds    = lpi;
+  missing  = generate;
+  existing = correct;
+  kind     = lcl;
+  unitpath = 'Common';
+  output   = 'Binary';
+  intdir   = '..\Temp\dcu\${project}';
+end

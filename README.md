@@ -181,12 +181,12 @@ App `CT2` 暴露 6 个 API：
 
 `clients/pascal/` 提供 5 个纯 Object Pascal 单元：`CTranslate2.Types.pas`、`CTranslate2.Json.pas`、`CTranslate2.Protocol.pas`、`CTranslate2.Client.pas`、`CTranslate2.Service.Manager.pas`。`TCT2Client` 提供 `Connect` 幂等、`Sync` 供 GUI 定时器、`CallRaw` 统一入口、热链路重试与进程级 LingoFuse mesh 引用计数；`TCT2ServiceManager` 负责按 `gpu`、`cpu`、单 exe 的顺序查找服务、启动、探活与优雅停止。
 
-接口不链接 CTranslate2 或 SentencePiece，只依赖 LingoFuse Pascal 绑定与运行时 DLL；`lingofuse_import.pas` 与 `lingofuse_helper.pas` 已随仓放在 `LF\pascal\`。Pascal 编译统一使用 Lazarus `lazbuild` 或 FPC 命令行，**不使用 PascalMake**；仍需外部 Z-core 单元目录（`Z.Core`、`Z.PascalStrings`、`Z.Json`、`Z.ShellRunner` 等，通过 `-Fu` 指定）。详细 API 与编译参数见 [`clients/pascal/README.md`](clients/pascal/README.md)。
+接口不链接 CTranslate2 或 SentencePiece，只依赖 LingoFuse Pascal 绑定与运行时 DLL；`lingofuse_import.pas` 与 `lingofuse_helper.pas` 已随仓放在 `LF\pascal\`。Pascal 编译统一由 Pascal Make 驱动（`pmmake demos\CTranslate2Pascal_LCL\pmmake.pms --build --mode=Release`），也兼容 Lazarus `lazbuild` 或 FPC 命令行；仍需外部 Z-core 单元目录（`Z.Core`、`Z.PascalStrings`、`Z.Json`、`Z.ShellRunner` 等，通过 `-Fu` 指定）。详细 API 与编译参数见 [`clients/pascal/README.md`](clients/pascal/README.md)。
 
 `demos/CTranslate2Pascal_LCL/` 是 Lazarus 4.8 + FPC 3.2.2 + LCL 可视化自检台 `_1499_CTranslate2_LCL` 的源码快照。界面提供 `auto / cpu / gpu` 后端单选与“开始自检”按钮，依次执行 `service_start`、`info_backend`、`list_models`、`translate_en_zh`、`translate_zh_en`、`tokenize`、`translate_batch`、`error_model_not_found` 8 项检查，写出 `_result.json`、`_run.log`、`_service.log` 与 `_screen.png`，`--auto` 支持无人值守。编译命令：
 
 ```powershell
-lazbuild --build-all demos\CTranslate2Pascal_LCL\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi
+pmmake demos\CTranslate2Pascal_LCL\pmmake.pms --build --mode=Release
 ```
 
 工程相对输出到 `..\Binary`，中间文件进 `..\Temp`。demo 界面、点击路径与产物说明见 [`demos/CTranslate2Pascal_LCL/README.md`](demos/CTranslate2Pascal_LCL/README.md)。
@@ -213,7 +213,7 @@ cmake --build build-gpu --config Release --parallel 16
 
 - [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md) — CTranslate2 本体 + SentencePiece + 服务端 CMake 一体构建、依赖库、LingoFuse 运行依赖、模型下载目录说明。
 - [`docs/MODEL_DEPLOYMENT.md`](docs/MODEL_DEPLOYMENT.md) — 多后端、`info` 字段、模型部署、ModelScope 与下载器、故障排查。
-- [`clients/pascal/README.md`](clients/pascal/README.md) — Pascal 接口单元、编译参数（Lazarus/FPC，不使用 PascalMake）与方法说明。
+- [`clients/pascal/README.md`](clients/pascal/README.md) — Pascal 接口单元、编译参数（由 Pascal Make 生成/矫正，兼容 Lazarus/FPC）与方法说明。
 - [`demos/CTranslate2Pascal_LCL/README.md`](demos/CTranslate2Pascal_LCL/README.md) — Lazarus demo 界面、点击路径与产物。
 - [`source-data/`](source-data/) — 构建日志、CPU/GPU demo 结果、显式 CPU/CUDA 实跑结果与 Delphi 编译日志、模型 SHA-256 与 ModelScope 清单。
 - [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md) — 平台与编译器兼容边界。
