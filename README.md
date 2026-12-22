@@ -8,6 +8,8 @@
 
 > **作者的话**：CTranslate2 是高性能的 C++ 翻译推理引擎，LingoFuse 是跨语言 RPC 与进程间通信运行时。这个仓库把两者接成一个拿来就能用的本地翻译服务：引擎源码随仓提供，服务端一次构建，Pascal、C++ 或其他 LingoFuse 客户端只需要一个端点名就能调用。它不是把整个引擎复制进每个业务程序，也不是只能跑 GPU 的黑盒；CPU 和 CUDA 由用户明确选择，模型由脚本自动补齐，便于在开发机、无显卡机器和带 NVIDIA 显卡的机器上分别部署。
 
+---
+
 ## 你现在在哪
 
 第一次打开这个仓库，可以按下面的顺序往下看：
@@ -20,6 +22,8 @@
 6. **全部 Demo 界面截图** — 两张 Lazarus/FPC 自检台截图统一放在本文末尾，读完正文可以直接滑到最后看图。
 
 想单独看模型与后端部署细节，去 [docs/MODEL_DEPLOYMENT.md](docs/MODEL_DEPLOYMENT.md)；想从 C++ 源码一体编译，去 [docs/BUILD_CPP.md](docs/BUILD_CPP.md)；想直接接 Pascal 单元，去 [clients/pascal/README.md](clients/pascal/README.md)；想让 AI 代理快速建立索引，把 [llms.txt](llms.txt) 交给它。
+
+---
 
 ## 这个仓库有什么用
 
@@ -64,19 +68,15 @@
 
 两张真实自检台截图统一放在本文末尾的“全部 Demo 界面截图”，正文只保留功能与构建说明；看完正文后直接滑到文末即可看到显式 CPU 与显式 CUDA 的实跑界面。
 
+---
+
 ## 独立组件说明
 
 本仓库最初来自 LingoFuse 的本地翻译服务节点实践，随后把上游 CTranslate2 4.9.4 完整 C++ 源码、SentencePiece 0.2.1 源码、LingoFuse 运行时包装与 Pascal 绑定副本、C++ 服务适配层、Pascal 客户端单元、Lazarus demo 源码快照、模型下载器与验证数据源一起整理成独立仓库。
 
 它**不是** OpenNMT 官方仓库，也**不是** LingoFuse 官方仓库；`ctranslate2/`、`third_party/sentencepiece-0.2.1/`、`LF/` 保留各自上游许可与归属，新增服务层、Pascal 客户端、脚本与文档按根目录 `LICENSE` 的 MIT 许可发布。模型权重不在 Git 与 Release 大附件中，而是单独托管在公开的 ModelScope 仓库。读者可以复制、修改、分发和集成本仓库，也可以只在项目中使用其中的服务端、Pascal 单元或模型下载器。
 
-## 相关项目
-
-- **[OpenNMT/CTranslate2](https://github.com/OpenNMT/CTranslate2)** — 上游 C++ 推理引擎，本项目完整带入其 4.9.4 源码并保留 MIT 许可。
-- **[LingoFuse](https://github.com/PassByYou888/LingoFuse)** — 跨语言 RPC 与进程间通信运行时，本项目在 `ipc:ct2` 上注册 App `CT2`，并使用其 Pascal 绑定。
-- **[CTranslate2-LF 模型仓库](https://www.modelscope.cn/models/PassByYou888/ctranslate2-lf-models)** — OPUS-MT 英中/中英模型、校验文件与模型说明的公开托管仓库。
-
-**本仓库在生态中的位置**：它位于 CTranslate2 引擎与 LingoFuse 应用之间，负责把 C++ 推理引擎封装成稳定的本地服务端点；客户端只需要 LingoFuse 运行时即可接入。上游项目与本项目互不隶属，名称仅用于说明来源与兼容性，不代表 OpenNMT 或 LingoFuse 官方认证、赞助或背书。
+---
 
 ## 授权与法律风险自评清单（使用前必读）
 
@@ -92,6 +92,8 @@
 
 **快速自评**：① 会分发源码或二进制？准备保留根 `LICENSE`、`THIRD_PARTY_NOTICES.md`、`LICENSES/` 与源文件版权头；② 会分发模型或修改模型？核对 OPUS-MT 各模型的许可与归属；③ 要商业发布或部署到生产？自行评估模型、算法与数据合规，并做目标平台/显存/吞吐验证；④ 不接受任一风险？不要使用或分发，或先完成替换与授权。
 
+---
+
 ## 算法、著作权与专利说明
 
 - **著作权与许可**：服务适配层、Pascal 客户端、下载器、脚本与文档由老张独立编写，按根目录 [`LICENSE`](LICENSE) 的 MIT 许可发布。`ctranslate2/` 保留 OpenNMT/CTranslate2 的上游版权与 MIT 许可；`third_party/sentencepiece-0.2.1/` 保留 SentencePiece 的上游版权与 Apache-2.0 许可；`LF/` 保留 LingoFuse 与 nlohmann/json 的版权与许可。完整清单见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
@@ -100,6 +102,8 @@
 - **专利**：作者不对神经网络翻译模型、推理引擎或分词算法作专利清理或授权声明，亦未做 FTO；商业使用前请自行检索或咨询律师。本项目不授予任何专利许可。
 - **名称与标识**：`CTranslate2-LF`、`CT2-LF`、`CTranslate2`、`LingoFuse`、`OPUS-MT` 等名称仅用于说明来源、兼容性或技术栈，不代表 OpenNMT、LingoFuse、Helsinki-NLP 或任何组织的官方认证、赞助或背书。
 - **无担保**：本项目按“现状”提供，不提供任何明示或暗示担保，使用风险由使用者自行承担，详见 [`LICENSE`](LICENSE)。
+
+---
 
 ## 仓库结构与使用
 
@@ -203,6 +207,8 @@ cmake --build build-gpu --config Release --parallel 16
 
 一体构建产物包含 `build-cpu\Release\ct2_lf_service.exe`、`ctranslate2.dll`、4 个 LingoFuse 运行时 DLL；GPU 变体还会在 `Release\` 旁放置 `cudart64_12.dll`、`cublas64_12.dll`、`cublasLt64_12.dll`。默认同时构建上游命令行工具 `ct2-translator.exe`（位于 `build-*\ctranslate2-build\cli\Release\`，运行前把 `ctranslate2.dll` 复制到同目录）；可用 `-DCT2LF_BUILD_CT2_CLI=OFF` 关闭。CTranslate2 固定以 `WITH_MKL=OFF`、`WITH_DNNL=OFF`、`WITH_RUY=ON`、`WITH_CUDNN=OFF`、`OPENMP_RUNTIME=COMP`、`BUILD_TESTS=OFF` 构建，GPU 变体以 `WITH_CUDA=ON`、`CMAKE_CUDA_ARCHITECTURES=61-real;75-real;86-real;89-real;86-virtual` 构建。若需兼容旧的外部预构建方式，可传 `-DCT2LF_BUNDLED_CT2=OFF -DCT2_ROOT=... -DCT2_LIB=...`。完整变量、依赖说明和模型目录见 [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md)。
 
+---
+
 ## 文档与数据源
 
 - [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md) — CTranslate2 本体 + SentencePiece + 服务端 CMake 一体构建、依赖库、LingoFuse 运行依赖、模型下载目录说明。
@@ -214,6 +220,8 @@ cmake --build build-gpu --config Release --parallel 16
 - [`LICENSE_OVERVIEW.md`](LICENSE_OVERVIEW.md) — 许可与第三方归属总览。
 - [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 与 [`LICENSES/README.md`](LICENSES/README.md) — 第三方组件逐项归属与许可全文入口。
 
+---
+
 ## 项目状态与边界
 
 - **Windows x64 构建与运行已验证**：CPU 变体与 GPU/CUDA 变体均通过根 `CMakeLists.txt` 从随仓 CTranslate2 4.9.4 与 SentencePiece 0.2.1 一体构建。
@@ -224,37 +232,21 @@ cmake --build build-gpu --config Release --parallel 16
 - **模型行为边界**：OPUS-MT 是约 1.55 亿参数级小模型，短句可能出现重复或音译，属于模型行为而非接口错误。
 - **发布产物**：CPU 包与 GPU 分卷包见 Releases：<https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>；模型权重不入 Git、不进 Release 大附件，只通过公开 ModelScope 仓库下载。
 
+---
+
 ## 许可证
 
 本项目新增源码、脚本、演示与文档采用 **MIT License**（见根目录 [`LICENSE`](LICENSE)）。第三方组件保留各自许可：CTranslate2 MIT、SentencePiece Apache-2.0、LingoFuse MIT、nlohmann/json MIT、OPUS-MT en-zh Apache-2.0、OPUS-MT zh-en CC-BY-4.0；逐项清单见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 与 [`LICENSES/`](LICENSES/README.md)。再分发时请保留根 `LICENSE`、第三方声明、许可全文与源文件版权头。使用前请先阅读上面的“授权与法律风险自评清单（使用前必读）”。
 
-## 关于作者
-
-**老张（GitHub：PassByYou888）**
-
-Pascal / Delphi / Lazarus 与跨语言基础设施作者，维护 LingoFuse、Z 系基础库与多语言开源项目。做 CTranslate2-LF 是为了把成熟的 C++ 翻译推理引擎接入 LingoFuse 的统一服务出口，让 Pascal、C++ 和其他语言的应用不必各自携带引擎和模型；同时把 CPU/CUDA 后端、模型下载、构建与验证证据一起公开，方便复核和集成。
-
-欢迎提 Issue、PR 或直接拿去集成。采用前请务必自行编译并验证你的实际平台、显卡、模型和合规边界。
-
-**2026**，按个人需要持续维护；不承诺产品级 SLA。
-
 ---
 
-## 全部 Demo 界面截图
+## 相关项目
 
-下面两张截图是 Lazarus/FPC 自检台 `_1499_CTranslate2_LCL` 在 GPU 环境（CUDA） 上的真实运行结果，分别对应显式 CPU 与显式 CUDA，不使用 `auto` 回退截图。
+- **[OpenNMT/CTranslate2](https://github.com/OpenNMT/CTranslate2)** — 上游 C++ 推理引擎，本项目完整带入其 4.9.4 源码并保留 MIT 许可。
+- **[LingoFuse](https://github.com/PassByYou888/LingoFuse)** — 跨语言 RPC 与进程间通信运行时，本项目在 `ipc:ct2` 上注册 App `CT2`，并使用其 Pascal 绑定。
+- **[CTranslate2-LF 模型仓库](https://www.modelscope.cn/models/PassByYou888/ctranslate2-lf-models)** — OPUS-MT 英中/中英模型、校验文件与模型说明的公开托管仓库。
 
-### Lazarus/FPC · 显式 CPU 模式
-
-**显式选择 cpu 后端：`backend=cpu`、`device=cpu`、`compute_type=int8`、`cuda_device_count=0`，8 项自检全部 PASS；service_start 12,312 ms、英→中 406 ms、中→英 609 ms、批量 3 句 406 ms。**
-
-![GPU 环境（CUDA） 显式 CPU 模式 Pascal LCL 自检台](docs/images/ct2lf_pascal_demo_cpu.png)
-
-### Lazarus/FPC · 显式 CUDA 模式
-
-**显式选择 gpu 后端：`backend=cuda`、`device=cuda:0`、`cuda_device_count=1`、`available_backends=["cpu","cuda"]`、`compute_type=int8`，8 项自检全部 PASS；service_start 12,109 ms、英→中 1,203 ms、中→英 407 ms、批量 3 句 407 ms。**
-
-![GPU 环境（CUDA） 显式 CUDA 模式 Pascal LCL 自检台](docs/images/ct2lf_pascal_demo_gpu.png)
+**本仓库在生态中的位置**：它位于 CTranslate2 引擎与 LingoFuse 应用之间，负责把 C++ 推理引擎封装成稳定的本地服务端点；客户端只需要 LingoFuse 运行时即可接入。上游项目与本项目互不隶属，名称仅用于说明来源与兼容性，不代表 OpenNMT 或 LingoFuse 官方认证、赞助或背书。
 
 ---
 
@@ -264,6 +256,8 @@ Pascal / Delphi / Lazarus 与跨语言基础设施作者，维护 LingoFuse、Z 
 
 - 跨语言 RPC 与分布式体系（S07）
 - AI 体系（S17）
+
+---
 
 ## 代码量统计
 
@@ -286,3 +280,33 @@ Pascal / Delphi / Lazarus 与跨语言基础设施作者，维护 LingoFuse、Z 
 - DeepSeek（deepseek-v4-pro 白天价）：约 ¥16,673（$2,348）
 - Claude（Claude Sonnet 5.5/5.6）：约 ¥35,872（$5,052）
 - GPT（GPT-6.2 Sol）：约 ¥35,872（$5,052）
+
+---
+
+## 全部 Demo 界面截图
+
+下面两张截图是 Lazarus/FPC 自检台 `_1499_CTranslate2_LCL` 在 GPU 环境（CUDA） 上的真实运行结果，分别对应显式 CPU 与显式 CUDA，不使用 `auto` 回退截图。
+
+### Lazarus/FPC · 显式 CPU 模式
+
+**显式选择 cpu 后端：`backend=cpu`、`device=cpu`、`compute_type=int8`、`cuda_device_count=0`，8 项自检全部 PASS；service_start 12,312 ms、英→中 406 ms、中→英 609 ms、批量 3 句 406 ms。**
+
+![GPU 环境（CUDA） 显式 CPU 模式 Pascal LCL 自检台](docs/images/ct2lf_pascal_demo_cpu.png)
+
+### Lazarus/FPC · 显式 CUDA 模式
+
+**显式选择 gpu 后端：`backend=cuda`、`device=cuda:0`、`cuda_device_count=1`、`available_backends=["cpu","cuda"]`、`compute_type=int8`，8 项自检全部 PASS；service_start 12,109 ms、英→中 1,203 ms、中→英 407 ms、批量 3 句 407 ms。**
+
+![GPU 环境（CUDA） 显式 CUDA 模式 Pascal LCL 自检台](docs/images/ct2lf_pascal_demo_gpu.png)
+
+---
+
+## 关于作者
+
+**老张（GitHub：PassByYou888）**
+
+Pascal / Delphi / Lazarus 与跨语言基础设施作者，维护 LingoFuse、Z 系基础库与多语言开源项目。做 CTranslate2-LF 是为了把成熟的 C++ 翻译推理引擎接入 LingoFuse 的统一服务出口，让 Pascal、C++ 和其他语言的应用不必各自携带引擎和模型；同时把 CPU/CUDA 后端、模型下载、构建与验证证据一起公开，方便复核和集成。
+
+欢迎提 Issue、PR 或直接拿去集成。采用前请务必自行编译并验证你的实际平台、显卡、模型和合规边界。
+
+**2026**，按个人需要持续维护；不承诺产品级 SLA。

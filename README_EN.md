@@ -8,6 +8,8 @@
 
 > **Author's note**: CTranslate2 is a high-performance C++ translation inference engine, and LingoFuse is a cross-language RPC and inter-process communication runtime. This repository connects the two into a ready-to-use local translation service: the engine source is shipped with the repository, the service is built once, and Pascal, C++ or any other LingoFuse client only needs an endpoint name to call it. It does not copy the whole engine into every application, nor is it a GPU-only black box; CPU and CUDA are selected explicitly by the user, and models can be fetched automatically by a script, making it practical to deploy on development machines, machines without a GPU and machines with an NVIDIA GPU.
 
+---
+
 ## Where you are now
 
 If this is your first time here, read in this order:
@@ -20,6 +22,8 @@ If this is your first time here, read in this order:
 6. **All demo screenshots** — the two Lazarus/FPC self-test screenshots are collected at the end of this file; read the body first and scroll to the end for the UI.
 
 For model and backend deployment details, see [docs/MODEL_DEPLOYMENT.md](docs/MODEL_DEPLOYMENT.md); for an integrated C++ source build, see [docs/BUILD_CPP.md](docs/BUILD_CPP.md); to consume the Pascal units directly, see [clients/pascal/README.md](clients/pascal/README.md); for an LLM-oriented repository index, hand [llms.txt](llms.txt) to your agent.
+
+---
 
 ## What this repository is for
 
@@ -64,19 +68,15 @@ Integration overhead for application developers is low:
 
 The two real self-test screenshots are collected in **All demo screenshots** at the end of this file. The body keeps only functionality and build instructions; scroll to the end after reading to see the explicit CPU and explicit CUDA UI runs.
 
+---
+
 ## Standalone component note
 
 This repository started as a local translation service node for LingoFuse and was then packaged as an independent repository containing the complete upstream CTranslate2 4.9.4 C++ source, SentencePiece 0.2.1 source, the LingoFuse runtime wrapper and Pascal bindings copy, the C++ service layer, Pascal client units, a Lazarus demo source snapshot, the model downloader and verification data sources.
 
 It is **not** an official OpenNMT repository and **not** an official LingoFuse repository. `ctranslate2/`, `third_party/sentencepiece-0.2.1/` and `LF/` retain their upstream licenses and attribution; the new service layer, Pascal client, scripts and documentation are released under the MIT license in the root `LICENSE`. Model weights are not committed to Git or attached as large release files; they are hosted separately in the public ModelScope repository. You may copy, modify, distribute and integrate this repository, or use only its service, Pascal units or model downloader in another project.
 
-## Related projects
-
-- **[OpenNMT/CTranslate2](https://github.com/OpenNMT/CTranslate2)** — the upstream C++ inference engine; this repository bundles its 4.9.4 source and preserves its MIT license.
-- **[LingoFuse](https://github.com/PassByYou888/LingoFuse)** — the cross-language RPC and IPC runtime; this repository registers App `CT2` on `ipc:ct2` and uses its Pascal bindings.
-- **[CTranslate2-LF model repository](https://www.modelscope.cn/models/PassByYou888/ctranslate2-lf-models)** — public hosting for the OPUS-MT English-Chinese and Chinese-English models, checksums and model notes.
-
-**Where this repository fits**: it sits between the CTranslate2 engine and LingoFuse applications, packaging the C++ engine into a stable local service endpoint while clients only need the LingoFuse runtime. The upstream projects and this repository are independent; names are used only to describe provenance and compatibility and do not imply official certification, sponsorship or endorsement by OpenNMT or LingoFuse.
+---
 
 ## Licensing and legal risk checklist (read before use)
 
@@ -92,6 +92,8 @@ It is **not** an official OpenNMT repository and **not** an official LingoFuse r
 
 **Quick self-check**: 1) Distributing source or binaries? Keep the root `LICENSE`, `THIRD_PARTY_NOTICES.md`, `LICENSES/` and source copyright headers. 2) Distributing or modifying models? Check each OPUS-MT model's license and attribution. 3) Commercial release or production deployment? Assess model, algorithm and data compliance and verify the target platform, VRAM and throughput. 4) Not accepting any of these risks? Do not use or distribute, or complete replacement and licensing first.
 
+---
+
 ## Algorithm, copyright and patents
 
 - **Copyright and license**: the service layer, Pascal client, downloader, scripts and documentation were written by 老张 and are released under the MIT license in the root [`LICENSE`](LICENSE). `ctranslate2/` retains OpenNMT/CTranslate2 copyright and its MIT license; `third_party/sentencepiece-0.2.1/` retains SentencePiece copyright and its Apache-2.0 license; `LF/` retains LingoFuse and nlohmann/json copyright and licenses. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the full list.
@@ -100,6 +102,8 @@ It is **not** an official OpenNMT repository and **not** an official LingoFuse r
 - **Patents**: the author makes no patent clearance or grant statement for neural machine translation models, inference engines or tokenization algorithms, and has not performed a freedom-to-operate analysis. Consult a lawyer or search patents before commercial use. This project grants no patent license.
 - **Names and marks**: `CTranslate2-LF`, `CT2-LF`, `CTranslate2`, `LingoFuse` and `OPUS-MT` are used only to describe provenance, compatibility or the technology stack and do not imply official certification, sponsorship or endorsement by OpenNMT, LingoFuse, Helsinki-NLP or any organization.
 - **No warranty**: the project is provided "as is" without express or implied warranty; use is at your own risk. See [`LICENSE`](LICENSE).
+
+---
 
 ## Repository layout and usage
 
@@ -203,6 +207,8 @@ cmake --build build-gpu --config Release --parallel 16
 
 The integrated build produces `build-cpu\Release\ct2_lf_service.exe`, `ctranslate2.dll` and the four LingoFuse runtime DLLs; the GPU variant also places `cudart64_12.dll`, `cublas64_12.dll` and `cublasLt64_12.dll` next to `Release\`. The upstream CLI `ct2-translator.exe` is built by default under `build-*\ctranslate2-build\cli\Release\` (copy `ctranslate2.dll` next to it before running); disable it with `-DCT2LF_BUILD_CT2_CLI=OFF`. CTranslate2 is built with `WITH_MKL=OFF`, `WITH_DNNL=OFF`, `WITH_RUY=ON`, `WITH_CUDNN=OFF`, `OPENMP_RUNTIME=COMP` and `BUILD_TESTS=OFF`; the GPU variant adds `WITH_CUDA=ON` and `CMAKE_CUDA_ARCHITECTURES=61-real;75-real;86-real;89-real;86-virtual`. The legacy external-prebuilt path remains available with `-DCT2LF_BUNDLED_CT2=OFF -DCT2_ROOT=... -DCT2_LIB=...`. See [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md) for every variable, dependency and model directory detail.
 
+---
+
 ## Documentation and data sources
 
 - [`docs/BUILD_CPP.md`](docs/BUILD_CPP.md) — integrated CMake build of CTranslate2 + SentencePiece + service, dependencies, LingoFuse runtime and model directory guide.
@@ -214,6 +220,8 @@ The integrated build produces `build-cpu\Release\ct2_lf_service.exe`, `ctranslat
 - [`LICENSE_OVERVIEW.md`](LICENSE_OVERVIEW.md) — license and third-party attribution overview.
 - [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`LICENSES/README.md`](LICENSES/README.md) — per-component attribution and full license texts.
 
+---
+
 ## Project status and boundaries
 
 - **Windows x64 build and runtime verified**: both the CPU variant and the GPU/CUDA variant were built from the bundled CTranslate2 4.9.4 and SentencePiece 0.2.1 through the root `CMakeLists.txt`.
@@ -224,37 +232,21 @@ The integrated build produces `build-cpu\Release\ct2_lf_service.exe`, `ctranslat
 - **Model behavior boundary**: OPUS-MT is a small model of roughly 155 million parameters and may repeat or transliterate short sentences; this is model behavior, not an API error.
 - **Release artifacts**: CPU package and split GPU package are on Releases: <https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>; model weights are never committed to Git or attached as large release files and are downloaded only from the public ModelScope repository.
 
+---
+
 ## License
 
 The new source, scripts, demos and documentation in this repository are released under the **MIT License** (see the root [`LICENSE`](LICENSE)). Third-party components retain their own licenses: CTranslate2 MIT, SentencePiece Apache-2.0, LingoFuse MIT, nlohmann/json MIT, OPUS-MT en-zh Apache-2.0 and OPUS-MT zh-en CC-BY-4.0; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`LICENSES/`](LICENSES/README.md). Redistributions must retain the root `LICENSE`, third-party notices, full license texts and source copyright headers. Read the licensing and legal risk checklist above before use.
 
-## About the author
-
-**老张 (GitHub: PassByYou888)**
-
-Author of Pascal / Delphi / Lazarus and cross-language infrastructure, maintainer of LingoFuse, the Z foundation libraries and several open-source projects. CTranslate2-LF was built to connect a mature C++ translation inference engine to a unified LingoFuse service endpoint, so Pascal, C++ and other applications do not each need to carry the engine and models; the CPU/CUDA backends, model downloader, build instructions and verification evidence are published together for review and integration.
-
-Issues, PRs and direct integration are welcome. Before adopting it, compile and verify your actual platform, GPU, model and compliance boundaries.
-
-**2026**, maintained as personal needs require; no product-level SLA is promised.
-
 ---
 
-## All demo screenshots
+## Related projects
 
-The two screenshots below are real runs of the Lazarus/FPC self-test `_1499_CTranslate2_LCL` on GPU 环境（CUDA） for explicit CPU and explicit CUDA; they are not `auto` fallback captures.
+- **[OpenNMT/CTranslate2](https://github.com/OpenNMT/CTranslate2)** — the upstream C++ inference engine; this repository bundles its 4.9.4 source and preserves its MIT license.
+- **[LingoFuse](https://github.com/PassByYou888/LingoFuse)** — the cross-language RPC and IPC runtime; this repository registers App `CT2` on `ipc:ct2` and uses its Pascal bindings.
+- **[CTranslate2-LF model repository](https://www.modelscope.cn/models/PassByYou888/ctranslate2-lf-models)** — public hosting for the OPUS-MT English-Chinese and Chinese-English models, checksums and model notes.
 
-### Lazarus/FPC · explicit CPU mode
-
-**Explicitly selected cpu backend: `backend=cpu`, `device=cpu`, `compute_type=int8`, `cuda_device_count=0`; all 8 checks PASS; service_start 12,312 ms, en-to-zh 406 ms, zh-to-en 609 ms, batch of 3 sentences 406 ms.**
-
-![Pascal LCL self-test on GPU 环境（CUDA） with explicit CPU](docs/images/ct2lf_pascal_demo_cpu.png)
-
-### Lazarus/FPC · explicit CUDA mode
-
-**Explicitly selected gpu backend: `backend=cuda`, `device=cuda:0`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, `compute_type=int8`; all 8 checks PASS; service_start 12,109 ms, en-to-zh 1,203 ms, zh-to-en 407 ms, batch of 3 sentences 407 ms.**
-
-![Pascal LCL self-test on GPU 环境（CUDA） with explicit CUDA](docs/images/ct2lf_pascal_demo_gpu.png)
+**Where this repository fits**: it sits between the CTranslate2 engine and LingoFuse applications, packaging the C++ engine into a stable local service endpoint while clients only need the LingoFuse runtime. The upstream projects and this repository are independent; names are used only to describe provenance and compatibility and do not imply official certification, sponsorship or endorsement by OpenNMT or LingoFuse.
 
 ---
 
@@ -264,6 +256,8 @@ Classified by source files:
 
 - Cross-Language RPC & Distributed Systems (S07)
 - AI (S17)
+
+---
 
 ## Code Statistics
 
@@ -286,3 +280,33 @@ Classified by source files:
 - DeepSeek (deepseek-v4-pro daytime): about ¥16,673 ($2,348)
 - Claude (Claude Sonnet 5.5/5.6): about ¥35,872 ($5,052)
 - GPT (GPT-6.2 Sol): about ¥35,872 ($5,052)
+
+---
+
+## All demo screenshots
+
+The two screenshots below are real runs of the Lazarus/FPC self-test `_1499_CTranslate2_LCL` on GPU 环境（CUDA） for explicit CPU and explicit CUDA; they are not `auto` fallback captures.
+
+### Lazarus/FPC · explicit CPU mode
+
+**Explicitly selected cpu backend: `backend=cpu`, `device=cpu`, `compute_type=int8`, `cuda_device_count=0`; all 8 checks PASS; service_start 12,312 ms, en-to-zh 406 ms, zh-to-en 609 ms, batch of 3 sentences 406 ms.**
+
+![Pascal LCL self-test on GPU 环境（CUDA） with explicit CPU](docs/images/ct2lf_pascal_demo_cpu.png)
+
+### Lazarus/FPC · explicit CUDA mode
+
+**Explicitly selected gpu backend: `backend=cuda`, `device=cuda:0`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, `compute_type=int8`; all 8 checks PASS; service_start 12,109 ms, en-to-zh 1,203 ms, zh-to-en 407 ms, batch of 3 sentences 407 ms.**
+
+![Pascal LCL self-test on GPU 环境（CUDA） with explicit CUDA](docs/images/ct2lf_pascal_demo_gpu.png)
+
+---
+
+## About the author
+
+**老张 (GitHub: PassByYou888)**
+
+Author of Pascal / Delphi / Lazarus and cross-language infrastructure, maintainer of LingoFuse, the Z foundation libraries and several open-source projects. CTranslate2-LF was built to connect a mature C++ translation inference engine to a unified LingoFuse service endpoint, so Pascal, C++ and other applications do not each need to carry the engine and models; the CPU/CUDA backends, model downloader, build instructions and verification evidence are published together for review and integration.
+
+Issues, PRs and direct integration are welcome. Before adopting it, compile and verify your actual platform, GPU, model and compliance boundaries.
+
+**2026**, maintained as personal needs require; no product-level SLA is promised.
