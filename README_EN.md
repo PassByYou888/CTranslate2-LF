@@ -310,3 +310,11 @@ Author of Pascal / Delphi / Lazarus and cross-language infrastructure, maintaine
 Issues, PRs and direct integration are welcome. Before adopting it, compile and verify your actual platform, GPU, model and compliance boundaries.
 
 **2026**, maintained as personal needs require; no product-level SLA is promised.
+
+<!-- ZMODELS:START -->
+## Available Models (ModelScope PassByYou888)
+
+The local models used by this project are hosted by [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) on ModelScope (7 applicable models). See [MODELS.md](MODELS.md) for each model's role in this project, upstream origin, license and download command. Web archive: [zpascal.net/models.html](https://zpascal.net/models.html).
+
+Applicable models: `nllb-200-distilled-600m-ct2-int8`, `m2m100-418m-ct2-int8`, `m2m100-1.2b-ct2-int8`, `opus-mt-ja-zh-ct2-int8`, `opus-mt-zh-ja-ct2`, `opus-mt-zh-de-ct2`, `opus-mt-de-zh-ct2`
+<!-- ZMODELS:END -->

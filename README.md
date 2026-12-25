@@ -313,3 +313,11 @@ Pascal / Delphi / Lazarus 与跨语言基础设施作者，维护 LingoFuse、Z 
 欢迎提 Issue、PR 或直接拿去集成。采用前请务必自行编译并验证你的实际平台、显卡、模型和合规边界。
 
 **2026**，按个人需要持续维护；不承诺产品级 SLA。
+
+<!-- ZMODELS:START -->
+## 可用大模型（ModelScope PassByYou888）
+
+本项目的本地大模型由 [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) 托管在 ModelScope，共 7 个适用模型；每个模型在本项目中的作用、原始发源地（上游）、许可与下载命令见 [MODELS.md](MODELS.md)，网站存档见 [zpascal.net/models.html](https://zpascal.net/models.html)。
+
+适用模型：`nllb-200-distilled-600m-ct2-int8`、`m2m100-418m-ct2-int8`、`m2m100-1.2b-ct2-int8`、`opus-mt-ja-zh-ct2-int8`、`opus-mt-zh-ja-ct2`、`opus-mt-zh-de-ct2`、`opus-mt-de-zh-ct2`
+<!-- ZMODELS:END -->
