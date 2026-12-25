@@ -1,8 +1,10 @@
 # CTranslate2-LF
 
-> **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
+> **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net/capability/ctranslate2.html](https://zpascal.net/capability/ctranslate2.html) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/CTranslate2-LF/issues)
 
-> Chinese version: [README.md](README.md) | English version: [README_EN.md](README_EN.md) | Model deployment: [docs/MODEL_DEPLOYMENT.md](docs/MODEL_DEPLOYMENT.md) | C++ build: [docs/BUILD_CPP.md](docs/BUILD_CPP.md) | Pascal interface: [clients/pascal/README.md](clients/pascal/README.md) | LLM index: [llms.txt](llms.txt)
+> Chinese version: [README.md](README.md) | English version: [README_EN.md](README_EN.md)
+
+> **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
 
 **CTranslate2-LF (CT2-LF): an open-source LingoFuse application-level translation service node `ipc:ct2` that packages upstream OpenNMT/CTranslate2 4.9.4 with OPUS-MT English-Chinese and Chinese-English models. CPU/Ruy and NVIDIA CUDA backends are explicitly selectable by the caller, with built-in model downloading and offline verification, a C++ service and a Pascal/Lazarus client; MIT.**
 
