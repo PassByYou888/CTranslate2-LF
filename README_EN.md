@@ -82,7 +82,7 @@ It is **not** an official OpenNMT repository and **not** an official LingoFuse r
 
 > This section is not legal advice and does not provide a warranty of clean title. For commercial use, redistribution or app-store distribution, consult a qualified lawyer in your jurisdiction.
 
-- **Project-wide license**: the new service layer, Pascal client, scripts, demos and documentation are released under the MIT license in the root `LICENSE` (Copyright (c) 2026 老张); redistributions must retain the copyright and license notice. Third-party source and models retain their original licenses and are not relicensed by the repository's MIT license.
+- **Project-wide license**: the new service layer, Pascal client, scripts, demos and documentation are released under the MIT license in the root `LICENSE` (Copyright (c) 2026 Lao Zhang); redistributions must retain the copyright and license notice. Third-party source and models retain their original licenses and are not relicensed by the repository's MIT license.
 - **Third-party component licenses**: `ctranslate2/` is CTranslate2 4.9.4 (MIT); `third_party/sentencepiece-0.2.1/` is SentencePiece 0.2.1 (Apache-2.0); `LF/` contains the LingoFuse runtime wrapper and nlohmann/json (both MIT). File-level attribution and compatibility statements are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`LICENSES/README.md`](LICENSES/README.md).
 - **Model weight licenses**: OPUS-MT en-zh is released under Apache-2.0 and OPUS-MT zh-en under CC-BY-4.0. Model weights are not committed to Git or attached to Releases; the downloader fetches them from the public ModelScope repository. When redistributing or modifying models, preserve the model repository's attribution and license notices.
 - **Sources not fully verified**: the bundled upstream LICENSE files and file headers have been checked; `source-data/` is a build and verification record and may contain original build paths, and it is not intended to be rerun unchanged against the current tree. If a new unlisted third-party file is found, update the notices according to [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
@@ -96,7 +96,7 @@ It is **not** an official OpenNMT repository and **not** an official LingoFuse r
 
 ## Algorithm, copyright and patents
 
-- **Copyright and license**: the service layer, Pascal client, downloader, scripts and documentation were written by 老张 and are released under the MIT license in the root [`LICENSE`](LICENSE). `ctranslate2/` retains OpenNMT/CTranslate2 copyright and its MIT license; `third_party/sentencepiece-0.2.1/` retains SentencePiece copyright and its Apache-2.0 license; `LF/` retains LingoFuse and nlohmann/json copyright and licenses. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the full list.
+- **Copyright and license**: the service layer, Pascal client, downloader, scripts and documentation were written by Lao Zhang and are released under the MIT license in the root [`LICENSE`](LICENSE). `ctranslate2/` retains OpenNMT/CTranslate2 copyright and its MIT license; `third_party/sentencepiece-0.2.1/` retains SentencePiece copyright and its Apache-2.0 license; `LF/` retains LingoFuse and nlohmann/json copyright and licenses. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the full list.
 - **Models and data**: this repository does not contain model weights, training data or standard texts; models are provided separately by the public ModelScope repository. Translation quality, tokenization behavior and repetition or transliteration of short sentences are upstream model behavior, not API errors.
 - **Algorithms**: CTranslate2 inference scheduling, SentencePiece tokenization and OPUS-MT Transformer translation are public engineering and mathematical methods. Copyright generally protects specific code expression, not abstract algorithms, mathematical formulas or model ideas; jurisdictions differ.
 - **Patents**: the author makes no patent clearance or grant statement for neural machine translation models, inference engines or tokenization algorithms, and has not performed a freedom-to-operate analysis. Consult a lawyer or search patents before commercial use. This project grants no patent license.
@@ -225,8 +225,8 @@ The integrated build produces `build-cpu\Release\ct2_lf_service.exe`, `ctranslat
 ## Project status and boundaries
 
 - **Windows x64 build and runtime verified**: both the CPU variant and the GPU/CUDA variant were built from the bundled CTranslate2 4.9.4 and SentencePiece 0.2.1 through the root `CMakeLists.txt`.
-- **Explicit CPU and explicit CUDA self-tests passed**: on 2026-12-21 at GPU 环境（CUDA） (NVIDIA GPU, CUDA 12.6 variant), the Lazarus/FPC self-test `_1499_CTranslate2_LCL` passed 8/8 with `--auto --backend=cpu` (`backend=cpu`, `device=cpu`, `compute_type=int8`, `cuda_device_count=0`) and 8/8 with `--auto --backend=gpu` (`backend=cuda`, `device=cuda:0`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, `compute_type=int8`). Evidence and screenshots are in `source-data\cpu_explicit\`, `source-data\gpu_explicit\` and `docs/images\`.
-- **Other verification records**: on 2026-12-21 CPU 环境 completed the integrated C++ build for both CPU and CUDA variants, GPU 环境（CUDA） ran `ct2lf_client --mode demo` 9/9 PASS against the CUDA variant; earlier CPU 环境 CPU fallback and GPU 环境（CUDA） probe records are in `source-data\`. The model downloader was verified for ModelScope auto-fetch, offline `--check`, resume and the hf-mirror fallback.
+- **Explicit CPU and explicit CUDA self-tests passed**: on 2026-12-21 at GPU environment (CUDA) (NVIDIA GPU, CUDA 12.6 variant), the Lazarus/FPC self-test `_1499_CTranslate2_LCL` passed 8/8 with `--auto --backend=cpu` (`backend=cpu`, `device=cpu`, `compute_type=int8`, `cuda_device_count=0`) and 8/8 with `--auto --backend=gpu` (`backend=cuda`, `device=cuda:0`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, `compute_type=int8`). Evidence and screenshots are in `source-data\cpu_explicit\`, `source-data\gpu_explicit\` and `docs/images\`.
+- **Other verification records**: on 2026-12-21 CPU environment completed the integrated C++ build for both CPU and CUDA variants, GPU environment (CUDA) ran `ct2lf_client --mode demo` 9/9 PASS against the CUDA variant; earlier CPU environment CPU fallback and GPU environment (CUDA) probe records are in `source-data\`. The model downloader was verified for ModelScope auto-fetch, offline `--check`, resume and the hf-mirror fallback.
 - **Pascal compile compatibility**: the five Pascal client units passed RAD Studio 37.0 `dcc32.exe` / `dcc64.exe` compile-only checks for Win32 and Win64 (exit 0; re-verified on 2026-12-26 against the bundled `clients\pascal\zcore` and `clients\pascal\lf`); **compile compatibility only, no Delphi demo and no Delphi runtime test**. Runtime verification remains Lazarus/FPC.
 - **Untested boundaries**: only Windows x64 has been built and verified; Linux, macOS and other compilers are untested. Other GPUs, multi-GPU `--gpu-index` and different `compute_type` outcomes depend on actual logs; the CUDA CTranslate2 build uses `WITH_CUDNN=OFF`, so cuDNN paths were not verified; upstream unit tests were not compiled or run (`BUILD_TESTS=OFF`, treated as skipped); no 1000-request long-run stress test, throughput/VRAM benchmark, HTTP bridge, MCP tool or cross-machine `tcp:` mesh was performed.
 - **Model behavior boundary**: OPUS-MT is a small model of roughly 155 million parameters and may repeat or transliterate short sentences; this is model behavior, not an API error.
@@ -285,25 +285,25 @@ Classified by source files:
 
 ## All demo screenshots
 
-The two screenshots below are real runs of the Lazarus/FPC self-test `_1499_CTranslate2_LCL` on GPU 环境（CUDA） for explicit CPU and explicit CUDA; they are not `auto` fallback captures.
+The two screenshots below are real runs of the Lazarus/FPC self-test `_1499_CTranslate2_LCL` on GPU environment (CUDA) for explicit CPU and explicit CUDA; they are not `auto` fallback captures.
 
 ### Lazarus/FPC · explicit CPU mode
 
 **Explicitly selected cpu backend: `backend=cpu`, `device=cpu`, `compute_type=int8`, `cuda_device_count=0`; all 8 checks PASS; service_start 12,312 ms, en-to-zh 406 ms, zh-to-en 609 ms, batch of 3 sentences 406 ms.**
 
-![Pascal LCL self-test on GPU 环境（CUDA） with explicit CPU](docs/images/ct2lf_pascal_demo_cpu.png)
+![Pascal LCL self-test on GPU environment (CUDA) with explicit CPU](docs/images/ct2lf_pascal_demo_cpu.png)
 
 ### Lazarus/FPC · explicit CUDA mode
 
 **Explicitly selected gpu backend: `backend=cuda`, `device=cuda:0`, `cuda_device_count=1`, `available_backends=["cpu","cuda"]`, `compute_type=int8`; all 8 checks PASS; service_start 12,109 ms, en-to-zh 1,203 ms, zh-to-en 407 ms, batch of 3 sentences 407 ms.**
 
-![Pascal LCL self-test on GPU 环境（CUDA） with explicit CUDA](docs/images/ct2lf_pascal_demo_gpu.png)
+![Pascal LCL self-test on GPU environment (CUDA) with explicit CUDA](docs/images/ct2lf_pascal_demo_gpu.png)
 
 ---
 
 ## About the author
 
-**老张 (GitHub: PassByYou888)**
+**Lao Zhang (GitHub: PassByYou888)**
 
 Author of Pascal / Delphi / Lazarus and cross-language infrastructure, maintainer of LingoFuse, the Z foundation libraries and several open-source projects. CTranslate2-LF was built to connect a mature C++ translation inference engine to a unified LingoFuse service endpoint, so Pascal, C++ and other applications do not each need to carry the engine and models; the CPU/CUDA backends, model downloader, build instructions and verification evidence are published together for review and integration.
 
