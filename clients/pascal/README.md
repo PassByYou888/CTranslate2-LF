@@ -1,6 +1,6 @@
 # CTranslate2 Pascal 接口（CTranslate2-LingoFuse 客户端单元）
 
-本目录是 CT2-LF 翻译服务（`ct2_lf_service.exe`，LingoFuse App `CT2`，endpoint `ipc:ct2`）的 Pascal 接口产物，版本对应服务 0.3.0（多后端：CPU / CUDA 变体可选）。任意 Lazarus/FPC 或 Delphi 程序引用这 5 个单元、仓库内 `LF\pascal\` 下的两个 LingoFuse 绑定单元以及 Z-core 单元即可调用翻译服务，不需要链接 `ctranslate2.dll`、SentencePiece 或模型文件。服务端与 Pascal 程序运行时均需要 LingoFuse 4 个运行库 DLL：`LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`（放在 exe 同目录）。
+本目录是 CT2-LF 翻译服务（`ct2_lf_service.exe`，LingoFuse App `CT2`，endpoint `ipc:ct2`）的 Pascal 接口产物，版本对应服务 0.3.0（多后端：CPU / CUDA 变体可选）。任意 Lazarus/FPC 或 Delphi 程序引用这 5 个单元、仓库内 `LF\pascal\` 下的两个 LingoFuse 绑定单元以及随仓 `clients\pascal\zcore\` 的 Z 系基础库（`Z.Core`、`Z.Json` 等）即可调用翻译服务，不需要链接 `ctranslate2.dll`、SentencePiece 或模型文件。服务端与 Pascal 程序运行时均需要 LingoFuse 4 个运行库 DLL：`LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`（放在 exe 同目录）。
 
 ## 文件
 
@@ -14,16 +14,17 @@
 
 ## 编译（Pascal Make / Lazarus / FPC 3.2.2）
 
-**工程文件由 Pascal Make（`demos\CTranslate2Pascal_LCL\pmmake.pms`）生成/矫正并驱动构建，也兼容 Lazarus `lazbuild` 或 FPC 命令行直接编译。** 5 个接口单元在仓库 `clients\pascal\`，两个 LingoFuse 绑定单元在仓库 `LF\pascal\`（`lingofuse_import.pas`、`lingofuse_helper.pas`，随仓内置，无需再从 `<lingofuse-root>\pascal\` 取）。仍然需要外部 Z-core 单元目录（提供 `Z.Core`、`Z.PascalStrings`、`Z.UPascalStrings`、`Z.Json`、`Z.UnicodeMixedLib`、`Z.ListEngine`、`Z.ShellRunner` 等）；本机通常位于 `<workspace>`（`<core-lib>` / `<core-lib>` 的符号链接）。FPC 的 `fpc.cfg` 只配置了 Z-core 根目录，没有 `clients\pascal` 与 `LF\pascal`，因此编译时用 `-Fu` 显式加入这三个目录，或像 demo 一样把单元复制进工程 `Common\`。
+**工程文件由 Pascal Make（`demos\CTranslate2Pascal_LCL\pmmake.pms`）生成/矫正并驱动构建，也兼容 Lazarus `lazbuild` 或 FPC 命令行直接编译。** 5 个接口单元在仓库 `clients\pascal\`，两个 LingoFuse 绑定单元在仓库 `LF\pascal\`（`lingofuse_import.pas`、`lingofuse_helper.pas`，随仓内置，无需再从 `<lingofuse-root>\pascal\` 取）。Z 系基础库已随仓内嵌：`clients\pascal\zcore\`（zCore 全量 135 文件，含多平台 `Z.Define.inc`，提供 `Z.Core`、`Z.PascalStrings`、`Z.UPascalStrings`、`Z.Json`、`Z.UnicodeMixedLib`、`Z.ListEngine`、`Z.ShellRunner` 等）与 `clients\pascal\render\`（`Z.MemoryRaster`、`Z.Geometry2D` 相关渲染/AGG 单元）。编译时用 `-Fu` 显式加入 `clients\pascal`、`clients\pascal\zcore`、`clients\pascal\render`、`clients\pascal\lf` 这些目录，或直接使用按 pmmake.pms 生成/矫正的工程文件。
 
 ```powershell
 $repo = '<你的 CTranslate2-LF 仓库路径>'
 & '<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi -O2 `
-  -Fu'<workspace>' -Fu"$repo\clients\pascal" -Fu"$repo\LF\pascal" `
+  -Fu"$repo\clients\pascal" -Fu"$repo\clients\pascal\lf" `
+  -Fu"$repo\clients\pascal\zcore" -Fu"$repo\clients\pascal\render" `
   -FU <temp>\ct2x -o <temp>\ct2x\my_app.exe my_app.lpr
 ```
 
-Lazarus 工程（`.lpi`）在 `OtherUnitFiles` 写 `..\Common`（demo 工程已包含两个 LingoFuse 绑定与 5 个接口单元），并保证 exe 同目录放有 `LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`。LCL 自检 demo 的编译命令：
+Lazarus 工程（`.lpi`）在 `OtherUnitFiles` 写 `..\Common;..\..\..\clients\pascal\zcore;..\..\..\clients\pascal\render`（demo 工程已包含两个 LingoFuse 绑定与 5 个接口单元，并直接引用随仓的 Z 基础库与渲染依赖），并保证 exe 同目录放有 `LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`。LCL 自检 demo 的编译命令：
 
 ```powershell
 pmmake demos\CTranslate2Pascal_LCL\pmmake.pms --build --mode=Release
@@ -36,7 +37,7 @@ pmmake demos\CTranslate2Pascal_LCL\pmmake.pms --build --mode=Release
 这 5 个单元除 FPC 外也做过 Delphi 编译兼容验证（只要求能编译，不提供 Delphi demo，运行期仍以 FPC 为主）：
 
 - 编译器：RAD Studio 37.0 `dcc32.exe` / `dcc64.exe`（Delphi for Win32 / Win64）。
-- 测试程序 `CT2DelphiCompileTest.dpr` 同时 uses `CTranslate2.Types/Json/Protocol/Client/Service.Manager` 五个单元；`Path` 加 Z-core 根目录、仓库 `clients\pascal`、仓库 `LF\pascal`（本机验证时为 `<core-lib>`、`<lingofuse-root>\pascal`、`<core-lib>\CTranslate2`），Win32 与 Win64 编译均 exit 0，生成的 exe 运行输出 `0.3.0 ipc:ct2 auto`。
+- 测试程序 `CT2DelphiCompileTest.dpr` 同时 uses `CTranslate2.Types/Json/Protocol/Client/Service.Manager` 五个单元；工程 `DCC_UnitSearchPath` 已指向随仓目录 `..\..\clients\pascal;..\..\clients\pascal\lf;..\..\clients\pascal\zcore;.`，不再需要外部单元目录；Win32 与 Win64 编译均 exit 0（2026-12-26 用随仓拷贝复验），生成的 exe 运行输出 `0.3.0 ipc:ct2 auto`。
 - 兼容性修正：`CTranslate2.Client.pas` 与 `CTranslate2.Service.Manager.pas` 中的 `QWord` 全部改为 `UInt64`；`CTranslate2.Client.pas` 在 `MSWINDOWS` 下补 `Windows`（FPC）/`Winapi.Windows`（Delphi）单元以解析 `GetTickCount64`，FPC 同时重新编译 demo 验证通过。
 - 编译日志与测试程序：`<demos>\CTranslate2Pascal_Demo\_evidence\delphi_compile\`（仓库归档在 `source-data\delphi_compile\`）。已有 Delphi 工程直接把这 5 个 `.pas` 加入搜索路径即可编译，不需链接 `ctranslate2.dll`、SentencePiece 或模型权重。
 

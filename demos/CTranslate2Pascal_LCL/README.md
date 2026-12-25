@@ -37,7 +37,7 @@
 
 ## 构建
 
-工具链：Lazarus 4.8 / FPC 3.2.2（`<Lazarus>\lazbuild.exe`）。工程文件由 Pascal Make（`pmmake.pms`）生成/矫正并驱动构建，也兼容 Lazarus `lazbuild` 或 FPC 命令行直接编译。`.lpi` 已声明 `OtherUnitFiles=..\Common`、`UnitOutputDirectory=..\Temp\dcu\_1499_CTranslate2_LCL`、`TargetFilename=..\Binary\_1499_CTranslate2_LCL`，均相对路径，整个树可搬移。`Common\` 已包含 5 个接口单元与 `LF\pascal\` 的两个 LingoFuse 绑定副本；若用 FPC 独立命令行编译，还需通过 `-Fu` 指向外部 Z-core 单元目录（`Z.Core`、`Z.PascalStrings`、`Z.Json`、`Z.ShellRunner` 等）。
+工具链：Lazarus 4.8 / FPC 3.2.2（`<Lazarus>\lazbuild.exe`）。工程文件由 Pascal Make（`pmmake.pms`）生成/矫正并驱动构建，也兼容 Lazarus `lazbuild` 或 FPC 命令行直接编译。`.lpi` 已声明 `OtherUnitFiles=..\Common;..\..\..\clients\pascal\zcore;..\..\..\clients\pascal\render`、`UnitOutputDirectory=..\Temp\dcu\_1499_CTranslate2_LCL`、`TargetFilename=..\Binary\_1499_CTranslate2_LCL`，均相对路径，整个树可搬移。`Common\` 已包含 5 个接口单元与 `LF\pascal\` 的两个 LingoFuse 绑定副本；`..\..\..\clients\pascal\zcore` 是随仓 zCore 全量拷贝（含多平台 `Z.Define.inc`），`..\..\..\clients\pascal\render` 是 `Z.MemoryRaster` 渲染依赖随仓拷贝，若用 FPC 独立命令行编译，通过 `-Fu` 指向这两个目录即可，不再依赖外部 Z-core 目录。
 
 ```powershell
 & '<Lazarus>\lazbuild.exe' '<demos>\CTranslate2Pascal_Demo\_1499_CTranslate2_LCL\_1499_CTranslate2_LCL.lpi' --build-all

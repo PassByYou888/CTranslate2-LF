@@ -24,7 +24,7 @@
                 </Target>
                 <SearchPaths>
                     <IncludeFiles Value="$(ProjOutDir)"/>
-                    <OtherUnitFiles Value="..\Common"/>
+                    <OtherUnitFiles Value="..\Common;..\..\..\clients\pascal\zcore;..\..\..\clients\pascal\render"/>
                     <UnitOutputDirectory Value="..\Temp\dcu\_1499_CTranslate2_LCL"/>
                 </SearchPaths>
                 <CodeGeneration>
@@ -54,7 +54,7 @@
                 </Target>
                 <SearchPaths>
                     <IncludeFiles Value="$(ProjOutDir)"/>
-                    <OtherUnitFiles Value="..\Common"/>
+                    <OtherUnitFiles Value="..\Common;..\..\..\clients\pascal\zcore;..\..\..\clients\pascal\render"/>
                     <UnitOutputDirectory Value="..\Temp\dcu\_1499_CTranslate2_LCL"/>
                 </SearchPaths>
                 <CodeGeneration>
@@ -113,7 +113,7 @@
       </Target>
       <SearchPaths>
           <IncludeFiles Value="$(ProjOutDir)"/>
-          <OtherUnitFiles Value="..\Common"/>
+          <OtherUnitFiles Value="..\Common;..\..\..\clients\pascal\zcore;..\..\..\clients\pascal\render"/>
           <UnitOutputDirectory Value="..\Temp\dcu\_1499_CTranslate2_LCL"/>
       </SearchPaths>
       <CodeGeneration>

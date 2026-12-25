@@ -54,7 +54,7 @@
 
 对应用开发者来说，接入负担很低：
 
-- **调用方不背引擎依赖**：不链接 `ctranslate2.dll`，不携带 SentencePiece，不分发模型权重；Pascal 客户端只需要 LingoFuse 运行时 DLL 和 Z-core 单元。
+- **调用方不背引擎依赖**：不链接 `ctranslate2.dll`，不携带 SentencePiece，不分发模型权重；Pascal 客户端只需要 LingoFuse 运行时 DLL 和随仓的 Z 系单元（`clients\pascal\zcore`、`clients\pascal\render`）。
 - **一个端点覆盖双向翻译**：`translate` 支持 `model="auto"` 按文本是否含 CJK 表意文字自动判断 `zh-en` 或 `en-zh`，`translate_batch` 最多一次 256 条逐条判方向。
 - **部署形态可切换**：开发机用 CPU 包即可跑通；带 NVIDIA 显卡的机器换 GPU 包并通过 `--backend gpu` 验证 CUDA；同一调用代码无需改。
 - **模型可提前准备，也可首次自举**：离线环境可以先运行一次 `download_models.py`，再以 `--no-auto-download` 或 `CT2LF_AUTO_FETCH=0` 启动；在线环境可以交给服务启动时自动补齐。
@@ -116,7 +116,7 @@
 - `LF/` — LingoFuse C/C++ 运行时包装与 nlohmann/json 只读依赖副本。
 - `LF/pascal/` — `lingofuse_import.pas` 与 `lingofuse_helper.pas` Pascal 绑定副本。
 - `third_party/sentencepiece-0.2.1/` — SentencePiece 0.2.1 源码，构建目录不入库。
-- `clients/pascal/` — Pascal 客户端 5 个单元与 README；`legacy/` 为旧版独立客户端。
+- `clients/pascal/` — Pascal 客户端 5 个单元与 README；`legacy/` 为旧版独立客户端；`zcore/` 为随仓 Z 系基础库拷贝（zCore 全量 135 文件，含多平台 `Z.Define.inc`），`render/` 为 `Z.MemoryRaster` 等渲染依赖随仓拷贝。
 - `demos/CTranslate2Pascal_LCL/` — Lazarus/FPC LCL 自检 demo 源码快照（编号 `_1499`）。
 - `scripts/download_models.py` — 模型下载器实现（ModelScope 默认、HF 可选、`--check`、断点续传）。
 - `scripts/start_service.ps1` — 选择 cpu/gpu 变体并后台启动服务。
@@ -184,7 +184,7 @@ App `CT2` 暴露 6 个 API：
 
 `clients/pascal/` 提供 5 个纯 Object Pascal 单元：`CTranslate2.Types.pas`、`CTranslate2.Json.pas`、`CTranslate2.Protocol.pas`、`CTranslate2.Client.pas`、`CTranslate2.Service.Manager.pas`。`TCT2Client` 提供 `Connect` 幂等、`Sync` 供 GUI 定时器、`CallRaw` 统一入口、热链路重试与进程级 LingoFuse mesh 引用计数；`TCT2ServiceManager` 负责按 `gpu`、`cpu`、单 exe 的顺序查找服务、启动、探活与优雅停止。
 
-接口不链接 CTranslate2 或 SentencePiece，只依赖 LingoFuse Pascal 绑定与运行时 DLL；`lingofuse_import.pas` 与 `lingofuse_helper.pas` 已随仓放在 `LF\pascal\`。Pascal 编译统一由 Pascal Make 驱动（`pmmake demos\CTranslate2Pascal_LCL\pmmake.pms --build --mode=Release`），也兼容 Lazarus `lazbuild` 或 FPC 命令行；仍需外部 Z-core 单元目录（`Z.Core`、`Z.PascalStrings`、`Z.Json`、`Z.ShellRunner` 等，通过 `-Fu` 指定）。详细 API 与编译参数见 [`clients/pascal/README.md`](clients/pascal/README.md)。
+接口不链接 CTranslate2 或 SentencePiece，只依赖 LingoFuse Pascal 绑定与运行时 DLL；`lingofuse_import.pas` 与 `lingofuse_helper.pas` 已随仓放在 `LF\pascal\`。Pascal 编译统一由 Pascal Make 驱动（`pmmake demos\CTranslate2Pascal_LCL\pmmake.pms --build --mode=Release`），也兼容 Lazarus `lazbuild` 或 FPC 命令行；Z 系基础库已随仓放在 `clients\pascal\zcore\`（`Z.Core`、`Z.PascalStrings`、`Z.Json`、`Z.ShellRunner` 等 zCore 全量 135 文件，含多平台 `Z.Define.inc`），`Z.MemoryRaster` 等渲染依赖放在 `clients\pascal\render\`，工程文件直接引用仓内目录，不再需要外部单元目录。详细 API 与编译参数见 [`clients/pascal/README.md`](clients/pascal/README.md)。
 
 `demos/CTranslate2Pascal_LCL/` 是 Lazarus 4.8 + FPC 3.2.2 + LCL 可视化自检台 `_1499_CTranslate2_LCL` 的源码快照。界面提供 `auto / cpu / gpu` 后端单选与“开始自检”按钮，依次执行 `service_start`、`info_backend`、`list_models`、`translate_en_zh`、`translate_zh_en`、`tokenize`、`translate_batch`、`error_model_not_found` 8 项检查，写出 `_result.json`、`_run.log`、`_service.log` 与 `_screen.png`，`--auto` 支持无人值守。编译命令：
 
@@ -230,7 +230,7 @@ cmake --build build-gpu --config Release --parallel 16
 - **Windows x64 构建与运行已验证**：CPU 变体与 GPU/CUDA 变体均通过根 `CMakeLists.txt` 从随仓 CTranslate2 4.9.4 与 SentencePiece 0.2.1 一体构建。
 - **显式 CPU 与显式 CUDA 自检均通过**：2026-12-21 在 GPU 环境（CUDA）运行 Lazarus/FPC 自检台 `_1499_CTranslate2_LCL`，`--auto --backend=cpu` 8/8 PASS（`backend=cpu`、`device=cpu`、`compute_type=int8`、`cuda_device_count=0`），`--auto --backend=gpu` 8/8 PASS（`backend=cuda`、`device=cuda:0`、`cuda_device_count=1`、`available_backends=["cpu","cuda"]`、`compute_type=int8`）。证据与截图在 `source-data\cpu_explicit\`、`source-data\gpu_explicit\` 与 `docs/images\`。
 - **其他实测记录**：2026-12-21 在 CPU 环境 完成 C++ 一体构建（CPU 与 CUDA 变体），在 GPU 环境（CUDA） 用 CUDA 变体运行 `ct2lf_client --mode demo` 9/9 PASS；更早的 CPU 环境 CPU 回退与 GPU 环境（CUDA） 探测记录保存在 `source-data\`。模型下载器已实测 ModelScope 自动补齐、离线校验、断点续传与 hf-mirror 备用源。
-- **Pascal 编译兼容**：5 个 Pascal 客户端单元已通过 RAD Studio 37.0 `dcc32.exe` / `dcc64.exe` 的 Win32 / Win64 编译兼容验证（exit 0）；**只验证编译兼容，不提供 Delphi demo，未做 Delphi 运行验证**。运行期以 Lazarus/FPC 为准。
+- **Pascal 编译兼容**：5 个 Pascal 客户端单元已通过 RAD Studio 37.0 `dcc32.exe` / `dcc64.exe` 的 Win32 / Win64 编译兼容验证（exit 0；2026-12-26 用随仓 `clients\pascal\zcore`、`clients\pascal\lf` 重跑确认）；**只验证编译兼容，不提供 Delphi demo，未做 Delphi 运行验证**。运行期以 Lazarus/FPC 为准。
 - **未验证边界**：当前只在 Windows x64 上构建和验证，Linux、macOS 与其他编译器未实测；其他显卡、多卡 `--gpu-index`、不同 `compute_type` 落位以实际日志为准；CUDA 版 CTranslate2 以 `WITH_CUDNN=OFF` 构建，未做 cuDNN 路径验证；上游单元测试以 `BUILD_TESTS=OFF` 未编译未运行（计为跳过）；未做 1000 次长稳压测、吞吐/显存基准、HTTP 桥、MCP 工具与跨机 `tcp:` 网格。
 - **模型行为边界**：OPUS-MT 是约 1.55 亿参数级小模型，短句可能出现重复或音译，属于模型行为而非接口错误。
 - **发布产物**：CPU 包与 GPU 分卷包见 Releases：<https://github.com/PassByYou888/CTranslate2-LF/releases/tag/v0.3.0>；模型权重不入 Git、不进 Release 大附件，只通过公开 ModelScope 仓库下载。
