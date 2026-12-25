@@ -23,7 +23,29 @@ discover '.' begin
   missing  = generate;
   existing = correct;
   kind     = lcl;
-  unitpath = 'Common';
+  unitpath = 'Common', '..\..\clients\pascal\zcore', '..\..\clients\pascal\render';
   output   = 'Binary';
   intdir   = '..\Temp\dcu\${project}';
+end
+
+discover '..\..\clients\pascal\legacy' begin
+  depth    = 1;
+  kinds    = lpi;
+  missing  = generate;
+  existing = keep;
+  kind     = console;
+  unitpath = '..\..\clients\pascal\legacy', '..\..\clients\pascal\lf', '..\..\clients\pascal\zcore';
+  output   = '..\..\clients\pascal\Binary';
+  intdir   = '..\Temp\dcu\${project}';
+end
+
+discover '..\..\source-data\delphi_compile' begin
+  depth     = 1;
+  kinds     = dproj;
+  missing   = generate;
+  existing  = keep;
+  kind      = console;
+  unitpath  = '..\..\clients\pascal', '..\..\clients\pascal\lf', '..\..\source-data\delphi_compile', '..\..\clients\pascal\zcore';
+  output    = '..\..\source-data\delphi_compile\Binary';
+  intdir    = '..\Temp\dcu\${project}';
 end
