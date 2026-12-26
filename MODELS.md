@@ -1,6 +1,6 @@
 # CTranslate2-LF 可用大模型（ModelScope PassByYou888）
 
-> 仓库：https://github.com/PassByYou888/CTranslate2-LF ｜ 更新：2026-12-25 ｜ 适用模型：7 个
+> 仓库：https://github.com/PassByYou888/CTranslate2-LF ｜ 更新：2026-12-26 ｜ 适用模型：12 个
 >
 > 本文件由 Z 系通用大模型库存档同一数据源（zmodels.json）生成。网站存档：https://zpascal.net/models.html ｜ ModelScope 总档案：https://www.modelscope.cn/datasets/PassByYou888/z-model-library-archive
 
@@ -19,6 +19,11 @@
 - `opus-mt-zh-ja-ct2` — 机器翻译（404.0 MiB）
 - `opus-mt-zh-de-ct2` — 机器翻译（152.4 MiB）
 - `opus-mt-de-zh-ct2` — 机器翻译（149.1 MiB）
+- `opus-mt-zh-vi-ct2-int8` — 机器翻译（80.0 MiB）
+- `opus-mt-zh-it-ct2-int8` — 机器翻译（80.1 MiB）
+- `opus-mt-zh-nl-ct2-int8` — 机器翻译（80.0 MiB）
+- `opus-mt-zh-uk-ct2-int8` — 机器翻译（64.8 MiB）
+- `opus-mt-tc-bible-big-zhx-multi5-ct2-int8` — 机器翻译（235.4 MiB）
 
 ## 模型清单与在本项目中的作用
 
@@ -101,6 +106,66 @@
 - 许可：Apache-2.0（基座 Helsinki-NLP/opus-mt-de-ZH 为 Apache-2.0）（可商用）
 - 下载：`modelscope download --model PassByYou888/opus-mt-de-zh-ct2 --local_dir ./models/opus-mt-de-zh-ct2`
 - 单模型存档：https://www.modelscope.cn/models/PassByYou888/opus-mt-de-zh-ct2 ｜ 模型仓 ARCHIVE.md ｜ 总档案 models/opus-mt-de-zh-ct2.md
+
+### 8. OPUS-MT 中→越 CT2 int8（越南语）
+
+- ModelScope 仓库：[PassByYou888/opus-mt-zh-vi-ct2-int8](https://www.modelscope.cn/models/PassByYou888/opus-mt-zh-vi-ct2-int8)
+- 在本项目的作用：中→越翻译方向（离线 CTranslate2）
+- 模型作用（通用）：Helsinki-NLP OPUS-MT 中→越翻译模型的 CTranslate2 int8 版本（基座 Helsinki-NLP/opus-mt-zh-vi），补 CTranslate2-LF 中文到越南语的离线翻译方向。
+- 任务类型 / 批次：机器翻译（Machine Translation） · 第 5 批 · 7 个文件 · 80.0 MiB
+- 原始发源地（上游）：Helsinki-NLP/opus-mt-zh-vi（Helsinki-NLP 原版；由本流程用 CTranslate2 4.9.5 本地转换为 int8） — https://huggingface.co/Helsinki-NLP/opus-mt-zh-vi
+- 许可：Apache-2.0（本仓为上游原版权重的本地 CTranslate2 int8 转换版；上游模型卡标注 Apache-2.0。）（可商用）
+- 许可注意：本仓为上游原版权重的本地 CTranslate2 int8 转换版；上游模型卡标注 Apache-2.0。
+- 下载：`modelscope download --model PassByYou888/opus-mt-zh-vi-ct2-int8 --local_dir ./models/opus-mt-zh-vi-ct2-int8`
+- 单模型存档：https://www.modelscope.cn/models/PassByYou888/opus-mt-zh-vi-ct2-int8 ｜ 模型仓 ARCHIVE.md ｜ 总档案 models/opus-mt-zh-vi-ct2-int8.md
+
+### 9. OPUS-MT 中→意 CT2 int8（意大利语）
+
+- ModelScope 仓库：[PassByYou888/opus-mt-zh-it-ct2-int8](https://www.modelscope.cn/models/PassByYou888/opus-mt-zh-it-ct2-int8)
+- 在本项目的作用：中→意翻译方向（离线 CTranslate2）
+- 模型作用（通用）：Helsinki-NLP OPUS-MT 中→意翻译模型的 CTranslate2 int8 版本（基座 Helsinki-NLP/opus-mt-zh-it），补 CTranslate2-LF 中文到意大利语的离线翻译方向。
+- 任务类型 / 批次：机器翻译（Machine Translation） · 第 5 批 · 7 个文件 · 80.1 MiB
+- 原始发源地（上游）：Helsinki-NLP/opus-mt-zh-it（Helsinki-NLP 原版；由本流程用 CTranslate2 4.9.5 本地转换为 int8） — https://huggingface.co/Helsinki-NLP/opus-mt-zh-it
+- 许可：Apache-2.0（本仓为上游原版权重的本地 CTranslate2 int8 转换版；上游模型卡标注 Apache-2.0。）（可商用）
+- 许可注意：本仓为上游原版权重的本地 CTranslate2 int8 转换版；上游模型卡标注 Apache-2.0。
+- 下载：`modelscope download --model PassByYou888/opus-mt-zh-it-ct2-int8 --local_dir ./models/opus-mt-zh-it-ct2-int8`
+- 单模型存档：https://www.modelscope.cn/models/PassByYou888/opus-mt-zh-it-ct2-int8 ｜ 模型仓 ARCHIVE.md ｜ 总档案 models/opus-mt-zh-it-ct2-int8.md
+
+### 10. OPUS-MT 中→荷 CT2 int8（荷兰语）
+
+- ModelScope 仓库：[PassByYou888/opus-mt-zh-nl-ct2-int8](https://www.modelscope.cn/models/PassByYou888/opus-mt-zh-nl-ct2-int8)
+- 在本项目的作用：中→荷翻译方向（离线 CTranslate2）
+- 模型作用（通用）：Helsinki-NLP OPUS-MT 中→荷翻译模型的 CTranslate2 int8 版本（基座 Helsinki-NLP/opus-mt-zh-nl），补 CTranslate2-LF 中文到荷兰语的离线翻译方向。
+- 任务类型 / 批次：机器翻译（Machine Translation） · 第 5 批 · 7 个文件 · 80.0 MiB
+- 原始发源地（上游）：Helsinki-NLP/opus-mt-zh-nl（Helsinki-NLP 原版；由本流程用 CTranslate2 4.9.5 本地转换为 int8） — https://huggingface.co/Helsinki-NLP/opus-mt-zh-nl
+- 许可：Apache-2.0（本仓为上游原版权重的本地 CTranslate2 int8 转换版；上游模型卡标注 Apache-2.0。）（可商用）
+- 许可注意：本仓为上游原版权重的本地 CTranslate2 int8 转换版；上游模型卡标注 Apache-2.0。
+- 下载：`modelscope download --model PassByYou888/opus-mt-zh-nl-ct2-int8 --local_dir ./models/opus-mt-zh-nl-ct2-int8`
+- 单模型存档：https://www.modelscope.cn/models/PassByYou888/opus-mt-zh-nl-ct2-int8 ｜ 模型仓 ARCHIVE.md ｜ 总档案 models/opus-mt-zh-nl-ct2-int8.md
+
+### 11. OPUS-MT 中→乌 CT2 int8（乌克兰语）
+
+- ModelScope 仓库：[PassByYou888/opus-mt-zh-uk-ct2-int8](https://www.modelscope.cn/models/PassByYou888/opus-mt-zh-uk-ct2-int8)
+- 在本项目的作用：中→乌翻译方向（离线 CTranslate2）
+- 模型作用（通用）：Helsinki-NLP OPUS-MT 中→乌翻译模型的 CTranslate2 int8 版本（基座 Helsinki-NLP/opus-mt-zh-uk），补 CTranslate2-LF 中文到乌克兰语的离线翻译方向。
+- 任务类型 / 批次：机器翻译（Machine Translation） · 第 5 批 · 7 个文件 · 64.8 MiB
+- 原始发源地（上游）：Helsinki-NLP/opus-mt-zh-uk（Helsinki-NLP 原版；由本流程用 CTranslate2 4.9.5 本地转换为 int8） — https://huggingface.co/Helsinki-NLP/opus-mt-zh-uk
+- 许可：Apache-2.0（本仓为上游原版权重的本地 CTranslate2 int8 转换版；上游模型卡标注 Apache-2.0。）（可商用）
+- 许可注意：本仓为上游原版权重的本地 CTranslate2 int8 转换版；上游模型卡标注 Apache-2.0。
+- 下载：`modelscope download --model PassByYou888/opus-mt-zh-uk-ct2-int8 --local_dir ./models/opus-mt-zh-uk-ct2-int8`
+- 单模型存档：https://www.modelscope.cn/models/PassByYou888/opus-mt-zh-uk-ct2-int8 ｜ 模型仓 ARCHIVE.md ｜ 总档案 models/opus-mt-zh-uk-ct2-int8.md
+
+### 12. OPUS-MT 中→德/英/法/葡/西 CT2 int8（德语、英语、法语、葡萄牙语、西班牙语五语）
+
+- ModelScope 仓库：[PassByYou888/opus-mt-tc-bible-big-zhx-multi5-ct2-int8](https://www.modelscope.cn/models/PassByYou888/opus-mt-tc-bible-big-zhx-multi5-ct2-int8)
+- 在本项目的作用：中→德/英/法/葡/西翻译方向（离线 CTranslate2）
+- 模型作用（通用）：Helsinki-NLP OPUS-MT 中→德/英/法/葡/西翻译模型的 CTranslate2 int8 版本（基座 Helsinki-NLP/opus-mt-tc-bible-big-zhx-deu_eng_fra_por_spa），补 CTranslate2-LF 中文到德语、英语、法语、葡萄牙语、西班牙语五语的离线翻译方向。
+- 任务类型 / 批次：机器翻译（Machine Translation） · 第 5 批 · 8 个文件 · 235.4 MiB
+- 原始发源地（上游）：Helsinki-NLP/opus-mt-tc-bible-big-zhx-deu_eng_fra_por_spa（Helsinki-NLP 原版；由本流程用 CTranslate2 4.9.5 本地转换为 int8） — https://huggingface.co/Helsinki-NLP/opus-mt-tc-bible-big-zhx-deu_eng_fra_por_spa
+- 许可：Apache-2.0（本仓为上游原版权重的本地 CTranslate2 int8 转换版；上游模型卡标注 Apache-2.0。）（可商用）
+- 许可注意：本仓为上游原版权重的本地 CTranslate2 int8 转换版；上游模型卡标注 Apache-2.0。
+- 下载：`modelscope download --model PassByYou888/opus-mt-tc-bible-big-zhx-multi5-ct2-int8 --local_dir ./models/opus-mt-tc-bible-big-zhx-multi5-ct2-int8`
+- 单模型存档：https://www.modelscope.cn/models/PassByYou888/opus-mt-tc-bible-big-zhx-multi5-ct2-int8 ｜ 模型仓 ARCHIVE.md ｜ 总档案 models/opus-mt-tc-bible-big-zhx-multi5-ct2-int8.md
 
 ## 相关链接
 

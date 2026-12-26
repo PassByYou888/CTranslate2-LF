@@ -316,7 +316,7 @@ Pascal / Delphi / Lazarus 与跨语言基础设施作者，维护 LingoFuse、Z 
 <!-- ZMODELS:START -->
 ## 可用大模型（ModelScope PassByYou888）
 
-本项目的本地大模型由 [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) 托管在 ModelScope，共 7 个适用模型；每个模型在本项目中的作用、原始发源地（上游）、许可与下载命令见 [MODELS.md](MODELS.md)，网站存档见 [zpascal.net/models.html](https://zpascal.net/models.html)。
+本项目的本地大模型由 [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) 托管在 ModelScope，共 12 个适用模型；每个模型在本项目中的作用、原始发源地（上游）、许可与下载命令见 [MODELS.md](MODELS.md)，网站存档见 [zpascal.net/models.html](https://zpascal.net/models.html)。
 
-适用模型：`nllb-200-distilled-600m-ct2-int8`、`m2m100-418m-ct2-int8`、`m2m100-1.2b-ct2-int8`、`opus-mt-ja-zh-ct2-int8`、`opus-mt-zh-ja-ct2`、`opus-mt-zh-de-ct2`、`opus-mt-de-zh-ct2`
+适用模型：`nllb-200-distilled-600m-ct2-int8`、`m2m100-418m-ct2-int8`、`m2m100-1.2b-ct2-int8`、`opus-mt-ja-zh-ct2-int8`、`opus-mt-zh-ja-ct2`、`opus-mt-zh-de-ct2`、`opus-mt-de-zh-ct2`、`opus-mt-zh-vi-ct2-int8`、`opus-mt-zh-it-ct2-int8`、`opus-mt-zh-nl-ct2-int8`、`opus-mt-zh-uk-ct2-int8`、`opus-mt-tc-bible-big-zhx-multi5-ct2-int8`
 <!-- ZMODELS:END -->

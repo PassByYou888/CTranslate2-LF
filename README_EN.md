@@ -316,7 +316,7 @@ Issues, PRs and direct integration are welcome. Before adopting it, compile and 
 <!-- ZMODELS:START -->
 ## Available Models (ModelScope PassByYou888)
 
-The local models used by this project are hosted by [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) on ModelScope (7 applicable models). See [MODELS.md](MODELS.md) for each model's role in this project, upstream origin, license and download command. Web archive: [zpascal.net/models.html](https://zpascal.net/models.html).
+The local models used by this project are hosted by [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) on ModelScope (12 applicable models). See [MODELS.md](MODELS.md) for each model's role in this project, upstream origin, license and download command. Web archive: [zpascal.net/models.html](https://zpascal.net/models.html).
 
-Applicable models: `nllb-200-distilled-600m-ct2-int8`, `m2m100-418m-ct2-int8`, `m2m100-1.2b-ct2-int8`, `opus-mt-ja-zh-ct2-int8`, `opus-mt-zh-ja-ct2`, `opus-mt-zh-de-ct2`, `opus-mt-de-zh-ct2`
+Applicable models: `nllb-200-distilled-600m-ct2-int8`, `m2m100-418m-ct2-int8`, `m2m100-1.2b-ct2-int8`, `opus-mt-ja-zh-ct2-int8`, `opus-mt-zh-ja-ct2`, `opus-mt-zh-de-ct2`, `opus-mt-de-zh-ct2`, `opus-mt-zh-vi-ct2-int8`, `opus-mt-zh-it-ct2-int8`, `opus-mt-zh-nl-ct2-int8`, `opus-mt-zh-uk-ct2-int8`, `opus-mt-tc-bible-big-zhx-multi5-ct2-int8`
 <!-- ZMODELS:END -->
